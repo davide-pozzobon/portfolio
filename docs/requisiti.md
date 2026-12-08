@@ -1,0 +1,938 @@
+# PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
+**Specifiche funzionali, strutturali, grafiche e UX**
+**Versione 1.1 — Layout e identità visiva approvati, decisioni del 07/12/2026 integrate**
+
+---
+
+## Registro modifiche v1.1
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Nomi di aziende e clienti sempre anonimizzati (es. "azienda software", "studio professionale", "compagnia assicurativa"). | 1.2, 4.2, 4.3, 7.5, 8 |
+| 2 | Eliminato il download del CV. Chi è interessato scrive direttamente. | 1.1, 4.1, 4.8, 6.1, 8, 9 |
+| 3 | Contatti: email personale visibile ma offuscata contro i programmi automatici + LinkedIn + GitHub. Instagram/Facebook da decidere. | 4.8, 11 |
+| 4 | Progetti professionali: 4 in evidenza (griglia 2×2) + pulsante "Mostra tutti" molto visibile. | 4.3 |
+| 5 | Link diretto (condivisibile) per ogni case study e progetto AI Lab: apre la pagina con il progetto già espanso. | 4.3, 4.6, 8 |
+| 6 | Stessa immagine per card e approfondimento, definita una sola volta nei dati del progetto. | 4.3, 4.6, 7.3 |
+| 7 | Aggiunto pulsante "Torna su". | 6.1, 8 |
+| 8 | Hero: foto statica nella prima versione, già predisposta per il video. Il video in loop è **obbligatorio** e si aggiunge a fine progetto. | 4.1, 5.1, 10 |
+| 9 | Indicatori Hero: 2-3 parole ad effetto e concrete (es. "6+ anni di esperienza"). Testi in fase contenuti. | 4.1, 11 |
+| 10 | Immagini: generate con AI da Davide, con strumenti che ne consentono l'uso pubblico. Nessuna immagine stock con watermark. | 3.6 |
+| 11 | Anteprima link (Open Graph), favicon e titolo pagina: predisposti, contenuti decisi in fase contenuti. | 7.6, 11 |
+| 12 | Tema grafico (colori, font, spaziature) in un file centralizzato, specifico di questo progetto. | 7.3 |
+| 13 | Tecnologia confermata: React + Vite, configurato per l'indirizzo `davide-pozzobon.github.io/portfolio`. GitHub Pages non si attiva finché i contenuti non sono pronti. | 7.1, 7.2 |
+| 14 | Sviluppo a fasi: Step 1 scheletro, Step 2 contenuti, Step finale video. Sostituisce il "non avviare lo sviluppo". | 10 |
+| 15 | Nuova lista "Da decidere in fase contenuti". | 11 |
+| 16 | Qualità su smartphone esplicitamente pari a quella desktop. | 6.2 |
+
+---
+
+## 1. Obiettivo del progetto
+
+Realizzare un portfolio professionale personale per Davide Pozzobon, destinato principalmente a recruiter, HR Manager, IT Manager, responsabili aziendali e potenziali interlocutori professionali.
+
+Il sito deve valorizzare un professionista con oltre 6 anni di esperienza negli ambiti Business Analysis, Digital Transformation, Process Improvement, IT Project Management e Business Applications.
+
+Deve inoltre comunicare l'interesse e la progressiva specializzazione nell'innovazione tecnologica, nell'automazione e nello sviluppo di applicazioni attraverso strumenti di intelligenza artificiale.
+
+Il portfolio non deve essere una semplice riproduzione digitale del curriculum, ma un prodotto professionale completo, capace di presentare esperienza, competenze, metodo di lavoro, progetti e risultati concreti.
+
+Il sito stesso rappresenterà un progetto di AI-assisted development, dalla definizione dei requisiti alla progettazione, implementazione, testing e pubblicazione.
+
+### 1.1 Obiettivi principali
+
+- Presentare in maniera immediata e convincente il profilo professionale.
+- Dimostrare competenze attraverso esperienze e risultati concreti.
+- Approfondire i progetti professionali più significativi.
+- Evidenziare problemi affrontati, contributo personale, soluzioni e benefici ottenuti.
+- Valorizzare le applicazioni software sviluppate personalmente con strumenti AI.
+- Comunicare professionalità, capacità analitica, orientamento ai risultati e attenzione al dettaglio.
+- Distinguersi rispetto alle candidature professionali tradizionali.
+- Consentire un accesso immediato a LinkedIn, GitHub e ai contatti. *(v1.1: rimosso il curriculum)*
+
+### 1.2 Principi di comunicazione
+
+- Linguaggio professionale, concreto, naturale e credibile.
+- Evitare slogan generici, autocelebrazione e contenuti artificiali.
+- Privilegiare esempi, risultati, responsabilità e impatto concreto.
+- Distinguere chiaramente le attività di analisi funzionale e coordinamento dallo sviluppo software svolto personalmente.
+- Non attribuire competenze tecniche, responsabilità o risultati non effettivamente posseduti.
+- Non inventare KPI o utilizzare indicatori arbitrari.
+- L'intelligenza artificiale deve rappresentare una componente del profilo professionale, senza oscurare l'esperienza consolidata.
+- Evitare la pubblicazione di informazioni aziendali riservate, dati personali di terzi e materiali non autorizzati.
+- **(v1.1) Non citare mai i nomi di aziende e clienti.** Usare descrizioni anonime del contesto (es. "azienda software", "studio professionale", "compagnia assicurativa"). Vale per testi, immagini, screenshot e nomi dei file.
+
+---
+
+## 2. Architettura generale del sito
+
+Il sito deve essere una single-page website, organizzata verticalmente in sezioni.
+
+Non deve essere presente un menu di navigazione tradizionale, né una navbar contenente l'elenco delle sezioni.
+
+Tutte le aree principali devono essere visibili direttamente scorrendo la homepage, con contenuti e anteprime sufficientemente informative.
+
+Gli approfondimenti dei progetti devono avvenire attraverso l'espansione delle relative schede, senza abbandonare la homepage.
+
+L'espansione deve essere accompagnata da una transizione moderna, fluida e coerente con il resto del sito.
+
+### 2.1 Ordine delle sezioni
+
+1. Hero — Presentazione professionale.
+2. Chi sono — Percorso ed esperienza professionale.
+3. Progetti professionali — Case study.
+4. Expertise & Skills — Competenze professionali.
+5. Tools & Technologies — Strumenti tecnologici, integrati nell'area competenze.
+6. AI Lab — Progetti personali.
+7. Il mio metodo di lavoro.
+8. Contatti e footer.
+
+Le sezioni devono essere visivamente distinguibili, mantenendo una forte coerenza grafica complessiva.
+
+---
+
+## 3. Identità visiva e direzione artistica
+
+### 3.1 Stile generale
+
+Lo stile desiderato è definito come Tech Premium.
+
+Il sito deve essere:
+
+- Tecnologico.
+- Moderno.
+- Professionale.
+- Elegante.
+- Dinamico.
+- Visivamente distintivo.
+- Curato nei dettagli.
+- Autentico e credibile.
+
+Non deve apparire come un curriculum tradizionale trasformato in pagina web, un template generico o una demo artificiale di effetti grafici.
+
+Deve trasmettere la qualità di un prodotto digitale professionale.
+
+### 3.2 Riferimenti visivi
+
+Riferimento estetico principale:
+https://dribbble.com/shots/26604940-Bento-Grid-Portfolio-Website-Concept
+
+Elementi da riprendere:
+
+- Dark mode.
+- Palette cromatica nero-viola.
+- Layout modulare Bento Grid.
+- Effetti luminosi.
+- Elementi grafici tridimensionali.
+- Bolle dinamiche.
+- Identità tecnologica moderna.
+
+Riferimento per iconografia e organizzazione degli elementi:
+https://dribbble.com/shots/23523179-Bento-Grid-Dark-theme-Portfolio-Website
+
+Riferimento negativo per densità eccessiva dei contenuti:
+https://dribbble.com/shots/23671551-Bento-grid-Portfolio
+
+Evitare l'effetto visivo troppo compatto, disordinato o caratterizzato da un numero eccessivo di riquadri ravvicinati.
+
+I riferimenti devono essere utilizzati come ispirazione per sviluppare un'identità visiva personalizzata.
+
+### 3.3 Palette cromatica
+
+Utilizzare prevalentemente:
+
+- Nero e quasi nero per gli sfondi principali.
+- Antracite per le superfici secondarie.
+- Viola scuro per alcuni riquadri.
+- Viola brillante come colore d'accento.
+- Lilla per KPI, icone ed elementi evidenziati.
+- Bianco e grigio chiaro per la leggibilità dei contenuti.
+
+Palette indicativa:
+
+| Utilizzo | Colore |
+|----------|--------|
+| Sfondo principale | #0C0C10 |
+| Superfici secondarie | #17141F |
+| Superfici e card | #262033 |
+| Accento principale | #7952D9 |
+| Accento luminoso | #A78BFA |
+| Testi principali | #F3F3F5 |
+
+I colori potranno essere affinati durante lo sviluppo, mantenendo la direzione cromatica approvata.
+
+Utilizzare gradienti, trasparenze, bordi luminosi ed effetti glow con moderazione.
+
+### 3.4 Layout e spaziatura
+
+Utilizzare un'impostazione ispirata alla Bento Grid, senza applicarla indiscriminatamente a tutta la pagina.
+
+Alternare:
+
+- Griglie modulari.
+- Card quadrate.
+- Sezioni editoriali.
+- Fotografie.
+- Spazi aperti.
+- Elementi grafici dinamici.
+
+Il layout deve essere arioso, ordinato e bilanciato.
+
+Evitare sia una densità eccessiva dei contenuti sia spaziature sproporzionate che rendano la pagina troppo dispersiva.
+
+Mantenere una gerarchia visiva chiara, una larghezza dei contenuti coerente e margini equilibrati.
+
+### 3.5 Tipografia
+
+Utilizzare una tipografia moderna, professionale e altamente leggibile.
+
+Prevedere:
+
+- Titoli distintivi.
+- Gerarchia tipografica coerente.
+- KPI rappresentati attraverso numeri grandi e immediatamente riconoscibili.
+- Testi descrittivi facilmente leggibili.
+- Dimensioni e interlinee adeguate anche su smartphone.
+
+Evitare font eccessivamente futuristici o decorativi che possano compromettere la leggibilità.
+
+### 3.6 Fotografie e immagini
+
+Le immagini devono contribuire a rendere la pagina più leggera, autentica e visivamente interessante.
+
+Prevedere:
+
+- Ritratto personale nella Hero.
+- Ulteriori fotografie personali nella sezione Chi sono.
+- Immagini rappresentative per i progetti professionali.
+- Screenshot autentici delle applicazioni personali.
+- Diagrammi e rappresentazioni grafiche dei processi, quando utili.
+- Elementi grafici astratti coerenti con l'identità visiva.
+
+Evitare un utilizzo eccessivo di immagini stock generiche.
+
+**(v1.1) Origine delle immagini:**
+
+- Le immagini dei progetti e gli elementi grafici sono generati con strumenti AI da Davide, usando strumenti i cui termini consentono l'uso pubblico e professionale.
+- Non usare immagini prese da siti terzi, né immagini con watermark o loghi di altri.
+- Le immagini non devono mostrare nomi o loghi di aziende e clienti (vedi 1.2).
+- Ogni progetto ha **una sola immagine principale**, usata sia nella card sia nell'approfondimento (vedi 4.3).
+
+### 3.7 Iconografia
+
+Utilizzare icone moderne e coerenti tra loro, preferibilmente attraverso una libreria SVG come Lucide.
+
+Le icone dovranno essere utilizzate per:
+
+- Identificare le sezioni.
+- Rappresentare le macroaree di competenza.
+- Illustrare le fasi del metodo di lavoro.
+- Evidenziare azioni e interazioni.
+- Identificare i collegamenti social.
+- Accompagnare i contenuti dei case study.
+
+Per LinkedIn, GitHub e gli strumenti tecnologici utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
+
+---
+
+## 4. Struttura dettagliata delle sezioni
+
+### 4.1 HERO — Presentazione professionale
+
+La Hero rappresenta la prima schermata del sito e deve comunicare immediatamente identità, professionalità e valore del profilo.
+
+**Layout**
+
+Utilizzare una composizione Bento asimmetrica, composta da due riquadri principali affiancati.
+
+**Riquadro sinistro — Presentazione**
+
+- Nome e cognome.
+- Titolo professionale.
+- Breve presentazione personale.
+- Ambiti professionali distintivi.
+- Pulsante o collegamento ai contatti.
+- *(v1.1: rimosso il pulsante per accedere al curriculum)*
+
+**Riquadro destro — Ritratto personale**
+
+- Fotografia personale professionale.
+- Breve video in loop, senza audio, con movimenti naturali. **(v1.1) Il video è obbligatorio** nella versione finale.
+- Possibili elementi grafici tridimensionali o luminosi integrati nella composizione.
+- Movimento discreto, elegante e non invasivo.
+
+**(v1.1) Rilascio a fasi del ritratto:**
+
+- Nelle prime versioni si usa la **foto statica**.
+- Il riquadro deve essere già predisposto per il video: sostituire la foto con il video non deve richiedere modifiche al layout.
+- La foto statica resta comunque come alternativa per dispositivi o condizioni in cui il video non possa essere riprodotto (es. risparmio dati, movimento ridotto).
+- Il video si aggiunge nello step finale del progetto (vedi 10).
+
+Evitare avatar artificiali, animazioni innaturali o effetti che compromettano la credibilità del ritratto.
+
+**Indicatori professionali**
+
+Sotto la composizione principale prevedere tre card orizzontali contenenti indicatori o caratteristiche distintive del profilo professionale.
+
+Gli indicatori devono riferirsi al profilo complessivo, non ai risultati di un singolo progetto.
+
+Non mescolare gli anni di esperienza con KPI appartenenti a specifici case study.
+
+**(v1.1)** Ogni indicatore è una frase ad effetto di **2-3 parole al massimo**, concreta e leggibile a colpo d'occhio (esempio: "6+ anni di esperienza"). Idea di partenza per le tre posizioni:
+
+- Sinistra: esperienza e solidità professionale.
+- Centro: valore distintivo per le aziende (gestione dei progetti dall'analisi al rilascio).
+- Destra: innovazione e orientamento al futuro.
+
+I testi definitivi saranno stabiliti in fase contenuti (vedi 11).
+
+**Intestazione**
+
+Prevedere una piccola intestazione minimale con eventuale monogramma personale e collegamenti rapidi rappresentati attraverso icone.
+
+Non introdurre un menu di navigazione tradizionale.
+
+---
+
+### 4.2 CHI SONO — Percorso ed esperienza professionale
+
+Questa sezione deve raccontare il percorso professionale senza limitarsi a duplicare il curriculum.
+
+**Layout**
+
+Utilizzare una composizione più editoriale e ariosa rispetto alle griglie dei progetti.
+
+Prevedere:
+
+- Una o più fotografie personali.
+- Testo descrittivo organizzato e facilmente leggibile.
+- Timeline professionale moderna.
+- Eventuali elementi grafici decorativi discreti.
+
+**Contenuti**
+
+- Profilo personale e professionale.
+- Esperienze lavorative principali.
+- Responsabilità gestite.
+- Evoluzione professionale.
+- Collaborazione tra Business e IT.
+- Approccio al lavoro.
+- Interessi professionali e tecnologici.
+- Direzione di crescita professionale.
+- Formazione, dove pertinente.
+
+La timeline deve sintetizzare le tappe significative del percorso, senza replicare integralmente tutte le informazioni del curriculum.
+
+**(v1.1)** Nella timeline i datori di lavoro sono indicati in forma anonima (es. "Compagnia assicurativa", "Azienda software", "Studio professionale"). Se includere l'esperienza come istruttore di scacchi si decide in fase contenuti (vedi 11).
+
+---
+
+### 4.3 PROGETTI PROFESSIONALI — Case Study
+
+Questa è una delle sezioni centrali del portfolio.
+
+Deve dimostrare concretamente le competenze professionali attraverso progetti reali, responsabilità personali e risultati ottenuti.
+
+**Layout delle anteprime**
+
+Prevedere una griglia 2×2 composta da quattro card quadrate o visivamente prossime al quadrato, dedicata ai **4 progetti in evidenza**, scelti da Davide.
+
+Tutte le card devono mantenere dimensioni, proporzioni, struttura e identità grafica coerenti.
+
+Non utilizzare un semplice elenco verticale di progetti nella versione desktop.
+
+**(v1.1) Pulsante "Mostra tutti"**
+
+- I progetti professionali saranno molti più di quattro. Per non allungare troppo la pagina, se ne mostrano solo 4 in evidenza.
+- Sotto la griglia deve esserci un pulsante **"Mostra tutti" molto evidente**, che fa comparire gli altri progetti, con le stesse card e lo stesso stile.
+- Il pulsante deve poi permettere di richiudere l'elenco ("Mostra meno"), riportando la pagina alla griglia iniziale.
+- Quali progetti sono in evidenza si decide nei dati (un'impostazione per progetto), non nel codice.
+
+**Struttura delle card**
+
+Ogni card deve contenere, nell'ordine:
+
+1. Immagine rappresentativa del progetto.
+2. KPI principali in evidenza.
+3. Titolo del progetto.
+4. Categoria e contesto professionale (azienda sempre anonimizzata, vedi 1.2).
+5. Invito all'approfondimento con relativa icona.
+
+Utilizzare generalmente uno, due o tre KPI, in funzione dei dati realmente disponibili.
+
+In assenza di risultati numerici verificabili, valorizzare benefici o indicatori qualitativi concreti.
+
+Non inventare dati per mantenere la simmetria grafica.
+
+**Microinterazioni**
+
+Al passaggio del mouse:
+
+- Leggero ingrandimento dell'immagine.
+- Accentuazione del bordo viola.
+- Effetto glow discreto.
+- Eventuale lieve movimento della card.
+- Transizioni fluide.
+
+L'intera card deve essere interattiva e utilizzabile anche tramite tastiera e dispositivi touch.
+
+**Espansione del progetto**
+
+Al click, la card deve espandersi mostrando il case study completo direttamente nella homepage.
+
+L'animazione deve dare l'impressione che la card si trasformi nel relativo approfondimento.
+
+Evitare l'apertura di una finestra pop-up tradizionale o il passaggio obbligatorio a una pagina separata.
+
+L'approfondimento deve poter essere richiuso facilmente, ripristinando il layout originale.
+
+**(v1.1) Coerenza dell'immagine**
+
+L'immagine della card e quella dell'approfondimento devono essere **la stessa**. È definita una sola volta nei dati del progetto e usata in entrambi i punti, così non possono divergere.
+
+**(v1.1) Link diretto al progetto**
+
+- Ogni case study ha un indirizzo proprio, condivisibile, ad esempio `https://davide-pozzobon.github.io/portfolio/#nome-progetto`.
+- Aprendo quel link, la pagina si posiziona sul progetto e lo mostra già espanso (anche se non è tra i 4 in evidenza).
+- Quando l'utente espande un progetto, l'indirizzo nel browser si aggiorna; quando lo chiude, torna normale.
+- Un link a un progetto inesistente apre semplicemente la homepage, senza errori.
+
+**Struttura uniforme dei case study**
+
+Ogni approfondimento deve contenere:
+
+- Titolo e categoria.
+- Contesto professionale.
+- KPI principali nella parte iniziale.
+- Immagine rappresentativa (la stessa della card).
+- La sfida: problema aziendale affrontato.
+- Gli obiettivi: risultati attesi e necessità del business.
+- Il mio contributo: responsabilità e attività personali.
+- La soluzione: processi, funzionalità e tecnologie implementate.
+- L'impatto: risultati e benefici ottenuti.
+- Competenze e strumenti coinvolti.
+- Eventuali immagini, diagrammi, workflow e schemi.
+- Comando per chiudere l'approfondimento.
+
+Tutti i progetti devono adottare la stessa struttura grafica e narrativa, con la possibilità di adattare i contenuti alle specificità del progetto.
+
+L'elenco dei progetti e i relativi contenuti saranno definiti successivamente.
+
+---
+
+### 4.4 EXPERTISE & SKILLS — Competenze professionali
+
+La sezione deve presentare le competenze in maniera ordinata, compatta e facilmente consultabile.
+
+**Layout**
+
+Utilizzare quattro card quadrate o prossime al quadrato, organizzate in una griglia 2×2.
+
+Le card devono essere più compatte rispetto a quelle dei progetti professionali.
+
+Ogni card rappresenta una macroarea di competenza.
+
+La suddivisione in quattro macroaree è approvata. Le denominazioni e le competenze specifiche saranno definite successivamente.
+
+**Struttura delle card**
+
+Ogni card deve contenere:
+
+- Icona rappresentativa della macroarea.
+- Titolo della macroarea.
+- Competenze raggruppate sotto forma di tag.
+
+I tag devono essere compatti, leggibili e graficamente coerenti.
+
+**Principi**
+
+- Non creare una card per ogni singola competenza.
+- Evitare liste eccessivamente lunghe.
+- Evitare barre percentuali di padronanza.
+- Evitare punteggi soggettivi o arbitrari.
+- Organizzare le competenze in gruppi logici.
+- Mantenere una distinzione tra capacità professionali e strumenti tecnologici.
+- Consentire l'aggiunta o la modifica delle competenze senza alterare significativamente il layout.
+
+---
+
+### 4.5 TOOLS & TECHNOLOGIES — Ecosistema tecnologico dinamico
+
+Questa area deve essere collocata immediatamente sotto le quattro card delle competenze.
+
+Deve rappresentare gli strumenti tecnologici attraverso un ecosistema di bolle fluttuanti interattive.
+
+**Aspetto grafico**
+
+- Bolle tridimensionali o semitrasparenti.
+- Effetto vetro o glassmorphism.
+- Dimensioni leggermente differenti.
+- Loghi originali degli strumenti tecnologici.
+- Colori originali dei loghi, integrati nella palette del sito.
+- Riflessi e illuminazione viola discreta.
+- Sfondo scuro coerente con il resto del portfolio.
+- Nome dello strumento leggibile all'interno o in prossimità della bolla.
+
+**Movimento naturale**
+
+In assenza di interazioni, le bolle devono:
+
+- Fluttuare lentamente.
+- Muoversi in modo naturale e indipendente.
+- Avere traiettorie e velocità leggermente differenti.
+- Rimanere all'interno dell'area dedicata.
+- Evitare sovrapposizioni significative.
+
+**Interazione con il cursore — Effetto di repulsione**
+
+L'interazione principale non deve essere un tradizionale effetto hover.
+
+Quando il cursore del mouse si avvicina a una bolla, questa deve allontanarsi dal cursore, come se cercasse di sfuggire al contatto.
+
+Il visitatore deve avere la sensazione che le bolle non vogliano farsi toccare.
+
+Prevedere:
+
+- Un raggio di influenza invisibile attorno al cursore.
+- Una forza di repulsione crescente con la vicinanza del cursore.
+- Allontanamento fluido nella direzione opposta.
+- Accelerazione e decelerazione naturali.
+- Inerzia e smorzamento del movimento.
+- Gestione delle collisioni tra le bolle.
+- Gestione dei confini dell'area dedicata.
+- Ritorno graduale verso la posizione naturale quando il cursore si allontana.
+
+Evitare salti improvvisi, teletrasporti, movimenti caotici o fuoriuscite dall'area.
+
+Le bolle non devono essere obbligatoriamente cliccabili: la loro funzione è rappresentativa e interattiva, non di navigazione.
+
+**Accessibilità e dispositivi mobili**
+
+Su dispositivi touch mantenere un movimento ambientale leggero, senza interferire con lo scorrimento della pagina. Il tocco su una bolla può attivare la stessa repulsione, purché non blocchi lo scorrimento.
+
+Prevedere una modalità statica per chi utilizza impostazioni di movimento ridotto.
+
+I nomi degli strumenti devono essere consultabili anche senza interagire con le bolle.
+
+Ottimizzare il sistema affinché non comprometta le prestazioni del sito.
+
+L'elenco definitivo degli strumenti sarà stabilito successivamente.
+
+**(v1.1)** La fisica delle bolle (repulsione, collisioni, inerzia) può essere sviluppata come blocco di lavoro separato all'interno dello Step 1 (vedi 10).
+
+---
+
+### 4.6 AI LAB — Progetti personali
+
+Questa sezione deve valorizzare le applicazioni e le sperimentazioni sviluppate personalmente, anche attraverso AI-assisted development.
+
+Deve essere chiaramente distinta dai progetti professionali aziendali.
+
+**Layout**
+
+Utilizzare una griglia di card coerente con lo stile dei case study professionali.
+
+Dare particolare importanza alle immagini e agli screenshot autentici delle applicazioni.
+
+Il numero di card deve adattarsi ai progetti effettivamente disponibili, senza inserire progetti fittizi per riempire la griglia.
+
+**Struttura delle anteprime**
+
+Ogni card deve contenere:
+
+- Screenshot o anteprima autentica dell'applicazione.
+- Nome del progetto.
+- Obiettivo dell'applicazione.
+- Breve descrizione.
+- Tecnologie principali.
+- Collegamento all'approfondimento.
+
+**Approfondimento**
+
+Al click, prevedere un approfondimento espandibile coerente con quello dei progetti professionali.
+
+**(v1.1)** Valgono le stesse regole dei case study professionali: stessa immagine per card e approfondimento, e link diretto condivisibile per ogni progetto (es. `.../portfolio/#nome-app`).
+
+I contenuti potranno includere:
+
+- Problema o esigenza personale.
+- Obiettivo del progetto.
+- Analisi dei requisiti.
+- Funzionalità implementate.
+- Scelte progettuali.
+- Architettura e tecnologie utilizzate.
+- Processo di sviluppo assistito dall'AI.
+- Ruolo e contributo personale.
+- Screenshot.
+- Difficoltà affrontate e soluzioni adottate.
+- Risultato ottenuto.
+- Eventuali evoluzioni future.
+- Collegamento alla demo funzionante, quando disponibile.
+- Collegamento al repository GitHub, quando pubblico e appropriato.
+
+La sezione deve poter crescere nel tempo attraverso l'aggiunta di nuovi progetti.
+
+---
+
+### 4.7 IL MIO METODO DI LAVORO
+
+Questa sezione deve rappresentare in modo moderno, visivo e sintetico l'approccio utilizzato per affrontare problemi ed esigenze aziendali.
+
+**Layout**
+
+Utilizzare una rappresentazione grafica composta da quattro fasi collegate.
+
+Analisi → Progettazione → Delivery → Impatto
+
+*(v1.1: nel mockup la fase 2 si chiama "Design", in questo documento "Progettazione". Il nome definitivo si sceglie in fase contenuti, vedi 11.)*
+
+Su desktop utilizzare preferibilmente una disposizione orizzontale.
+
+Su smartphone adattare la rappresentazione allo spazio disponibile, mantenendo la corretta sequenza logica.
+
+Ogni fase deve essere accompagnata da un'icona e da una breve descrizione.
+
+**Fase 1 — Analisi**
+Comprendere le esigenze, ascoltare gli stakeholder, analizzare i processi esistenti e individuare inefficienze e opportunità.
+
+**Fase 2 — Progettazione**
+Definire processi TO-BE, requisiti, funzionalità e soluzioni.
+
+**Fase 3 — Delivery**
+Coordinare implementazione, testing, rilascio e adozione delle soluzioni.
+Nei progetti personali, realizzare direttamente le applicazioni attraverso strumenti di sviluppo assistito dall'AI.
+
+**Fase 4 — Impatto**
+Misurare i benefici, raccogliere feedback e migliorare progressivamente la soluzione.
+
+La rappresentazione deve integrarsi visivamente nel sito, senza assumere l'aspetto di una tradizionale slide aziendale.
+
+I testi definitivi saranno elaborati successivamente.
+
+---
+
+### 4.8 CONTATTI E FOOTER
+
+La sezione conclusiva deve consentire al visitatore di entrare facilmente in contatto.
+
+Prevedere:
+
+- Collegamento al profilo LinkedIn.
+- Collegamento al profilo GitHub.
+- **(v1.1)** Indirizzo email personale principale di Davide, **visibile ma offuscato**: il visitatore lo legge e lo può usare (anche con un click), ma è scritto nel codice in modo che i programmi automatici che raccolgono indirizzi per lo spam non lo trovino facilmente.
+- Eventuali collegamenti a Instagram e Facebook (da decidere in fase contenuti, vedi 11).
+- Eventuale breve messaggio relativo alle opportunità professionali.
+- *(v1.1: rimosso l'accesso al curriculum in PDF. Chi vuole approfondire scrive direttamente.)*
+
+Utilizzare icone riconoscibili e pulsanti coerenti con l'identità grafica.
+
+Prevedere un footer minimale contenente il nome del professionista ed eventuali ulteriori informazioni necessarie.
+
+Evitare elementi superflui e complessità non necessarie.
+
+---
+
+## 5. Animazioni e microinterazioni
+
+Le animazioni devono contribuire alla qualità percepita del prodotto, senza trasformare il sito in una demo tecnologica.
+
+### 5.1 Animazioni approvate
+
+- Ritratto personale dinamico in loop *(v1.1: nello step finale, vedi 4.1 e 10)*.
+- Elementi grafici tridimensionali fluttuanti.
+- Bolle tecnologiche con repulsione dal cursore.
+- Comparsa progressiva delle sezioni durante lo scroll.
+- Contatori animati per i KPI.
+- Effetti glow al passaggio del mouse sulle card interattive.
+- Leggeri ingrandimenti delle immagini.
+- Transizioni fluide durante l'espansione e la chiusura dei case study.
+- Transizione fluida all'apertura dell'elenco completo dei progetti ("Mostra tutti"). *(v1.1)*
+- Microinterazioni su icone, pulsanti e collegamenti.
+
+### 5.2 Principi di utilizzo
+
+Le animazioni devono essere:
+
+- Eleganti.
+- Fluide.
+- Discrete.
+- Coerenti tra loro.
+- Ottimizzate per le prestazioni.
+- Funzionali alla comprensione e all'esperienza utente.
+
+Evitare:
+
+- Effetti continui in tutte le sezioni.
+- Animazioni troppo veloci.
+- Movimenti caotici.
+- Illuminazione eccessiva.
+- Transizioni invasive.
+- Effetti che rendano difficile leggere o utilizzare il sito.
+
+Rispettare le impostazioni di accessibilità relative alla riduzione del movimento.
+
+---
+
+## 6. Requisiti di User Experience
+
+### 6.1 Navigazione
+
+- Homepage unica.
+- Nessun menu tradizionale.
+- Navigazione principalmente attraverso scorrimento verticale.
+- Tutte le sezioni principali immediatamente consultabili.
+- Progetti approfondibili mediante espansione.
+- Link diretti condivisibili per ogni progetto (vedi 4.3). *(v1.1)*
+- Accesso rapido ai contatti. *(v1.1: rimosso il curriculum)*
+- **(v1.1) Pulsante "Torna su"**: compare dopo aver scorso una parte della pagina, discreto, coerente con lo stile, utilizzabile anche da tastiera e su smartphone; non deve coprire contenuti o pulsanti importanti.
+- Interazioni intuitive e riconoscibili.
+
+### 6.2 Responsive design
+
+Il sito deve essere completamente responsive e ottimizzato per:
+
+- Desktop.
+- Notebook.
+- Tablet.
+- Smartphone.
+
+**(v1.1) La qualità su smartphone è importante quanto quella su desktop**: un recruiter può aprire il link dal telefono e la prima impressione deve essere ugualmente curata.
+
+Su desktop, valorizzare la larghezza disponibile mantenendo una composizione ariosa.
+
+Su tablet, adattare le griglie senza compromettere leggibilità e gerarchia.
+
+Su smartphone, prevedere una disposizione verticale delle card quando necessario, evitando scorrimenti orizzontali involontari.
+
+La versione mobile non deve essere una semplice riduzione della versione desktop, ma un'esperienza correttamente progettata.
+
+### 6.3 Accessibilità
+
+- Contrasto adeguato tra testi e sfondi.
+- Dimensioni dei testi leggibili.
+- Navigazione tramite tastiera.
+- Indicatori di focus visibili.
+- Testi alternativi per le immagini.
+- Etichette accessibili per icone e collegamenti.
+- Gestione accessibile dell'espansione dei progetti.
+- Supporto alle preferenze di movimento ridotto.
+- Nessuna informazione essenziale disponibile esclusivamente tramite hover.
+
+### 6.4 Prestazioni
+
+- Ottimizzazione delle immagini e dei video.
+- Caricamento differito dei materiali non immediatamente necessari.
+- Animazioni leggere e performanti.
+- Riduzione delle risorse non indispensabili.
+- Assenza di rallentamenti significativi durante lo scroll.
+- Corretta gestione dei dispositivi meno performanti.
+
+---
+
+## 7. Requisiti tecnici
+
+### 7.1 Strumenti e pubblicazione
+
+- Sviluppo mediante Claude Code.
+- Versionamento tramite Git e GitHub. **(v1.1)** Repository pubblico `davide-pozzobon/portfolio`. GitHub è la fonte di verità: il lavoro da PC e da browser passa sempre da lì.
+- Pubblicazione tramite GitHub Pages.
+- Utilizzo iniziale di un URL gratuito. **(v1.1)** Indirizzo: `https://davide-pozzobon.github.io/portfolio/`. L'indirizzo principale `davide-pozzobon.github.io` resta volutamente vuoto.
+- Possibilità futura di collegare un dominio personalizzato.
+- **(v1.1)** GitHub Pages **non si attiva** finché i contenuti non sono pronti e approvati. Durante lo sviluppo il sito si controlla solo in anteprima.
+
+### 7.2 Architettura tecnologica
+
+**(v1.1) Tecnologia confermata: React + Vite.**
+
+- *React* = libreria per costruire l'interfaccia a "mattoncini" riutilizzabili (es. la card progetto si scrive una volta e si usa per tutti i progetti, come una stampa unione).
+- *Vite* = lo strumento che impacchetta quei mattoncini in un sito pronto da pubblicare.
+- Poiché il sito sta in `/portfolio` e non all'indirizzo principale, Vite va configurato con questo percorso (impostazione "base path"), altrimenti immagini e stili non si caricano nella versione pubblicata.
+
+Il sito deve essere compatibile con la pubblicazione statica su GitHub Pages.
+
+Non sono previsti, nella versione iniziale:
+
+- Backend.
+- Database.
+- Autenticazione.
+- Area riservata.
+- Servizi server-side obbligatori.
+
+Eventuali librerie aggiuntive dovranno essere selezionate in funzione delle effettive necessità del progetto, evitando dipendenze superflue. Preferire strumenti gratuiti; qualsiasi servizio a pagamento va segnalato prima.
+
+### 7.3 Manutenibilità e aggiornamento
+
+Organizzare il progetto attraverso componenti riutilizzabili e una separazione chiara tra:
+
+- Layout.
+- Componenti grafici.
+- Contenuti testuali.
+- Dati dei progetti professionali.
+- Dati dei progetti personali.
+- Competenze.
+- Strumenti tecnologici.
+- Fotografie e materiali multimediali.
+- Animazioni e interazioni.
+- Configurazione del tema grafico.
+
+Deve essere possibile aggiungere nuovi progetti, competenze, strumenti o immagini senza riprogettare il sito.
+
+Prevedere una gestione centralizzata dei colori, delle spaziature, della tipografia e degli altri elementi del design system.
+
+**(v1.1) Precisazioni:**
+
+- **File del tema**: colori, font, spaziature, raggi degli angoli ed effetti sono in un unico file del tema, **specifico di questo progetto**. Per progetti futuri si deciderà se copiarlo o meno.
+- **Dati dei progetti**: ogni progetto (professionale o AI Lab) è descritto una sola volta nei dati, con almeno: identificativo per il link diretto, titolo, categoria, contesto anonimo, KPI, immagine principale (unica per card e approfondimento), contenuti dell'approfondimento, indicazione "in evidenza sì/no".
+- Aggiungere un progetto deve significare aggiungere i suoi dati e la sua immagine, senza toccare i componenti.
+
+### 7.4 Lingua
+
+Lingua iniziale: italiano, con utilizzo della terminologia professionale inglese quando appropriata.
+
+Prevedere un'architettura che consenta eventualmente di introdurre una versione inglese in futuro, senza dover riprogettare completamente il sito.
+
+### 7.5 Pubblicazione e sicurezza
+
+- Configurare correttamente il percorso di pubblicazione su GitHub Pages.
+- Verificare il funzionamento di risorse, immagini e collegamenti nella versione pubblicata.
+- Non includere credenziali, chiavi API o dati riservati nel repository.
+- Considerare pubblici tutti i contenuti distribuiti attraverso il sito. **(v1.1)** Essendo il repository pubblico, anche il codice, i testi provvisori e la cronologia delle modifiche sono visibili a chiunque.
+- Verificare i materiali prima della pubblicazione.
+- **(v1.1)** Verificare che non compaiano nomi di aziende o clienti in testi, immagini, nomi dei file o cronologia del repository.
+
+### 7.6 Anteprima link, favicon e titolo pagina *(nuovo in v1.1)*
+
+Quando il link al portfolio viene condiviso (LinkedIn, WhatsApp, email), deve comparire un'anteprima curata.
+
+- Predisporre l'anteprima link (Open Graph): titolo, descrizione e immagine di anteprima.
+- Predisporre la favicon (l'iconcina nella scheda del browser) e il titolo della pagina.
+- Nello Step 1 si predispone la struttura con valori provvisori; testi e immagine definitivi si decidono in fase contenuti (vedi 11).
+
+---
+
+## 8. Testing e criteri di qualità
+
+Prima della pubblicazione definitiva verificare:
+
+- Coerenza con il layout approvato.
+- Qualità estetica complessiva.
+- Corretta visualizzazione su desktop, tablet e smartphone.
+- Funzionamento delle animazioni.
+- Funzionamento della repulsione delle bolle tecnologiche.
+- Corretta gestione delle collisioni e dei confini delle bolle.
+- Espansione e chiusura dei progetti.
+- **(v1.1)** Funzionamento del pulsante "Mostra tutti" / "Mostra meno".
+- **(v1.1)** Funzionamento dei link diretti ai progetti (anche per progetti non in evidenza e per link inesistenti).
+- **(v1.1)** Stessa immagine in card e approfondimento per ogni progetto.
+- **(v1.1)** Funzionamento del pulsante "Torna su".
+- **(v1.1)** Email visibile e cliccabile per il visitatore, ma non presente in chiaro nel codice.
+- **(v1.1)** Corretta anteprima del link quando viene condiviso (Open Graph), favicon e titolo pagina.
+- **(v1.1)** Video della Hero: riproduzione in loop senza audio, foto statica di riserva funzionante.
+- Leggibilità dei contenuti.
+- Funzionamento dei collegamenti.
+- Prestazioni di caricamento.
+- Accessibilità.
+- Compatibilità con i principali browser.
+- Assenza di contenuti provvisori nella versione pubblica.
+- Assenza di informazioni riservate. **(v1.1)** Assenza di nomi di aziende e clienti.
+- Corretta pubblicazione su GitHub Pages.
+- *(v1.1: rimosso "Accesso al curriculum")*
+
+Il sito deve essere pubblicato soltanto quando presenta un livello qualitativo adeguato a un utilizzo professionale.
+
+---
+
+## 9. Contenuti da definire successivamente
+
+Non considerare definitivi i contenuti utilizzati nei wireframe e negli esempi grafici.
+
+Saranno elaborati e approvati separatamente:
+
+- Titolo professionale.
+- Presentazione iniziale.
+- Indicatori professionali della Hero.
+- Profilo personale e professionale.
+- Timeline lavorativa.
+- Selezione dei quattro progetti professionali in evidenza.
+- Elenco completo degli altri progetti professionali. *(v1.1)*
+- Contenuti completi dei case study.
+- KPI dei singoli progetti.
+- Denominazione delle quattro macroaree di competenza.
+- Elenco e classificazione delle competenze.
+- Elenco degli strumenti tecnologici.
+- Selezione e contenuti dei progetti AI Lab.
+- Testi relativi al metodo di lavoro.
+- Fotografie personali.
+- Video del ritratto in loop (obbligatorio, step finale). *(v1.1)*
+- Immagini rappresentative dei progetti (generate con AI).
+- Screenshot delle applicazioni.
+- Collegamenti e informazioni di contatto.
+- Anteprima link (Open Graph), favicon e titolo pagina. *(v1.1)*
+- *(v1.1: rimosso "Curriculum definitivo")*
+
+---
+
+## 10. Indicazioni operative per lo sviluppo
+
+Questo documento definisce l'identità del portfolio, i requisiti funzionali, la struttura della homepage, la direzione grafica e le interazioni approvate.
+
+**(v1.1) Lo sviluppo procede a fasi.** In nessuna fase vanno inventati contenuti professionali: i testi dello scheletro sono solo segnaposto.
+
+**Step 1 — Scheletro**
+
+- Tutte le sezioni nell'ordine approvato, con layout, tema grafico, responsive (desktop e smartphone di pari qualità), accessibilità e interazioni (espansione progetti, "Mostra tutti", link diretti, "Torna su").
+- Testi segnaposto brevi e realistici, così si capisce l'effetto finale, **chiaramente marcati come provvisori**.
+- Immagini segnaposto; foto statica nella Hero, riquadro già predisposto per il video.
+- Dati separati dai componenti e file del tema centralizzato (vedi 7.3).
+- Struttura di anteprima link, favicon e titolo pagina predisposta (vedi 7.6).
+- La fisica delle bolle (4.5) può essere un blocco di lavoro separato.
+- Nessuna attivazione di GitHub Pages, nessuna pubblicazione.
+
+**Step 2 — Contenuti**
+
+- Definizione e approvazione, area per area, dei contenuti elencati in 9 e 11.
+- Inserimento di testi, KPI, immagini AI, screenshot, contatti.
+- Revisione, testing (vedi 8) e collaudo finale di Davide.
+- Attivazione di GitHub Pages e pubblicazione solo dopo approvazione.
+
+**Step finale — Video**
+
+- Realizzazione e inserimento del video in loop del ritratto nella Hero (obbligatorio).
+
+Dopo la pubblicazione: integrazione del portfolio nelle candidature professionali e su LinkedIn.
+
+Il risultato finale deve essere un prodotto professionale, autentico, moderno e tecnologicamente curato, capace di valorizzare sia l'esperienza professionale consolidata sia le nuove competenze nell'AI-assisted development.
+
+---
+
+## 11. Da decidere in fase contenuti *(nuovo in v1.1)*
+
+Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "mancanze": sono attività pianificate.
+
+| # | Decisione | Note |
+|---|-----------|------|
+| 1 | Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina | Vedi 7.6 |
+| 2 | I tre indicatori della Hero | 2-3 parole ciascuno, concreti (es. "6+ anni di esperienza") |
+| 3 | Nome della fase 2 del metodo: "Design" (mockup) o "Progettazione" (documento) | Sceglierne uno e usarlo ovunque |
+| 4 | Esperienza come istruttore di scacchi: inserirla o no nella timeline | Vedi 4.2 |
+| 5 | Instagram e Facebook: inserirli o no nei contatti | Vedi 4.8 |
+| 6 | Elenco completo dei progetti professionali e scelta dei 4 in evidenza | Vedi 4.3 |
+| 7 | Descrizione anonima di ciascun datore di lavoro | Es. "compagnia assicurativa", "azienda software", "studio professionale" |
+| 8 | Progetti AI Lab da inserire | Vedi 4.6 |
+| 9 | Nomi delle 4 macroaree di competenza, competenze, strumenti | Vedi 4.4 e 4.5 |
+| 10 | Testi del metodo di lavoro | Vedi 4.7 |
+
+---
+
+## Appendice — Decisioni di sviluppo del 07/12/2026 (Step 1)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Anteprima durante lo sviluppo: screenshot desktop/smartphone a fine passo + brevi video per le interazioni. GitHub Pages resta spento. |
+| 2 | Espansione dei progetti: sul posto, a larghezza piena della griglia; le altre card scivolano sotto. Pulsante "Riduci finestra" ben visibile in fondo all'approfondimento, più X in alto e tasto Esc. |
+| 3 | Il tasto "Indietro" del browser, con un progetto aperto, chiude il progetto. |
+| 4 | Segnaposto dello scheletro: titoli dei progetti come nel mockup; KPI finti ma verosimili ("~0.000 / Metrica"); aziende sempre anonime; testi marcati [PROVVISORIO]. |
+| 5 | Dove il mockup contrasta con queste specifiche, vincono le specifiche (niente CV, aziende anonime, nessuna immagine con watermark). Gli screenshot del mockup non vanno nel repository. |
+| 6 | Bolle Tools: prima statiche; la fisica (repulsione, collisioni, inerzia) è l'ultimo passo dello Step 1, come blocco separato. |
+| 7 | Fase 2 del metodo: "Design" come segnaposto (nome nei dati), decisione finale in fase contenuti. |
+| 8 | Tecnologie: React + Vite (base `/portfolio/`), CSS con variabili in un unico file tema, Motion per le transizioni, lucide-react per le icone, font self-hosted (@fontsource). Tutto gratuito. |
