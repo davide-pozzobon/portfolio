@@ -97,7 +97,13 @@ img.media {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
+  .frame {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
   .frame {
     min-height: 0;
     aspect-ratio: 4 / 3.4;
