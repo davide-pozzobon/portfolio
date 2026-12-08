@@ -1,0 +1,42 @@
+import { site } from '../../content/it/site.js';
+import { Button } from '../ui/Button.jsx';
+import { DraftBadge } from '../ui/DraftBadge.jsx';
+import { scrollToSection } from '../../lib/scroll.js';
+import { HeroPortrait } from './HeroPortrait.jsx';
+import { HeroIndicators } from './HeroIndicators.jsx';
+import styles from './Hero.module.css';
+
+// Hero: riquadro di presentazione + riquadro ritratto (Bento asimmetrico) + 3 indicatori.
+export function Hero() {
+  const { hero } = site;
+
+  return (
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.grid}>
+        <div className={styles.intro}>
+          <DraftBadge show={hero.draft} className={styles.badge} />
+          <p className={styles.eyebrow}>{hero.eyebrow}</p>
+          <h1 id="hero-title" className={styles.name}>
+            {hero.name}
+          </h1>
+          <p className={styles.domains}>
+            {hero.domains.map((d, i) => (
+              <span key={d}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                {d}
+              </span>
+            ))}
+          </p>
+          <p className={styles.text}>{hero.intro}</p>
+          <div className={styles.actions}>
+            <Button onClick={() => scrollToSection(hero.cta.target)}>{hero.cta.label}</Button>
+          </div>
+        </div>
+
+        <HeroPortrait />
+      </div>
+
+      <HeroIndicators />
+    </section>
+  );
+}

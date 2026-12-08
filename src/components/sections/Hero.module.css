@@ -1,0 +1,77 @@
+.hero {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--space-4);
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6);
+  background: var(--color-card-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-height: 440px;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+}
+
+.name {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+}
+
+.domains {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-accent-light);
+  line-height: 1.45;
+  max-width: 34ch;
+}
+
+.text {
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    min-height: 0;
+    padding: var(--space-7) var(--space-5) var(--space-6);
+  }
+
+  .domains {
+    font-size: var(--text-base);
+  }
+}

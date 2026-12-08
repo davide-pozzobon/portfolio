@@ -1,23 +1,15 @@
-import { site } from './content/it/site.js';
+import { Header } from './components/sections/Header.jsx';
+import { Hero } from './components/sections/Hero.jsx';
+import styles from './App.module.css';
 
-// Passo 0: pagina vuota con tema applicato. Le sezioni arrivano nei passi successivi.
+// Struttura della pagina: le sezioni vengono aggiunte qui, nell'ordine approvato (requisiti §2.1).
 export default function App() {
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        display: 'grid',
-        placeItems: 'center',
-        padding: 'var(--page-gutter)',
-        textAlign: 'center',
-      }}
-    >
-      <div>
-        <h1 style={{ fontSize: 'var(--text-3xl)' }}>{site.ownerName}</h1>
-        <p style={{ color: 'var(--color-accent-light)', marginTop: 'var(--space-3)' }}>
-          {site.draftNotice}
-        </p>
-      </div>
-    </main>
+    <div className={styles.page}>
+      <Header />
+      <main>
+        <Hero />
+      </main>
+    </div>
   );
 }

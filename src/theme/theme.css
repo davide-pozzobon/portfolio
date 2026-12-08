@@ -14,8 +14,18 @@
   --color-accent-light: #a78bfa;  /* accento luminoso: KPI, icone, evidenze */
   --color-text: #f3f3f5;          /* testi principali */
   --color-text-muted: #b9b5c6;    /* testi secondari */
+  --color-accent-hover: #8a66e6;  /* accento al passaggio del mouse */
+  --color-portrait-bg: #221a33;   /* riquadro del ritratto */
   --color-border: rgba(167, 139, 250, 0.18);
   --color-border-strong: rgba(167, 139, 250, 0.55);
+
+  /* Segnaposto "PROVVISORIO" (solo durante lo sviluppo) */
+  --color-draft: #f5c46b;
+  --color-draft-bg: rgba(245, 196, 107, 0.08);
+
+  /* Sfere decorative */
+  --sphere-gradient: radial-gradient(circle at 32% 28%, #c4a8ff 0%, #8b5cf6 38%, #4c1d95 100%);
+  --sphere-shadow: 0 12px 40px rgba(124, 58, 237, 0.45);
 
   /* Effetti luminosi (da usare con moderazione) */
   --glow-soft: 0 0 24px rgba(121, 82, 217, 0.25);
