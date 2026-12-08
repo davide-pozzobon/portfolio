@@ -29,7 +29,7 @@ function orderForDisplay(items, activeId, columns) {
 }
 
 // Griglia di progetti con espansione sul posto, riusabile (progetti professionali, AI Lab).
-// collapsible = true: mostra solo i "featured" + pulsante "Mostra tutti".
+// collapsible = true: mostra solo i "featured" + pulsante "Mostra altri N progetti".
 export function ProjectGrid({ items, config, collapsible = false }) {
   const { activeId, open, close } = useProjectRoute();
   const singleColumn = useMediaQuery('(max-width: 640px)');
@@ -126,7 +126,7 @@ export function ProjectGrid({ items, config, collapsible = false }) {
       {collapsible && others.length > 0 && (
         <motion.div layout="position" transition={layoutTransition} className={styles.moreWrap}>
           <button type="button" className={styles.more} aria-expanded={showAll} aria-controls={gridId} onClick={toggleShowAll}>
-            <span>{showAll ? config.labels.showLess : config.labels.showAll(items.length)}</span>
+            <span>{showAll ? config.labels.showLess : config.labels.showAll(others.length)}</span>
             <Icon name={showAll ? 'chevronUp' : 'chevronDown'} size={20} />
           </button>
         </motion.div>

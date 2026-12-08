@@ -12,7 +12,8 @@ const OFFSETS = [0, -18, 22, -8, 14, -22, 8, 20, -12];
 // Tools & Technologies.
 // - Con mouse (o penna) e animazioni consentite: bolle con fisica (fluttuazione, repulsione dal
 //   cursore, collisioni, ritorno graduale) e l'indicazione "Avvicina il mouse alle bolle".
-// - Su smartphone/touch e con "movimento ridotto": disposizione statica, senza indicazione.
+// - Su smartphone/touch: solo fluttuazione lenta e leggera, senza reazione al tocco né indicazione.
+// - Con "movimento ridotto": disposizione statica.
 // I nomi sono sempre scritti dentro le bolle: leggibili senza interagire.
 export function Tools() {
   const { items } = toolsSection;
@@ -20,8 +21,9 @@ export function Tools() {
   const fieldRef = useRef(null);
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
   const reduced = useReducedMotion();
-  const physics = finePointer && !reduced;
-  useBubblePhysics(fieldRef, areaRef, physics);
+  const mode = reduced ? null : finePointer ? 'interactive' : 'float';
+  const physics = mode === 'interactive';
+  useBubblePhysics(fieldRef, areaRef, mode);
 
   return (
     <div ref={areaRef} className={styles.area}>
@@ -32,7 +34,7 @@ export function Tools() {
 
       <ul
         ref={fieldRef}
-        className={`${styles.field} ${physics ? styles.live : ''}`}
+        className={`${styles.field} ${physics ? styles.live : ''} ${mode === 'float' ? styles.drift : ''}`}
         aria-label={toolsSection.label}
       >
         {items.map((tool, i) => (

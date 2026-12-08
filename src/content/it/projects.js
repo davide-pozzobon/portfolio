@@ -3,7 +3,7 @@
 //
 // Campi di ogni progetto:
 //   id           identificativo del link diretto (…/portfolio/#id): minuscole, numeri, trattini
-//   featured     true = tra i 4 in evidenza nella griglia; false = visibile con "Mostra tutti"
+//   featured     true = tra i 4 in evidenza nella griglia; false = visibile con "Mostra altri N progetti"
 //   draft        true = segnaposto [PROVVISORIO]
 //   title, category
 //   context      contesto professionale, azienda SEMPRE anonima (requisiti §1.2)
@@ -31,7 +31,8 @@ export const projectsSection = {
   labels: {
     explore: 'Esplora il progetto',
     caseStudy: 'Case study',
-    showAll: (count) => `Mostra tutti i progetti (${count})`,
+    // count = progetti in più rispetto a quelli in evidenza (calcolato dai dati)
+    showAll: (count) => (count === 1 ? 'Mostra un altro progetto' : `Mostra altri ${count} progetti`),
     showLess: 'Mostra meno',
     collapse: 'Riduci finestra',
     close: 'Chiudi approfondimento',

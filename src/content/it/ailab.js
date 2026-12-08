@@ -19,7 +19,8 @@ export const aiLabSection = {
   labels: {
     explore: 'Scopri il progetto',
     caseStudy: 'Progetto',
-    showAll: (count) => `Mostra tutti i progetti (${count})`,
+    // count = progetti in più rispetto a quelli in evidenza (calcolato dai dati)
+    showAll: (count) => (count === 1 ? 'Mostra un altro progetto' : `Mostra altri ${count} progetti`),
     showLess: 'Mostra meno',
     collapse: 'Riduci finestra',
     close: 'Chiudi approfondimento',

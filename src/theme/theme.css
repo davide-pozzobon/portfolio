@@ -37,6 +37,8 @@
   --bubble-influence: 150;
   --bubble-push: 1.4;
   --bubble-float: 6;
+  /* Smartphone/touch: solo fluttuazione, più leggera (px) */
+  --bubble-float-touch: 4;
   --bubble-glass:
     radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 32%),
     radial-gradient(circle at 50% 65%, rgba(121, 82, 217, 0.35) 0%, rgba(38, 32, 51, 0.75) 75%);
