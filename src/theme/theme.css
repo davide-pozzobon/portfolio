@@ -81,4 +81,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Espansione dei progetti: durata in secondi (la legge ProjectGrid.jsx) */
   --duration-expand: 0.45;
+  /* Comparsa progressiva delle sezioni */
+  --duration-reveal: 700ms;
+  /* Contatori KPI: durata in secondi (la legge KpiValue.jsx) */
+  --duration-count: 1.2;
 }

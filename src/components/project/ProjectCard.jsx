@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Icon } from '../ui/icons.jsx';
 import { TagList } from '../ui/Tag.jsx';
 import { ProjectMedia } from './ProjectMedia.jsx';
+import { KpiValue } from '../ui/KpiValue.jsx';
 import styles from './Project.module.css';
 
 // Anteprima del progetto: immagine, KPI (se presenti), titolo, categoria e contesto,
@@ -23,7 +24,9 @@ export function ProjectCard({ project, config, detailId, onOpen }) {
             {kpis.map((kpi) => (
               <div key={kpi.label} className={styles.cardKpi}>
                 <dt className={styles.kpiLabel}>{kpi.label}</dt>
-                <dd className={styles.kpiValue}>{kpi.value}</dd>
+                <dd className={styles.kpiValue}>
+                  <KpiValue value={kpi.value} />
+                </dd>
               </div>
             ))}
           </dl>

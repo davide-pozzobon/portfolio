@@ -1,0 +1,18 @@
+/* Comparsa progressiva delle sezioni: solo dissolvenza (valori nel tema).
+   Niente spostamento verticale: falserebbe la posizione di arrivo di
+   "Contattami", dei link diretti ai progetti e di "Torna su". */
+.reveal {
+  opacity: 0;
+  transition: opacity var(--duration-reveal) var(--ease-out);
+}
+
+.shown {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transition: none;
+  }
+}

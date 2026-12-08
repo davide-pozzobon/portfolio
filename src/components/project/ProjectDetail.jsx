@@ -3,6 +3,7 @@ import { Icon } from '../ui/icons.jsx';
 import { TagList } from '../ui/Tag.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
 import { ProjectMedia } from './ProjectMedia.jsx';
+import { KpiValue } from '../ui/KpiValue.jsx';
 import styles from './Project.module.css';
 
 const fadeIn = {
@@ -44,7 +45,9 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
             {project.kpis.map((kpi) => (
               <div key={kpi.label} className={styles.detailKpi}>
                 <dt className={styles.kpiLabel}>{kpi.label}</dt>
-                <dd className={styles.kpiValue}>{kpi.value}</dd>
+                <dd className={styles.kpiValue}>
+                  <KpiValue value={kpi.value} />
+                </dd>
               </div>
             ))}
           </dl>
