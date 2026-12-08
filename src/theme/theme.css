@@ -28,6 +28,15 @@
   --sphere-gradient: radial-gradient(circle at 32% 28%, #c4a8ff 0%, #8b5cf6 38%, #4c1d95 100%);
   --sphere-shadow: 0 12px 40px rgba(124, 58, 237, 0.45);
 
+  /* Bolle Tools & Technologies (effetto vetro) */
+  --bubble-lg: 116px;
+  --bubble-md: 100px;
+  --bubble-sm: 88px;
+  --bubble-glass:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(circle at 50% 65%, rgba(121, 82, 217, 0.35) 0%, rgba(38, 32, 51, 0.75) 75%);
+  --bubble-shadow: inset 0 0 22px rgba(167, 139, 250, 0.22), 0 10px 30px rgba(0, 0, 0, 0.45);
+
   /* Effetti luminosi (da usare con moderazione) */
   --glow-soft: 0 0 24px rgba(121, 82, 217, 0.25);
   --glow-strong: 0 0 40px rgba(121, 82, 217, 0.45);

@@ -1,0 +1,107 @@
+.area {
+  margin-top: var(--space-5);
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(121, 82, 217, 0.22), transparent 65%),
+    var(--color-surface);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Area delle bolle */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5) var(--space-7);
+  max-width: 860px;
+  margin: var(--space-7) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bolla in vetro: riflesso in alto a sinistra, alone viola interno */
+.bubble {
+  --bubble-size: var(--bubble-md);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  padding: var(--space-2);
+  border-radius: 50%;
+  text-align: center;
+  transform: translateY(var(--dy, 0));
+  background: var(--bubble-glass);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--bubble-shadow);
+  backdrop-filter: blur(6px);
+}
+
+.lg {
+  --bubble-size: var(--bubble-lg);
+}
+
+.md {
+  --bubble-size: var(--bubble-md);
+}
+
+.sm {
+  --bubble-size: var(--bubble-sm);
+}
+
+.symbol {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: calc(var(--bubble-size) * 0.26);
+  line-height: 1;
+}
+
+.logo {
+  width: 42%;
+  height: auto;
+}
+
+.name {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .area {
+    padding: var(--space-5) var(--space-3) var(--space-6);
+  }
+
+  .field {
+    gap: var(--space-5) var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .bubble {
+    --bubble-scale: 0.85;
+    width: calc(var(--bubble-size) * var(--bubble-scale));
+    height: calc(var(--bubble-size) * var(--bubble-scale));
+    transform: translateY(calc(var(--dy, 0) * 0.3));
+  }
+}

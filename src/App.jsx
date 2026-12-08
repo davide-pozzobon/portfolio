@@ -5,6 +5,7 @@ import { Header } from './components/sections/Header.jsx';
 import { Hero } from './components/sections/Hero.jsx';
 import { About } from './components/sections/About.jsx';
 import { Projects } from './components/sections/Projects.jsx';
+import { Skills } from './components/sections/Skills.jsx';
 import styles from './App.module.css';
 
 // Struttura della pagina: le sezioni vengono aggiunte qui, nell'ordine approvato (requisiti §2.1).
@@ -19,6 +20,7 @@ export default function App() {
             <Hero />
             <About />
             <Projects />
+            <Skills />
           </main>
         </div>
       </ProjectRouteProvider>

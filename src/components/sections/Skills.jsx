@@ -1,0 +1,25 @@
+import { skillsSection } from '../../content/it/skills.js';
+import { Section } from '../ui/Section.jsx';
+import { Icon } from '../ui/icons.jsx';
+import { TagList } from '../ui/Tag.jsx';
+import { Tools } from './Tools.jsx';
+import styles from './Skills.module.css';
+
+// Expertise & Skills: 4 macroaree (griglia 2×2), con subito sotto l'area Tools & Technologies.
+export function Skills() {
+  return (
+    <Section id={skillsSection.id} title={skillsSection.title} icon={skillsSection.icon} draft={skillsSection.draft}>
+      <ul className={styles.grid}>
+        {skillsSection.areas.map((area) => (
+          <li key={area.title} className={styles.card}>
+            <Icon name={area.icon} size={22} strokeWidth={1.75} className={styles.icon} />
+            <h3 className={styles.title}>{area.title}</h3>
+            <TagList tags={area.skills} label={`Competenze: ${area.title}`} />
+          </li>
+        ))}
+      </ul>
+
+      <Tools />
+    </Section>
+  );
+}
