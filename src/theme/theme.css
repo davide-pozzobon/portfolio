@@ -16,6 +16,7 @@
   --color-text-muted: #b9b5c6;    /* testi secondari */
   --color-accent-hover: #8a66e6;  /* accento al passaggio del mouse */
   --color-portrait-bg: #221a33;   /* riquadro del ritratto */
+  --color-tag-bg: rgba(121, 82, 217, 0.12);  /* sfondo di tag e riquadri KPI */
   --color-border: rgba(167, 139, 250, 0.18);
   --color-border-strong: rgba(167, 139, 250, 0.55);
 
@@ -31,6 +32,7 @@
   --glow-soft: 0 0 24px rgba(121, 82, 217, 0.25);
   --glow-strong: 0 0 40px rgba(121, 82, 217, 0.45);
   --gradient-accent: linear-gradient(135deg, #7952d9 0%, #a78bfa 100%);
+  --gradient-button: linear-gradient(135deg, #5b34c4 0%, #7952d9 100%); /* pulsanti con testo bianco: contrasto adeguato */
 
   /* Tipografia */
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -68,4 +70,6 @@
   --duration-base: 300ms;
   --duration-slow: 600ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Espansione dei progetti: durata in secondi (la legge ProjectGrid.jsx) */
+  --duration-expand: 0.45;
 }
