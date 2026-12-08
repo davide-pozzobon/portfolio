@@ -11,7 +11,9 @@
 - Mai inventare dati professionali (KPI, risultati, ruoli). Segnaposto sempre marcati [PROVVISORIO].
 - Niente download del CV.
 - Email: mai in chiaro nel codice, solo in forma offuscata (src/lib).
-- Non attivare GitHub Pages e non pubblicare senza approvazione esplicita.
+- Non pubblicare senza approvazione esplicita. Il sito si pubblica solo da `main` (GitHub Action).
+- Su `main` si scrive SOLO tramite pull request approvata da Davide. Mai push diretti su `main`.
+- Fase di sviluppo: `noindex` in index.html e fascia "Anteprima di sviluppo" attiva; si tolgono solo al lancio.
 - Repo PUBBLICO: codice, testi e cronologia sono visibili a tutti. Mai credenziali o dati riservati.
 - Solo librerie/servizi gratuiti; segnalare prima qualsiasi costo. Evitare dipendenze superflue.
 - Immagini: una sola per progetto, definita nei dati, usata in card e approfondimento. No stock con watermark, no loghi altrui.

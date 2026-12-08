@@ -936,3 +936,10 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 6 | Bolle Tools: prima statiche; la fisica (repulsione, collisioni, inerzia) è l'ultimo passo dello Step 1, come blocco separato. |
 | 7 | Fase 2 del metodo: "Design" come segnaposto (nome nei dati), decisione finale in fase contenuti. |
 | 8 | Tecnologie: React + Vite (base `/portfolio/`), CSS con variabili in un unico file tema, Motion per le transizioni, lucide-react per le icone, font self-hosted (@fontsource). Tutto gratuito. |
+
+## Appendice — Pubblicazione di prova (08/12/2026)
+
+- Il sito si pubblica su GitHub Pages solo dal branch `main`, tramite GitHub Action (`.github/workflows/deploy.yml`).
+- Su `main` si scrive solo con pull request approvata da Davide; lo sviluppo continua sul branch di lavoro.
+- Per tutta la fase di sviluppo: `noindex, nofollow` in `index.html` e fascia "Anteprima di sviluppo" visibile. Da togliere al lancio.
+- Strumenti (Tools): elenco, compreso ARXivar, da decidere in fase contenuti.
