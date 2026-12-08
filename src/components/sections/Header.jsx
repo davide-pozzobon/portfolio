@@ -16,6 +16,7 @@ export function Header() {
           type="button"
           className={styles.monogram}
           aria-label={header.monogramLabel}
+          data-page-start
           onClick={() => window.scrollTo({ top: 0 })}
         >
           {header.monogram}

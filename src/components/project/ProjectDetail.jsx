@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Icon } from '../ui/icons.jsx';
 import { TagList } from '../ui/Tag.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
+import { ProjectMedia } from './ProjectMedia.jsx';
 import styles from './Project.module.css';
 
 const fadeIn = {
@@ -9,11 +10,14 @@ const fadeIn = {
   animate: { opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.35 } },
 };
 
-// Approfondimento del progetto (case study), mostrato al posto della card.
+// Approfondimento del progetto, mostrato al posto della card.
 // Usa la STESSA immagine della card (stesso campo "image" nei dati).
+// Le sezioni di testo seguono "storyBlocks" della sezione (professionali e AI Lab ne hanno di diverse).
 export function ProjectDetail({ project, number, config, detailId, onClose }) {
   const { labels, storyBlocks } = config;
   const headingId = `${detailId}-title`;
+  const tags = project.tags ?? project.tech ?? [];
+  const links = (project.links ?? []).filter((l) => l.url);
 
   return (
     <div id={detailId} className={styles.detail} role="region" aria-labelledby={headingId}>
@@ -48,7 +52,7 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
       </motion.header>
 
       <motion.div layoutId={`media-${project.id}`} className={styles.detailMedia}>
-        <img src={project.image} alt={project.imageAlt} />
+        <ProjectMedia project={project} alt={project.imageAlt} />
       </motion.div>
 
       <motion.div {...fadeIn}>
@@ -66,11 +70,24 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
           )}
         </div>
 
-        {project.tags?.length > 0 && (
+        {tags.length > 0 && (
           <div className={styles.tags}>
             <h4 className="visually-hidden">{labels.tags}</h4>
-            <TagList tags={project.tags} label={labels.tags} />
+            <TagList tags={tags} label={labels.tags} />
           </div>
+        )}
+
+        {links.length > 0 && (
+          <ul className={styles.links} aria-label={labels.links}>
+            {links.map((link) => (
+              <li key={link.url}>
+                <a className={styles.link} href={link.url} target="_blank" rel="noopener noreferrer">
+                  <span>{link.label}</span>
+                  <Icon name="externalLink" size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
 
         <div className={styles.detailFooter}>

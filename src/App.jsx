@@ -6,9 +6,14 @@ import { Hero } from './components/sections/Hero.jsx';
 import { About } from './components/sections/About.jsx';
 import { Projects } from './components/sections/Projects.jsx';
 import { Skills } from './components/sections/Skills.jsx';
+import { AiLab } from './components/sections/AiLab.jsx';
+import { Method } from './components/sections/Method.jsx';
+import { Contact } from './components/sections/Contact.jsx';
+import { Footer } from './components/sections/Footer.jsx';
+import { BackToTop } from './components/ui/BackToTop.jsx';
 import styles from './App.module.css';
 
-// Struttura della pagina: le sezioni vengono aggiunte qui, nell'ordine approvato (requisiti §2.1).
+// Struttura della pagina: le sezioni nell'ordine approvato (requisiti §2.1).
 // MotionConfig reducedMotion="user": con "movimento ridotto" le animazioni di movimento si disattivano.
 export default function App() {
   return (
@@ -21,8 +26,13 @@ export default function App() {
             <About />
             <Projects />
             <Skills />
+            <AiLab />
+            <Method />
+            <Contact />
           </main>
+          <Footer />
         </div>
+        <BackToTop />
       </ProjectRouteProvider>
     </MotionConfig>
   );
