@@ -5,19 +5,23 @@ import { createBubbles, step } from '../lib/bubblePhysics.js';
 // - fieldRef: l'area che contiene le bolle (i confini); areaRef: dove si legge il cursore.
 // - Le bolle partono dalla disposizione statica e si muovono con "transform" (niente riflussi di pagina).
 // - Il ciclo si ferma quando l'area è fuori schermo o la scheda del browser è nascosta.
-// - Se enabled è false (touch, movimento ridotto) non fa nulla: resta la disposizione statica.
-export function useBubblePhysics(fieldRef, areaRef, enabled) {
+// mode:
+// - 'interactive' (mouse): fluttuazione + repulsione dal cursore;
+// - 'float' (smartphone/touch): solo fluttuazione lenta, nessuna reazione al tocco;
+// - null (movimento ridotto): non fa nulla, resta la disposizione statica.
+export function useBubblePhysics(fieldRef, areaRef, mode) {
   useEffect(() => {
     const field = fieldRef.current;
     const area = areaRef.current;
-    if (!enabled || !field || !area) return undefined;
+    if (!mode || !field || !area) return undefined;
+    const interactive = mode === 'interactive';
 
     const css = getComputedStyle(document.documentElement);
     const num = (name, fallback) => parseFloat(css.getPropertyValue(name)) || fallback;
     const params = {
       influence: num('--bubble-influence', 150),
       push: num('--bubble-push', 1.4),
-      float: num('--bubble-float', 6),
+      float: interactive ? num('--bubble-float', 6) : num('--bubble-float-touch', 4),
     };
 
     const items = [...field.children];
@@ -30,13 +34,19 @@ export function useBubblePhysics(fieldRef, areaRef, enabled) {
     let visible = false;
 
     const measure = () => {
+      // Casa = posizione nella disposizione statica (compreso il piccolo sfalsamento del CSS)
       items.forEach((el) => { el.style.transform = ''; });
+      const fr = field.getBoundingClientRect();
       layout = items.map((el) => {
         const r = el.offsetWidth / 2;
-        const cx = el.offsetLeft + r;
-        const cy = el.offsetTop + r;
-        const dy = parseFloat(getComputedStyle(el).getPropertyValue('--dy')) || 0;
-        return { cx, cy, hx: cx, hy: cy + dy, r };
+        const box = el.getBoundingClientRect();
+        return {
+          cx: el.offsetLeft + r,
+          cy: el.offsetTop + r,
+          hx: box.left - fr.left + box.width / 2,
+          hy: box.top - fr.top + box.height / 2,
+          r,
+        };
       });
       bounds = { left: 0, top: 0, right: field.clientWidth, bottom: field.clientHeight };
       bubbles = createBubbles(layout);
@@ -85,10 +95,12 @@ export function useBubblePhysics(fieldRef, areaRef, enabled) {
     measure();
     io.observe(field);
     ro.observe(field);
-    area.addEventListener('pointermove', onMove);
-    area.addEventListener('pointerleave', onLeave);
+    if (interactive) {
+      area.addEventListener('pointermove', onMove);
+      area.addEventListener('pointerleave', onLeave);
+    }
     document.addEventListener('visibilitychange', onVisibility);
-    field.dataset.physics = 'on';
+    field.dataset.physics = mode;
 
     return () => {
       stop();
@@ -100,5 +112,5 @@ export function useBubblePhysics(fieldRef, areaRef, enabled) {
       items.forEach((el) => { el.style.transform = ''; });
       delete field.dataset.physics;
     };
-  }, [fieldRef, areaRef, enabled]);
+  }, [fieldRef, areaRef, mode]);
 }

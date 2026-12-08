@@ -23,8 +23,9 @@
   text-align: center;
 }
 
-/* Area delle bolle */
+/* Area delle bolle (riferimento per le posizioni calcolate dalla fisica) */
 .field {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -36,9 +37,13 @@
   list-style: none;
 }
 
+/* Solo fluttuazione (smartphone/touch): un po' di margine sopra e sotto per muoversi */
+.drift {
+  padding-block: var(--space-2);
+}
+
 /* Con la fisica attiva: l'area delle bolle ha margine per muoversi (i confini) */
 .live {
-  position: relative;
   padding: var(--space-5) var(--space-4);
   margin-top: var(--space-5);
 }
