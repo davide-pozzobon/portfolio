@@ -32,6 +32,11 @@
   --bubble-lg: 116px;
   --bubble-md: 100px;
   --bubble-sm: 88px;
+  /* Fisica delle bolle (Tools): raggio d'influenza del cursore in px, forza della spinta,
+     ampiezza della fluttuazione in px. Valori letti da useBubblePhysics.js */
+  --bubble-influence: 150;
+  --bubble-push: 1.4;
+  --bubble-float: 6;
   --bubble-glass:
     radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 32%),
     radial-gradient(circle at 50% 65%, rgba(121, 82, 217, 0.35) 0%, rgba(38, 32, 51, 0.75) 75%);

@@ -36,6 +36,24 @@
   list-style: none;
 }
 
+/* Con la fisica attiva: l'area delle bolle ha margine per muoversi (i confini) */
+.live {
+  position: relative;
+  padding: var(--space-5) var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.live .bubble {
+  will-change: transform;
+}
+
+.hint {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 /* Bolla in vetro: riflesso in alto a sinistra, alone viola interno */
 .bubble {
   --bubble-size: var(--bubble-md);

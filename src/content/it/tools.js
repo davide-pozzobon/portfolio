@@ -12,7 +12,7 @@ export const toolsSection = {
   draft: true,
   title: 'Tools & Technologies',
   label: 'Strumenti e tecnologie utilizzati',
-  // Indicazione mostrata quando sarà attiva l'interazione con il cursore (Passo 7)
+  // Indicazione mostrata solo quando le bolle reagiscono al mouse (non su touch né con movimento ridotto)
   hint: 'Avvicina il mouse alle bolle',
   items: [
     { name: 'Dynamics 365', symbol: 'D365', color: '#c4b5fd', size: 'lg' },
