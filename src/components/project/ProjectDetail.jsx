@@ -24,13 +24,13 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
       </div>
 
       <motion.header {...fadeIn} className={styles.detailHead}>
-        <p className={styles.eyebrow}>
+        <p className={`${styles.eyebrow} ${styles.clearX}`}>
           {labels.caseStudy} {String(number).padStart(2, '0')} · {project.category}
         </p>
-        <h3 id={headingId} className={styles.detailTitle} tabIndex={-1} data-detail-heading>
+        <h3 id={headingId} className={`${styles.detailTitle} ${styles.clearX}`} tabIndex={-1} data-detail-heading>
           {project.title}
         </h3>
-        <p className={styles.meta}>
+        <p className={`${styles.meta} ${styles.clearX}`}>
           {project.context}
           <DraftBadge show={project.draft} className={styles.detailBadge} />
         </p>
