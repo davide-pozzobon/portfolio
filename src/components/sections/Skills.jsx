@@ -1,4 +1,4 @@
-import { skillsSection } from '../../content/it/skills.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { Section } from '../ui/Section.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { TagList } from '../ui/Tag.jsx';
@@ -7,6 +7,7 @@ import styles from './Skills.module.css';
 
 // Expertise & Skills: 4 macroaree (griglia 2×2), con subito sotto l'area Tools & Technologies.
 export function Skills() {
+  const { skillsSection } = useContent('skills');
   return (
     <Section id={skillsSection.id} title={skillsSection.title} icon={skillsSection.icon} draft={skillsSection.draft}>
       <ul className={styles.grid}>

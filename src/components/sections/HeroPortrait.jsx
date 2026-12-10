@@ -1,4 +1,4 @@
-import { site } from '../../content/it/site.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
 import { useReducedMotion, prefersSaveData } from '../../hooks/useReducedMotion.js';
 import styles from './HeroPortrait.module.css';
@@ -8,6 +8,7 @@ import styles from './HeroPortrait.module.css';
 // - altrimenti (nessun video, movimento ridotto, risparmio dati) → foto statica.
 // Il riquadro ha sempre le stesse dimensioni, quindi il layout non cambia.
 export function HeroPortrait() {
+  const { site } = useContent('site');
   const { portrait } = site;
   const reducedMotion = useReducedMotion();
   const showVideo = Boolean(portrait.video) && !reducedMotion && !prefersSaveData();

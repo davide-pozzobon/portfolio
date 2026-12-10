@@ -1,18 +1,31 @@
-import { about } from '../../content/it/about.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
+import { buildTimelineRows } from '../../lib/timelineRows.js';
 import { Section } from '../ui/Section.jsx';
 import { ImagePlaceholder } from '../ui/ImagePlaceholder.jsx';
 import styles from './About.module.css';
 
-// "Chi sono": composizione editoriale (foto + testo) e timeline del percorso.
+// "Chi sono": composizione editoriale (foto + testo), poi timeline del percorso.
+// Timeline: a sinistra il lavoro (aziende con i loro ruoli), a destra la formazione,
+// allineate per anno (vedi lib/timelineRows.js). Su schermi stretti la formazione va sotto.
 export function About() {
+  const { about } = useContent('about');
   const { photo, timeline } = about;
+  const { work, education } = timeline;
+  const rows = buildTimelineRows(work, education.items);
+  const eduTitleId = `${about.id}-education`;
 
   return (
     <Section id={about.id} title={about.title} icon={about.icon} draft={about.draft}>
       <div className={styles.intro}>
         <div className={styles.photo}>
           {photo.image ? (
-            <img src={photo.image} alt={photo.alt} loading="lazy" className={styles.photoImg} />
+            <img
+              src={photo.image}
+              alt={photo.alt}
+              loading="lazy"
+              className={styles.photoImg}
+              style={{ '--focus': photo.focus }}
+            />
           ) : (
             <ImagePlaceholder label={photo.placeholderLabel} />
           )}
@@ -27,21 +40,57 @@ export function About() {
       </div>
 
       <div className={styles.timeline}>
-        <h3 className={styles.timelineLabel}>{timeline.label}</h3>
-        <ol className={styles.steps}>
-          {timeline.items.map((item, i) => (
-            <li key={`${item.role}-${i}`} className={styles.step}>
-              <span className={styles.number} aria-hidden="true">
-                {i + 1}
-              </span>
-              <div className={styles.stepBody}>
-                <p className={styles.period}>{item.period}</p>
-                <p className={styles.org}>{item.org}</p>
-                <p className={styles.role}>{item.role}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.columns} style={{ '--rows': rows.count }}>
+          {/* Lavoro */}
+          <div className={`${styles.column} ${styles.work}`}>
+            <p className={styles.today}>{timeline.todayLabel}</p>
+            <ol className={styles.list} aria-label={timeline.workLabel}>
+              {work.map((company) => {
+                const span = rows.company(company);
+                return (
+                  <li key={company.company} className={styles.company} style={{ '--row': `${span.start} / ${span.end}` }}>
+                    <div className={styles.companyHead}>
+                      <p className={styles.companyName}>{company.company}</p>
+                      {company.description && <p className={styles.companyText}>{company.description}</p>}
+                    </div>
+                    <ol className={styles.roles}>
+                      {company.roles.map((role) => (
+                        <li key={role.year} className={styles.entry} style={{ '--row': rows.role(company, role.year) }}>
+                          <span className={styles.pill}>{role.year}</span>
+                          <div className={styles.entryBody}>
+                            <p className={styles.entryTitle}>{role.role}</p>
+                            <p className={styles.entryText}>{role.skills}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          {/* Formazione */}
+          <div className={`${styles.column} ${styles.education}`}>
+            <h3 id={eduTitleId} className={styles.columnTitle}>
+              {education.label}
+            </h3>
+            <ol className={styles.list} aria-labelledby={eduTitleId}>
+              {education.items.map((item) => (
+                <li key={item.title} className={styles.entry} style={{ '--row': rows.education(item.year) }}>
+                  <span className={styles.pill}>{item.year}</span>
+                  <div className={styles.entryBody}>
+                    <p className={styles.entryTitle}>{item.title}</p>
+                    {item.note && <p className={styles.entryText}>{item.note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <hr className={styles.divider} />
+        <p className={styles.offDuty}>{about.offDuty}</p>
       </div>
     </Section>
   );

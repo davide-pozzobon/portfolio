@@ -1,4 +1,4 @@
-import { contactSection } from '../../content/it/contact.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { BrandIcon } from '../ui/BrandIcon.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
@@ -10,6 +10,7 @@ import reveal from '../ui/Reveal.module.css';
 // Contatti: email (offuscata), LinkedIn, GitHub. Nessun CV.
 // È la destinazione di "Contattami" (Hero) e dell'icona email nell'intestazione.
 export function Contact() {
+  const { contactSection } = useContent('contact');
   const c = contactSection;
   const titleId = `${c.id}-title`;
   const [ref, shown] = useReveal();

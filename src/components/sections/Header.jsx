@@ -1,4 +1,4 @@
-import { site } from '../../content/it/site.js';
+import { useContent, useLanguage } from '../../hooks/useLanguage.jsx';
 import { BrandIcon } from '../ui/BrandIcon.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { scrollToSection } from '../../lib/scroll.js';
@@ -6,6 +6,7 @@ import styles from './Header.module.css';
 
 // Intestazione minimale: monogramma + icone di collegamento rapido. Nessun menu.
 export function Header() {
+  const { site } = useContent('site');
   const { header, ui } = site;
 
   return (
@@ -22,15 +23,43 @@ export function Header() {
           {header.monogram}
         </button>
 
-        <ul className={styles.links}>
-          {header.links.map((link) => (
-            <li key={link.type}>
-              <QuickLink link={link} draftLabel={ui.draftBadge} />
-            </li>
-          ))}
-        </ul>
+        <div className={styles.actions}>
+          <LanguageSwitch />
+          <ul className={styles.links}>
+            {header.links.map((link) => (
+              <li key={link.type}>
+                <QuickLink link={link} draftLabel={ui.draftBadge} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </header>
+  );
+}
+
+// Pulsante IT/EN: la lingua attiva è evidenziata; cambia lingua e aggiorna ?lang nell'indirizzo.
+function LanguageSwitch() {
+  const { lang, setLang } = useLanguage();
+  const { languageSwitch } = useContent('language');
+
+  return (
+    <div className={styles.lang} role="group" aria-label={languageSwitch.label}>
+      {languageSwitch.options.map((option) => (
+        <button
+          key={option.code}
+          type="button"
+          lang={option.code}
+          className={styles.langOption}
+          aria-pressed={lang === option.code}
+          aria-label={option.name}
+          title={option.name}
+          onClick={() => setLang(option.code)}
+        >
+          {option.short}
+        </button>
+      ))}
+    </div>
   );
 }
 
