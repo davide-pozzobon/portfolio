@@ -1,8 +1,17 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.1 — Layout e identità visiva approvati, decisioni del 07/12/2026 integrate**
+**Versione 1.2 — Bilingue IT/EN e "Chi sono" definitivo (decisioni del 10/12/2026)**
 
 ---
+
+## Registro modifiche v1.2
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Sito bilingue IT/EN: testi separati per lingua, scelta automatica della lingua, parametro `?lang`, pulsante IT/EN. | 7.4, 8 |
+| 2 | "Chi sono": testi definitivi, timeline stile LinkedIn con colonna Formazione allineata per anno, riga Off-duty. | 4.2 |
+| 3 | Eccezione alla regola sui nomi: nella timeline del "Chi sono" i datori di lavoro sono nominati. Restano anonimi ovunque altro (Progetti, AI Lab). | 1.2, 4.2, 7.5 |
+| 4 | Chiuse le decisioni aperte n.4 (istruttore di scacchi: incluso) e n.7 (descrizione dei datori di lavoro). | 11 |
 
 ## Registro modifiche v1.1
 
@@ -61,6 +70,7 @@ Il sito stesso rappresenterà un progetto di AI-assisted development, dalla defi
 - L'intelligenza artificiale deve rappresentare una componente del profilo professionale, senza oscurare l'esperienza consolidata.
 - Evitare la pubblicazione di informazioni aziendali riservate, dati personali di terzi e materiali non autorizzati.
 - **(v1.1) Non citare mai i nomi di aziende e clienti.** Usare descrizioni anonime del contesto (es. "azienda software", "studio professionale", "compagnia assicurativa"). Vale per testi, immagini, screenshot e nomi dei file.
+- **(v1.2) Unica eccezione:** nella timeline del "Chi sono" i datori di lavoro sono indicati con il loro nome (vedi 4.2). Nei progetti professionali e nell'AI Lab aziende e clienti restano sempre anonimi.
 
 ---
 
@@ -323,7 +333,18 @@ Prevedere:
 
 La timeline deve sintetizzare le tappe significative del percorso, senza replicare integralmente tutte le informazioni del curriculum.
 
-**(v1.1)** Nella timeline i datori di lavoro sono indicati in forma anonima (es. "Compagnia assicurativa", "Azienda software", "Studio professionale"). Se includere l'esperienza come istruttore di scacchi si decide in fase contenuti (vedi 11).
+*(v1.1: datori di lavoro anonimi nella timeline — superato dalla v1.2.)*
+
+**(v1.2) Timeline definitiva (stile LinkedIn)**
+
+- I datori di lavoro sono **nominati**, ciascuno con una breve descrizione (eccezione alla regola 1.2, valida solo qui).
+- **Colonna lavoro**: in cima solo l'etichetta "Oggi"; per ogni azienda: nome in evidenza → descrizione → per ogni ruolo: anno in una pill (rettangolo con angoli arrotondati) + ruolo + competenze separate da " · ". Un'azienda con più ruoli compare una sola volta, con i ruoli sotto; le pill stanno sui ruoli.
+- **Colonna Formazione** (metà larghezza, colore diverso dal lavoro): titoli di studio con pill dell'anno e nota a capo.
+- Le due colonne sono **allineate per anno**: righe di anni condivise, la pill di un anno è alla stessa altezza in entrambe; dove una colonna non ha voci la riga resta vuota.
+- Sotto 900px di larghezza (tablet verticale, telefono) la Formazione va sotto la timeline lavorativa.
+- Sotto le due timeline: linea di separazione e riga "Off-duty" (interessi) in corsivo, stessa grandezza del testo.
+- L'esperienza come istruttore di scacchi è inclusa.
+- Foto personale verticale (4:5), distinta da quella della Hero; su tablet e telefono resta 4:5 senza tagliare il viso.
 
 ---
 
@@ -791,6 +812,16 @@ Lingua iniziale: italiano, con utilizzo della terminologia professionale inglese
 
 Prevedere un'architettura che consenta eventualmente di introdurre una versione inglese in futuro, senza dover riprogettare completamente il sito.
 
+**(v1.2) Sito bilingue IT/EN**
+
+- Testi separati per lingua (`src/content/it/`, `src/content/en/`), stessa struttura. Se un testo inglese non c'è ancora, si mostra quello italiano.
+- Lingua all'apertura: parametro `?lang=it` / `?lang=en` nell'indirizzo, se presente; altrimenti lingua del browser italiana → IT, qualsiasi altra → EN.
+- Il parametro funziona insieme ai link diretti dei progetti (es. `.../portfolio/?lang=en#id-progetto`), utile per inviare il link giusto nelle candidature.
+- Pulsante IT/EN sempre visibile in alto. La scelta si ricorda solo nell'indirizzo (`?lang`), nessun salvataggio nel browser.
+- L'attributo `lang` della pagina segue la lingua attiva.
+- Limite noto: anteprima link (Open Graph) e titolo della pagina sono nell'HTML statico e restano in italiano; da rivalutare al lancio.
+- Nessun servizio esterno o a pagamento.
+
 ### 7.5 Pubblicazione e sicurezza
 
 - Configurare correttamente il percorso di pubblicazione su GitHub Pages.
@@ -798,7 +829,7 @@ Prevedere un'architettura che consenta eventualmente di introdurre una versione 
 - Non includere credenziali, chiavi API o dati riservati nel repository.
 - Considerare pubblici tutti i contenuti distribuiti attraverso il sito. **(v1.1)** Essendo il repository pubblico, anche il codice, i testi provvisori e la cronologia delle modifiche sono visibili a chiunque.
 - Verificare i materiali prima della pubblicazione.
-- **(v1.1)** Verificare che non compaiano nomi di aziende o clienti in testi, immagini, nomi dei file o cronologia del repository.
+- **(v1.1)** Verificare che non compaiano nomi di aziende o clienti in testi, immagini, nomi dei file o cronologia del repository. *(v1.2: eccetto la timeline del "Chi sono", vedi 1.2.)*
 
 ### 7.6 Anteprima link, favicon e titolo pagina *(nuovo in v1.1)*
 
@@ -825,6 +856,8 @@ Prima della pubblicazione definitiva verificare:
 - **(v1.1)** Funzionamento dei link diretti ai progetti (anche per progetti non in evidenza e per link inesistenti).
 - **(v1.1)** Stessa immagine in card e approfondimento per ogni progetto.
 - **(v1.1)** Funzionamento del pulsante "Torna su".
+- **(v1.2)** Lingua: scelta automatica dal browser, `?lang=it/en` (anche insieme a `#id`), pulsante IT/EN, attributo `lang` della pagina.
+- **(v1.2)** Timeline "Chi sono": pill dello stesso anno allineate tra lavoro e formazione; formazione sotto il lavoro su schermi stretti.
 - **(v1.1)** Email visibile e cliccabile per il visitatore, ma non presente in chiaro nel codice.
 - **(v1.1)** Corretta anteprima del link quando viene condiviso (Open Graph), favicon e titolo pagina.
 - **(v1.1)** Video della Hero: riproduzione in loop senza audio, foto statica di riserva funzionante.
@@ -914,10 +947,10 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 1 | Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina | Vedi 7.6 |
 | 2 | I tre indicatori della Hero | 2-3 parole ciascuno, concreti (es. "6+ anni di esperienza") |
 | 3 | Nome della fase 2 del metodo: "Design" (mockup) o "Progettazione" (documento) | Sceglierne uno e usarlo ovunque |
-| 4 | Esperienza come istruttore di scacchi: inserirla o no nella timeline | Vedi 4.2 |
+| 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
 | 5 | Instagram e Facebook: inserirli o no nei contatti | Vedi 4.8 |
 | 6 | Elenco completo dei progetti professionali e scelta dei 4 in evidenza | Vedi 4.3 |
-| 7 | Descrizione anonima di ciascun datore di lavoro | Es. "compagnia assicurativa", "azienda software", "studio professionale" |
+| 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
 | 8 | Progetti AI Lab da inserire | Vedi 4.6 |
 | 9 | Nomi delle 4 macroaree di competenza, competenze, strumenti | Vedi 4.4 e 4.5 |
 | 10 | Testi del metodo di lavoro | Vedi 4.7 |
@@ -943,3 +976,15 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 - Su `main` si scrive solo con pull request approvata da Davide; lo sviluppo continua sul branch di lavoro.
 - Per tutta la fase di sviluppo: `noindex, nofollow` in `index.html` e fascia "Anteprima di sviluppo" visibile. Da togliere al lancio.
 - Strumenti (Tools): elenco, compreso ARXivar, da decidere in fase contenuti.
+
+## Appendice — Decisioni del 10/12/2026 ("Chi sono" e bilingue)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Sito bilingue IT/EN, valido per tutte le sezioni; le sezioni non ancora tradotte mostrano in EN il testo italiano. |
+| 2 | Lingua: `?lang` vince sul browser; browser italiano → IT, altrimenti EN; scelta ricordata solo nell'URL. |
+| 3 | "Chi sono": testi definitivi IT/EN forniti da Davide, usati senza riformulazioni. Unica modifica: descrizione del gruppo assicurativo → "Compagnia assicurativa del Gruppo Generali." / "Insurance company of the Generali Group.". |
+| 4 | Titolo inglese della sezione: "About me". |
+| 5 | Timeline stile LinkedIn, colonna Formazione in colore distinto (azzurro), allineamento per anno; sotto 900px colonne impilate. |
+| 6 | Nomi delle aziende ammessi solo nella timeline del "Chi sono"; mai nei Progetti / AI Lab. |
+| 7 | Foto del "Chi sono" verticale 4:5 (`src/assets/images/about/ritratto-chi-sono.webp`), diversa da quella della Hero. Badge PROVVISORIO tolto dalla sezione. |

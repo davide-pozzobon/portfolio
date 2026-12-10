@@ -67,3 +67,58 @@
   color: var(--color-text);
   background: none;
 }
+
+/* Gruppo a destra: pulsante lingua + icone */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Pulsante IT/EN */
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.langOption {
+  min-width: 40px;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.langOption:hover {
+  color: var(--color-text);
+}
+
+.langOption[aria-pressed='true'] {
+  color: var(--color-text);
+  background: var(--gradient-button);
+}
+
+/* Smartphone: area di tocco più ampia, icone ravvicinate */
+@media (max-width: 640px) {
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .langOption {
+    min-width: 44px;
+    height: 38px;
+  }
+}

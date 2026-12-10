@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { toolsSection } from '../../content/it/tools.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
@@ -16,6 +16,7 @@ const OFFSETS = [0, -18, 22, -8, 14, -22, 8, 20, -12];
 // - Con "movimento ridotto": disposizione statica.
 // I nomi sono sempre scritti dentro le bolle: leggibili senza interagire.
 export function Tools() {
+  const { toolsSection } = useContent('tools');
   const { items } = toolsSection;
   const areaRef = useRef(null);
   const fieldRef = useRef(null);

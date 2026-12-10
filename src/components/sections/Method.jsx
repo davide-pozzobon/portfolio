@@ -1,10 +1,11 @@
-import { methodSection } from '../../content/it/method.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { Section } from '../ui/Section.jsx';
 import { Icon } from '../ui/icons.jsx';
 import styles from './Method.module.css';
 
 // "Il mio metodo": 4 fasi collegate. Orizzontali su desktop e tablet, verticali su smartphone.
 export function Method() {
+  const { methodSection } = useContent('method');
   return (
     <Section
       id={methodSection.id}

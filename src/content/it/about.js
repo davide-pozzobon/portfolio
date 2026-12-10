@@ -1,45 +1,100 @@
-// Sezione "Chi sono" (italiano). draft: true = segnaposto [PROVVISORIO].
-// Datori di lavoro SEMPRE in forma anonima (requisiti §1.2): la descrizione definitiva
-// di ciascuno si decide in fase contenuti (requisiti §11 n.7).
+// Sezione "Chi sono" (italiano). Testi definitivi approvati da Davide il 10/12/2026.
+// ECCEZIONE alla regola sui nomi: in questa sezione (timeline) i datori di lavoro sono nominati.
+// Nelle altre sezioni (Progetti, AI Lab) le aziende restano SEMPRE anonime.
+//
+// Timeline: ogni ruolo e ogni titolo di studio ha un anno ("year"). Le due colonne
+// (lavoro e formazione) sono allineate per anno in automatico: basta indicare l'anno giusto.
+// Le competenze sono scritte come nel testo approvato, separate da " · ".
+
+// Foto della sezione: src/assets/images/about/ritratto-chi-sono.webp (1122×1402, 4:5).
+// Finché il file non c'è si mostra il riquadro segnaposto.
+const photoFile = Object.values(
+  import.meta.glob('../../assets/images/about/ritratto-chi-sono.webp', { eager: true, import: 'default' }),
+)[0];
 
 export const about = {
   id: 'chi-sono',
-  draft: true,
+  draft: false,
   title: 'Chi sono',
   icon: 'user',
 
-  // image: null = mostra il riquadro segnaposto "Fotografia personale"
   photo: {
-    image: null,
+    image: photoFile ?? null,
     alt: 'Fotografia di Davide Pozzobon',
     placeholderLabel: 'Fotografia personale',
+    // Punto della foto che resta sempre visibile quando il riquadro la ritaglia (orizzontale, verticale)
+    focus: '50% 20%',
   },
 
   heading: 'Il mio percorso professionale',
   paragraphs: [
-    'Paragrafo segnaposto sul profilo: chi sono, da dove arrivo e come si è evoluto il mio ruolo tra Business e IT.',
-    'Paragrafo segnaposto sull’approccio: come lavoro con stakeholder, team tecnici e fornitori, e quali responsabilità ho gestito.',
-    'Paragrafo segnaposto sulla direzione di crescita: interessi tecnologici, automazione e sviluppo assistito dall’AI.',
+    'Sono un Business Analyst con un approccio analitico e multidisciplinare: faccio da raccordo tra business e tecnologia, trasformando esigenze operative in soluzioni digitali concrete.',
+    "Ho lavorato su piattaforme web, CRM ed ERP, integrazioni tra sistemi, migrazione dei dati, digitalizzazione documentale e automazione dei processi, anche attraverso l'utilizzo dell'intelligenza artificiale. Seguo i progetti end-to-end: dall'analisi dei requisiti al testing, fino al go-live e all'adozione e formazione da parte degli utenti.",
+    "Oggi sto ampliando le mie competenze nella comprensione dell'Agentic Coding e nell'AI-assisted Solution Building, sviluppando soluzioni con strumenti AI; un esempio di progetto concreto è proprio questo mio portfolio! Cerco contesti strutturati, innovativi e possibilmente internazionali.",
   ],
 
   timeline: {
-    label: 'Percorso professionale',
-    items: [
+    todayLabel: 'Oggi',
+    workLabel: 'Esperienze lavorative',
+    work: [
       {
-        period: '20XX – oggi',
-        org: 'Contesto aziendale anonimo (da definire)',
-        role: 'Digital Transformation Analyst',
+        company: 'Zaccariotto e Furlan',
+        description: 'Studio di servizi professionali (amministrazione, fisco, lavoro, controllo di gestione, attività straordinarie).',
+        roles: [
+          {
+            year: 2025,
+            role: 'Business Analyst & Digital Transformation',
+            skills:
+              'Processi e mappatura · Automazione · CRM · ERP · Integrazioni · Microsoft 365 · Project management · Gestione stakeholder',
+          },
+        ],
       },
       {
-        period: '20XX – 20XX',
-        org: 'Contesto aziendale anonimo (da definire)',
-        role: 'Business Analysis · Product Ownership',
+        company: 'TreCuori',
+        description: 'Azienda tecnologica del welfare aziendale.',
+        roles: [
+          {
+            year: 2021,
+            role: 'Business Analyst & System Architect',
+            skills:
+              'Processi · Raccolta dei requisiti · Analisi funzionale · Integrazione e migrazione dati · Automazione e AI · Architettura delle soluzioni · ERP · Project management',
+          },
+          {
+            year: 2017,
+            role: 'Account Manager & Operations',
+            skills:
+              'Welfare aziendale · Rapporto con il cliente · Coordinamento del team · Leadership · Formazione · Contabilità generale · Contabilità analitica · Controllo di gestione',
+          },
+        ],
       },
       {
-        period: '20XX – 20XX',
-        org: 'Esperienze precedenti e formazione',
-        role: 'Approfondimento da definire',
+        company: 'Alleanza Assicurazioni',
+        description: 'Compagnia assicurativa del Gruppo Generali.',
+        roles: [{ year: 2016, role: 'Consulente assicurativo', skills: 'Consulenza · Rapporto con il cliente · Vendita' }],
+      },
+      {
+        company: 'Circoli e Scuole di Scacchi',
+        description: null,
+        roles: [{ year: 2014, role: 'Istruttore di scacchi', skills: 'Didattica · Pensiero analitico · Strategia' }],
       },
     ],
+
+    education: {
+      label: 'Formazione',
+      items: [
+        {
+          year: 2021,
+          title: "Laurea in Scienze Politiche, Diritto dell'Economia – Università di Padova",
+          note: 'Tesi: "Business Plan: analisi di un\'idea imprenditoriale nel settore dell\'entertainment"',
+        },
+        {
+          year: 2010,
+          title: 'Diploma in Sistemi Informativi Aziendali – IIS Einaudi-Scarpa, Montebelluna',
+          note: '(Ragioniere programmatore)',
+        },
+      ],
+    },
   },
+
+  offDuty: 'Off-duty: Ballerino latino e urban | Sommelier AIS | Calisthenics | Ex atleta e istruttore di scacchi',
 };

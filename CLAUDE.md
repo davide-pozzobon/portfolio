@@ -8,6 +8,8 @@
 ## Regole assolute
 - Mai nomi di aziende o clienti: testi, alt delle immagini, nomi file, commit, commenti.
   Usare descrizioni anonime ("azienda software", "studio professionale", "compagnia assicurativa").
+  UNICA ECCEZIONE (decisione 10/12/2026): nella timeline del "Chi sono" (`content/*/about.js`) i datori
+  di lavoro sono nominati. MAI nei Progetti / AI Lab (testi, immagini, alt, nomi file), né in commit e commenti.
 - Mai inventare dati professionali (KPI, risultati, ruoli). Segnaposto sempre marcati [PROVVISORIO].
 - Niente download del CV.
 - Email: mai in chiaro nel codice, solo in forma offuscata (src/lib).
@@ -20,7 +22,13 @@
 
 ## Architettura
 - React + Vite, base path `/portfolio/` (sito su davide-pozzobon.github.io/portfolio/).
-- Testi e dati SOLO in `src/content/it/` (pronto per `en/`). Mai testi scritti nei componenti.
+- Testi e dati SOLO in `src/content/it/` e `src/content/en/`. Mai testi scritti nei componenti.
+- Bilingue IT/EN: i componenti leggono i testi con `useContent('nome-file')` (hooks/useLanguage.jsx).
+  Se in `en/` manca un file o un blocco, si mostra quello italiano. Stessa struttura e stessi `id` nelle due lingue.
+- Lingua: `?lang=it|en` nell'URL vince; altrimenti browser italiano → IT, tutto il resto → EN.
+  Il pulsante IT/EN aggiorna solo `?lang` nell'URL (nessun salvataggio nel browser); funziona insieme a `#id`.
+- Timeline "Chi sono": lavoro (azienda → descrizione → ruoli con pill dell'anno) e Formazione affiancate,
+  allineate per anno in automatico (`lib/timelineRows.js`); sotto 900px la Formazione va sotto.
 - Colori, font, spaziature, raggi, effetti SOLO in `src/theme/theme.css`.
 - Un progetto nuovo = una voce in `projects.js` / `ailab.js` + immagine. Nessun componente da modificare.
 - Ogni progetto ha `id` = link diretto `#id`.

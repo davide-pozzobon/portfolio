@@ -1,4 +1,5 @@
 import { MotionConfig } from 'motion/react';
+import { LanguageProvider } from './hooks/useLanguage.jsx';
 import { ProjectRouteProvider } from './hooks/useProjectRoute.jsx';
 import { projectIds } from './lib/projectIndex.js';
 import { Header } from './components/sections/Header.jsx';
@@ -14,26 +15,29 @@ import { BackToTop } from './components/ui/BackToTop.jsx';
 import styles from './App.module.css';
 
 // Struttura della pagina: le sezioni nell'ordine approvato (requisiti §2.1).
+// LanguageProvider: lingua attiva (IT/EN) per tutti i testi, vedi hooks/useLanguage.jsx.
 // MotionConfig reducedMotion="user": con "movimento ridotto" le animazioni di movimento si disattivano.
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ProjectRouteProvider knownIds={projectIds}>
-        <div className={styles.page}>
-          <Header />
-          <main>
-            <Hero />
-            <About />
-            <Projects />
-            <Skills />
-            <AiLab />
-            <Method />
-            <Contact />
-          </main>
-          <Footer />
-        </div>
-        <BackToTop />
-      </ProjectRouteProvider>
+      <LanguageProvider>
+        <ProjectRouteProvider knownIds={projectIds}>
+          <div className={styles.page}>
+            <Header />
+            <main>
+              <Hero />
+              <About />
+              <Projects />
+              <Skills />
+              <AiLab />
+              <Method />
+              <Contact />
+            </main>
+            <Footer />
+          </div>
+          <BackToTop />
+        </ProjectRouteProvider>
+      </LanguageProvider>
     </MotionConfig>
   );
 }

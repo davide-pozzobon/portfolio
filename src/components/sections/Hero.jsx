@@ -1,4 +1,4 @@
-import { site } from '../../content/it/site.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { Button } from '../ui/Button.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
 import { scrollToSection } from '../../lib/scroll.js';
@@ -8,6 +8,7 @@ import styles from './Hero.module.css';
 
 // Hero: riquadro di presentazione + riquadro ritratto (Bento asimmetrico) + 3 indicatori.
 export function Hero() {
+  const { site } = useContent('site');
   const { hero } = site;
 
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { backToTop } from '../../content/it/contact.js';
+import { useContent } from '../../hooks/useLanguage.jsx';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { Icon } from './icons.jsx';
 import styles from './BackToTop.module.css';
@@ -9,6 +9,7 @@ import styles from './BackToTop.module.css';
 // - Su smartphone compare solo quando si scorre verso l'alto (cioè quando serve) e si
 //   nasconde scorrendo verso il basso, così non copre i pulsanti a tutta larghezza.
 export function BackToTop() {
+  const { backToTop } = useContent('contact');
   const narrow = useMediaQuery('(max-width: 640px)');
   const [visible, setVisible] = useState(false);
 
