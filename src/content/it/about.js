@@ -6,11 +6,8 @@
 // (lavoro e formazione) sono allineate per anno in automatico: basta indicare l'anno giusto.
 // Le competenze sono scritte come nel testo approvato, separate da " · ".
 
-// Foto della sezione: src/assets/images/about/ritratto-chi-sono.webp (1122×1402, 4:5).
-// Finché il file non c'è si mostra il riquadro segnaposto.
-const photoFile = Object.values(
-  import.meta.glob('../../assets/images/about/ritratto-chi-sono.webp', { eager: true, import: 'default' }),
-)[0];
+// Foto della sezione (verticale 4:5, 1122×1402), diversa da quella della Hero.
+import photoFile from '../../assets/images/about/ritratto-chi-sono.webp';
 
 export const about = {
   id: 'chi-sono',
@@ -19,7 +16,7 @@ export const about = {
   icon: 'user',
 
   photo: {
-    image: photoFile ?? null,
+    image: photoFile,
     alt: 'Fotografia di Davide Pozzobon',
     placeholderLabel: 'Fotografia personale',
     // Punto della foto che resta sempre visibile quando il riquadro la ritaglia (orizzontale, verticale)

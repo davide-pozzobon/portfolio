@@ -1,11 +1,8 @@
 // "About me" section (English). Final texts approved by Davide on 10/12/2026.
 // Same structure as content/it/about.js: see the notes there.
 
-// Foto della sezione: src/assets/images/about/ritratto-chi-sono.webp (1122×1402, 4:5).
-// Finché il file non c'è si mostra il riquadro segnaposto.
-const photoFile = Object.values(
-  import.meta.glob('../../assets/images/about/ritratto-chi-sono.webp', { eager: true, import: 'default' }),
-)[0];
+// Foto della sezione (verticale 4:5, 1122×1402), diversa da quella della Hero.
+import photoFile from '../../assets/images/about/ritratto-chi-sono.webp';
 
 export const about = {
   id: 'chi-sono', // the section id does not change with the language
@@ -14,7 +11,7 @@ export const about = {
   icon: 'user',
 
   photo: {
-    image: photoFile ?? null,
+    image: photoFile,
     alt: 'Photo of Davide Pozzobon',
     placeholderLabel: 'Personal photo',
     focus: '50% 20%',
