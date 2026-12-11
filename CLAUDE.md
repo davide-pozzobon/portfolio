@@ -14,7 +14,9 @@
 - Niente download del CV.
 - Email: mai in chiaro nel codice, solo in forma offuscata (src/lib).
 - Non pubblicare senza approvazione esplicita. Il sito si pubblica solo da `main` (GitHub Action).
-- Su `main` si scrive SOLO tramite pull request approvata da Davide. Mai push diretti su `main`.
+- Su `main` si scrive SOLO tramite pull request. Mai push diretti su `main`.
+  Regola temporanea (11/12/2026), finché il sito non è condiviso: a fine lavoro, dopo i test, Claude fa il merge
+  della propria PR su `main` (il sito va online per il collaudo dal vivo) e avvisa quando la GitHub Action ha finito.
 - Fase di sviluppo: `noindex` in index.html e fascia "Anteprima di sviluppo" attiva; si tolgono solo al lancio.
 - Repo PUBBLICO: codice, testi e cronologia sono visibili a tutti. Mai credenziali o dati riservati.
 - Solo librerie/servizi gratuiti; segnalare prima qualsiasi costo. Evitare dipendenze superflue.
@@ -29,6 +31,10 @@
   Il pulsante IT/EN aggiorna solo `?lang` nell'URL (nessun salvataggio nel browser); funziona insieme a `#id`.
 - Timeline "Chi sono": lavoro (azienda → descrizione → ruoli con pill dell'anno) e Formazione affiancate,
   allineate per anno in automatico (`lib/timelineRows.js`); sotto 900px la Formazione va sotto.
+  Formazione: periodo `start`/`end`, pill all'anno di inizio, segmento oro fino all'anno di fine (linea non in scala),
+  nessuna intestazione visibile, colore `--color-edu` (oro tenue).
+- Barra in alto fissa (sticky), altezza nel token `--header-height`; `scroll-padding-top` in global.css tiene
+  link `#id` e sezioni sotto la barra. Ogni nuovo elemento fisso/sticky deve tenerne conto (z-index barra 40, "Torna su" 50).
 - Colori, font, spaziature, raggi, effetti SOLO in `src/theme/theme.css`.
 - Un progetto nuovo = una voce in `projects.js` / `ailab.js` + immagine. Nessun componente da modificare.
 - Ogni progetto ha `id` = link diretto `#id`.

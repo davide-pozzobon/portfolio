@@ -4,37 +4,40 @@ import { Icon } from '../ui/icons.jsx';
 import { scrollToSection } from '../../lib/scroll.js';
 import styles from './Header.module.css';
 
-// Intestazione minimale: monogramma + icone di collegamento rapido. Nessun menu.
+// Intestazione minimale: monogramma + pulsante lingua + icone di collegamento rapido. Nessun menu.
+// La barra resta fissa in alto durante lo scorrimento (sticky); la fascia "Anteprima" scorre via.
 export function Header() {
   const { site } = useContent('site');
   const { header, ui } = site;
 
   return (
-    <header className={styles.header}>
+    <>
       {ui.showDraftBanner && <p className={styles.banner}>{ui.draftBanner}</p>}
-      <div className={styles.bar}>
-        <button
-          type="button"
-          className={styles.monogram}
-          aria-label={header.monogramLabel}
-          data-page-start
-          onClick={() => window.scrollTo({ top: 0 })}
-        >
-          {header.monogram}
-        </button>
+      <header className={styles.header}>
+        <div className={styles.bar}>
+          <button
+            type="button"
+            className={styles.monogram}
+            aria-label={header.monogramLabel}
+            data-page-start
+            onClick={() => window.scrollTo({ top: 0 })}
+          >
+            {header.monogram}
+          </button>
 
-        <div className={styles.actions}>
-          <LanguageSwitch />
-          <ul className={styles.links}>
-            {header.links.map((link) => (
-              <li key={link.type}>
-                <QuickLink link={link} draftLabel={ui.draftBadge} />
-              </li>
-            ))}
-          </ul>
+          <div className={styles.actions}>
+            <LanguageSwitch />
+            <ul className={styles.links}>
+              {header.links.map((link) => (
+                <li key={link.type}>
+                  <QuickLink link={link} draftLabel={ui.draftBadge} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
 

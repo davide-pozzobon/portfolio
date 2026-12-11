@@ -70,16 +70,20 @@ export const about = {
       },
     ],
 
+    // Formazione: periodo da "start" a "end". La pill sta alla riga dell'anno di inizio;
+    // un segmento colorato sale fino alla posizione dell'anno di fine.
     education: {
-      label: 'Education',
+      label: 'Education', // non mostrata: solo etichetta per i lettori di schermo
       items: [
         {
-          year: 2021,
+          start: 2021,
+          end: 2024,
           title: "Bachelor's degree in Political Science, Economic Law – University of Padua",
           note: 'Thesis: "Business Plan: analysis of a business idea in the entertainment industry"',
         },
         {
-          year: 2010,
+          start: 2010,
+          end: 2015,
           title: 'Diploma in Business Information Systems – IIS Einaudi-Scarpa, Montebelluna',
           note: '(Accounting & IT technical diploma)',
         },

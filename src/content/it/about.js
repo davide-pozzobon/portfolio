@@ -76,16 +76,20 @@ export const about = {
       },
     ],
 
+    // Formazione: periodo da "start" a "end". La pill sta alla riga dell'anno di inizio;
+    // un segmento colorato sale fino alla posizione dell'anno di fine.
     education: {
-      label: 'Formazione',
+      label: 'Formazione', // non mostrata: solo etichetta per i lettori di schermo
       items: [
         {
-          year: 2021,
+          start: 2021,
+          end: 2024,
           title: "Laurea in Scienze Politiche, Diritto dell'Economia – Università di Padova",
           note: 'Tesi: "Business Plan: analisi di un\'idea imprenditoriale nel settore dell\'entertainment"',
         },
         {
-          year: 2010,
+          start: 2010,
+          end: 2015,
           title: 'Diploma in Sistemi Informativi Aziendali – IIS Einaudi-Scarpa, Montebelluna',
           note: '(Ragioniere programmatore)',
         },
