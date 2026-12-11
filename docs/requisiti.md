@@ -1,8 +1,14 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.3 — Formazione con periodi, colore oro, barra fissa (decisioni dell'11/12/2026)**
+**Versione 1.4 — Formazione con due pill per titolo (decisioni dell'11/12/2026)**
 
 ---
+
+## Registro modifiche v1.4
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Formazione: due pill per titolo (anno di fine in alto, anno di inizio in basso) al posto della pill unica "inizio – fine"; titolo e descrizione in mezzo, lungo il segmento oro. Stessa logica su telefono. | 4.2 |
 
 ## Registro modifiche v1.3
 
@@ -352,10 +358,10 @@ La timeline deve sintetizzare le tappe significative del percorso, senza replica
 - I datori di lavoro sono **nominati**, ciascuno con una breve descrizione (eccezione alla regola 1.2, valida solo qui).
 - **Colonna lavoro**: in cima solo l'etichetta "Oggi"; per ogni azienda: nome in evidenza → descrizione → per ogni ruolo: anno in una pill (rettangolo con angoli arrotondati) + ruolo + competenze separate da " · ". Un'azienda con più ruoli compare una sola volta, con i ruoli sotto; le pill stanno sui ruoli.
 - **Colonna Formazione** (metà larghezza, colore diverso dal lavoro): titoli di studio con pill dell'anno e nota a capo.
-  - *(v1.3)* La pill mostra il **periodo** ("2021 – 2024") e sta alla riga dell'anno di inizio. Un **segmento oro** più spesso sale lungo la linea fino a una piccola tacca all'anno di fine. La linea non è in scala: l'anno di fine si colloca tra le righe vicine (es. 2024 tra 2025 e 2021).
+  - *(v1.4, sostituisce la pill unica della v1.3)* Per ogni titolo **due pill**: l'anno di fine in alto e l'anno di inizio in basso, alla stessa altezza della pill dello stesso anno nel lavoro (es. 2021 con TreCuori). Titolo e descrizione stanno **in mezzo**, lungo un **segmento oro** più spesso che unisce le due pill. La linea non è in scala: l'anno di fine si colloca tra le righe vicine (es. 2024 tra 2025 e 2021). Se il testo è più alto dello spazio disponibile, la colonna lavoro si allunga in quel punto, tra due aziende. Per i lettori di schermo il periodo è letto come "2021 – 2024".
   - *(v1.3)* Nessuna intestazione visibile "Formazione" (resta solo come etichetta per i lettori di schermo).
   - *(v1.3)* Colore **oro tenue** (`--color-edu` in theme.css), non acceso, contrasto ≥ 4.5:1 sul fondo scuro.
-  - *(v1.3)* Con le colonne impilate ogni titolo ha il segmento oro accanto per tutta la sua altezza e la pill con il periodo.
+  - *(v1.4)* Con le colonne impilate stessa logica: pill di fine, testo lungo il segmento oro, pill di inizio.
 - Le due colonne sono **allineate per anno**: righe di anni condivise, la pill di un anno è alla stessa altezza in entrambe; dove una colonna non ha voci la riga resta vuota.
 - Sotto 900px di larghezza (tablet verticale, telefono) la Formazione va sotto la timeline lavorativa.
 - Sotto le due timeline: linea di separazione e riga "Off-duty" (interessi), stessa grandezza del testo, senza corsivo *(v1.3)*.
@@ -1015,3 +1021,5 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 3 | Tolta l'intestazione visibile "Formazione"/"Education". Off-duty senza corsivo. |
 | 4 | Barra in alto fissa (sticky) su tutti i dispositivi, compatta su smartphone; la fascia "Anteprima di sviluppo" scorre via. Altezza nel token `--header-height`; `scroll-padding-top` evita che i link finiscano sotto la barra. |
 | 5 | Fino a quando il sito non è condiviso: a fine lavoro, dopo i test, Claude unisce la propria PR su `main` (pubblicazione) e avvisa quando la GitHub Action ha finito. |
+| 6 | (v1.4) Formazione: due pill per titolo (fine in alto, inizio in basso allineato al lavoro), testo in mezzo lungo il segmento oro; lo spazio in più cade nella colonna lavoro tra due aziende. Sostituisce la pill unica del punto 1. |
+| 7 | Claude comunica con Davide sempre in italiano, anche quando lavora su testi in inglese. |
