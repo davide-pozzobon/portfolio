@@ -71,23 +71,26 @@ export function About() {
 
           {/* Formazione (senza intestazione visibile: l'etichetta è solo per i lettori di schermo) */}
           <div className={`${styles.column} ${styles.education}`}>
-            {/* Segmenti dei periodi: solo grafica, dall'anno di fine fino alla pill dell'anno di inizio */}
-            <div className={styles.periods} aria-hidden="true">
-              {education.items.map((item) => {
-                const span = rows.period(item);
-                return <span key={item.title} className={styles.period} style={{ '--row': `${span.start} / ${span.end}` }} />;
-              })}
-            </div>
             <ol className={styles.list} aria-label={education.label}>
               {education.items.map((item) => (
-                <li key={item.title} className={styles.entry} style={{ '--row': rows.education(item) }}>
-                  <span className={styles.pill}>
-                    {item.start} – {item.end}
+                <li key={item.title} className={styles.study} style={{ '--row': rows.education(item) }}>
+                  {/* Solo grafica: pill dell'anno di fine (in alto), segmento oro, pill dell'anno di inizio (in basso) */}
+                  <span className={`${styles.pill} ${styles.studyEnd}`} aria-hidden="true">
+                    {item.end}
                   </span>
-                  <div className={styles.entryBody}>
-                    <p className={styles.entryTitle}>{item.title}</p>
+                  <span className={styles.studyLine} aria-hidden="true" />
+                  <div className={`${styles.entryBody} ${styles.studyBody}`}>
+                    <p className={styles.entryTitle}>
+                      <span className="visually-hidden">
+                        {item.start} – {item.end}:{' '}
+                      </span>
+                      {item.title}
+                    </p>
                     {item.note && <p className={styles.entryText}>{item.note}</p>}
                   </div>
+                  <span className={`${styles.pill} ${styles.studyStart}`} aria-hidden="true">
+                    {item.start}
+                  </span>
                 </li>
               ))}
             </ol>

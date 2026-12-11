@@ -8,9 +8,12 @@
 // I numeri di riga sono relativi agli elenchi (la riga 1 della griglia è quella di "Oggi" / "Formazione").
 
 //
-// Formazione: ogni titolo ha un periodo (start–end). Anche l'anno di fine entra tra gli anni:
-// la sua riga è vuota (altezza zero) e segna la posizione in cui finisce il segmento colorato,
-// tra gli anni vicini (es. 2024 tra 2025 e 2021). La linea non è in scala.
+// Formazione: ogni titolo ha un periodo (start–end). Anche l'anno di fine entra tra gli anni.
+// Il titolo occupa le righe dall'anno di fine all'anno di inizio:
+//   - riga di intestazione dell'anno di fine: pill dell'anno di fine;
+//   - riga della voce dell'anno di fine: titolo e nota (se più alti, allungano la colonna lavoro in quel punto);
+//   - riga della voce dell'anno di inizio: pill dell'anno di inizio, alla stessa altezza delle pill del lavoro.
+// La linea non è in scala (es. 2024 cade tra 2025 e 2021).
 
 export function buildTimelineRows(work, education) {
   const years = [
@@ -39,14 +42,9 @@ export function buildTimelineRows(work, education) {
       return entryRow(year) - headRow(company.roles[0].year);
     },
 
-    // Titolo di studio: la voce (pill del periodo + testo) sta alla riga dell'anno di inizio
+    // Titolo di studio: dalla riga di intestazione dell'anno di fine alla voce dell'anno di inizio
     education(item) {
-      return entryRow(item.start);
-    },
-
-    // Segmento del periodo: dalla posizione dell'anno di fine fino alla riga della voce
-    period(item) {
-      return { start: headRow(item.end), end: entryRow(item.start) };
+      return `${headRow(item.end)} / ${entryRow(item.start) + 1}`;
     },
   };
 }

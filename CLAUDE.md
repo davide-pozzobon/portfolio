@@ -4,6 +4,7 @@
 - Davide è Business Analyst, non programmatore: spiegare le scelte tecniche in modo semplice.
 - Risposte sintetiche, sincere e critiche. Mai informazioni inventate.
 - Si lavora per piani: nessun passo successivo senza approvazione esplicita.
+- Comunica con Davide sempre in italiano, anche quando lavori su testi in inglese.
 
 ## Regole assolute
 - Mai nomi di aziende o clienti: testi, alt delle immagini, nomi file, commit, commenti.
@@ -31,8 +32,9 @@
   Il pulsante IT/EN aggiorna solo `?lang` nell'URL (nessun salvataggio nel browser); funziona insieme a `#id`.
 - Timeline "Chi sono": lavoro (azienda → descrizione → ruoli con pill dell'anno) e Formazione affiancate,
   allineate per anno in automatico (`lib/timelineRows.js`); sotto 900px la Formazione va sotto.
-  Formazione: periodo `start`/`end`, pill all'anno di inizio, segmento oro fino all'anno di fine (linea non in scala),
-  nessuna intestazione visibile, colore `--color-edu` (oro tenue).
+  Formazione: periodo `start`/`end`, due pill per titolo: anno di fine in alto, testo in mezzo lungo il segmento oro,
+  anno di inizio in basso allineato alle pill del lavoro (linea non in scala; il testo può allungare la colonna lavoro
+  tra due aziende). Stessa logica su telefono. Nessuna intestazione visibile, colore `--color-edu` (oro tenue).
 - Barra in alto fissa (sticky), altezza nel token `--header-height`; `scroll-padding-top` in global.css tiene
   link `#id` e sezioni sotto la barra. Ogni nuovo elemento fisso/sticky deve tenerne conto (z-index barra 40, "Torna su" 50).
 - Colori, font, spaziature, raggi, effetti SOLO in `src/theme/theme.css`.

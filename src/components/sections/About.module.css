@@ -54,7 +54,7 @@
 }
 
 .education {
-  --pill-w: var(--timeline-period-width); /* pill più larga: contiene il periodo "2021 – 2024" */
+  --pill-w: var(--timeline-pill-width);
   --tl-accent: var(--color-edu);
   --tl-border: var(--color-edu-border);
   --tl-bg: var(--color-edu-bg);
@@ -128,7 +128,7 @@
 }
 
 .pill {
-  position: relative; /* sopra la linea e ai segmenti dei periodi */
+  position: relative; /* sopra la linea e al segmento oro */
   z-index: 2;
   display: block;
   padding: 3px 0;
@@ -159,47 +159,45 @@
   color: var(--color-text-muted);
 }
 
-/* Formazione: segmento del periodo, più spesso e pieno della linea base.
-   Su schermi larghi è un elemento a parte che va dall'anno di fine alla pill dell'anno di inizio;
-   a colonne impilate segue l'altezza della voce. */
-.periods {
-  display: none;
-}
-
-.period,
-.education .entry::before {
+/* Formazione: per ogni titolo pill dell'anno di fine (in alto), testo in mezzo lungo il
+   segmento oro, pill dell'anno di inizio (in basso). Righe: fine · testo · ... · inizio. */
+.study {
   position: relative;
+  display: grid;
+  grid-template-columns: var(--pill-w) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: var(--space-4);
 }
 
-.period::before,
-.education .entry::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--pill-w) / 2 - 2px);
+.studyEnd {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
+
+.studyBody {
+  grid-column: 2;
+  grid-row: 2;
+  padding: var(--space-2) 0 var(--space-4);
+}
+
+.studyStart {
+  grid-column: 1;
+  grid-row: -2 / -1;
+  align-self: start;
+}
+
+/* Segmento oro, più spesso e pieno della linea base: dal centro della pill di fine
+   al centro di quella di inizio (le pill lo coprono alle estremità) */
+.studyLine {
+  grid-column: 1;
+  grid-row: 1 / -2;
+  justify-self: center;
+  z-index: 1;
   width: 4px;
+  margin: 14px 0 -14px;
   border-radius: 2px;
   background: var(--tl-line);
-}
-
-/* Tacca orizzontale all'anno di fine */
-.period::after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: calc(var(--pill-w) / 2 - 8px);
-  width: 16px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--tl-line);
-}
-
-.period::before {
-  top: 0;
-  bottom: -14px; /* scende fin sotto la pill (che lo copre) */
-}
-
-.education .entry {
-  position: relative;
 }
 
 /* Sotto le timeline: separatore e interessi */
@@ -253,26 +251,9 @@
     grid-row: var(--row);
   }
 
-  /* Segmenti dei periodi sovrapposti alla colonna Formazione, sulle stesse righe */
-  .list,
-  .periods {
-    grid-column: 1;
-  }
-
-  .periods {
-    grid-row: 2 / -1;
-    display: grid;
-    grid-template-rows: subgrid;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .period {
+  .study {
     grid-row: var(--row);
-  }
-
-  .education .entry::before {
-    display: none;
+    grid-template-rows: subgrid;
   }
 }
 
@@ -282,12 +263,10 @@
     margin-top: var(--space-6);
   }
 
-  /* Segmento del periodo lungo tutta la voce */
-  .education .entry::before {
-    top: 0;
-    bottom: var(--space-4);
+  /* Spazio tra un titolo e l'altro */
+  .study + .study {
+    margin-top: var(--space-6);
   }
-
 }
 
 /* Tablet */
