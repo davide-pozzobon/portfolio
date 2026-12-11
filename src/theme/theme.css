@@ -20,10 +20,10 @@
   --color-border: rgba(167, 139, 250, 0.18);
   --color-border-strong: rgba(167, 139, 250, 0.55);
 
-  /* Timeline "Chi sono": colonna Formazione (colore distinto dal viola del lavoro) */
-  --color-edu: #60a5fa;
-  --color-edu-border: rgba(96, 165, 250, 0.55);
-  --color-edu-bg: rgba(96, 165, 250, 0.12);
+  /* Timeline "Chi sono": colonna Formazione, oro tenue (distinto dal viola del lavoro) */
+  --color-edu: #d4b35e;
+  --color-edu-border: rgba(212, 179, 94, 0.55);
+  --color-edu-bg: rgba(212, 179, 94, 0.12);
 
   /* Segnaposto "PROVVISORIO" (solo durante lo sviluppo) */
   --color-draft: #f5c46b;
@@ -80,6 +80,13 @@
   --content-max-width: 1120px;
   --page-gutter: clamp(1rem, 4vw, 2rem);
   --timeline-pill-width: 3.75rem; /* larghezza delle pill degli anni nella timeline */
+  --timeline-period-width: 6.5rem; /* pill dei periodi della formazione ("2021 – 2024") */
+
+  /* Barra fissa in alto (logo, IT/EN, icone) */
+  --header-height: 4rem;                       /* desktop e tablet; su smartphone vedi sotto */
+  --color-header-bg: rgba(12, 12, 16, 0.82);   /* --color-bg semitrasparente */
+  --header-blur: 12px;
+  --z-header: 40;                              /* sopra il contenuto, sotto "Torna su" (50) */
 
   /* Raggi degli angoli */
   --radius-sm: 8px;
@@ -98,4 +105,11 @@
   --duration-reveal: 700ms;
   /* Contatori KPI: durata in secondi (la legge KpiValue.jsx) */
   --duration-count: 1.2;
+}
+
+/* Smartphone: barra fissa compatta */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 3.5rem;
+  }
 }

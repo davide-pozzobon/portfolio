@@ -13,7 +13,6 @@
   background: var(--color-card-soft);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  scroll-margin-top: var(--space-4);
   transition:
     border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);
@@ -208,7 +207,7 @@
 /* La X resta visibile in alto mentre si scorre l'approfondimento */
 .toolbar {
   position: sticky;
-  top: var(--space-3);
+  top: calc(var(--header-height) + var(--space-3)); /* sotto la barra fissa */
   z-index: 5;
   display: flex;
   justify-content: flex-end;

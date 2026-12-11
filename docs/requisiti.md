@@ -1,8 +1,18 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.2 — Bilingue IT/EN e "Chi sono" definitivo (decisioni del 10/12/2026)**
+**Versione 1.3 — Formazione con periodi, colore oro, barra fissa (decisioni dell'11/12/2026)**
 
 ---
+
+## Registro modifiche v1.3
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Formazione: ogni titolo di studio ha un periodo (inizio – fine) e un segmento evidenziato sulla linea dall'anno di fine all'anno di inizio; nessuna intestazione visibile "Formazione". | 4.2 |
+| 2 | Colore della Formazione: oro tenue (al posto dell'azzurro), contrasto accessibile su fondo scuro. | 4.2 |
+| 3 | Riga "Off-duty" senza corsivo. | 4.2 |
+| 4 | Barra in alto (monogramma, IT/EN, icone) fissa durante lo scorrimento su tutti i dispositivi, compatta su smartphone; la fascia "Anteprima di sviluppo" scorre via. | 4.1, 6.1 |
+| 5 | Fino alla condivisione del sito: a fine lavoro, dopo i test, Claude unisce la propria PR su `main` (pubblicazione) per il collaudo dal vivo. | Appendice |
 
 ## Registro modifiche v1.2
 
@@ -302,6 +312,8 @@ Prevedere una piccola intestazione minimale con eventuale monogramma personale e
 
 Non introdurre un menu di navigazione tradizionale.
 
+**(v1.3) Barra fissa**: monogramma, pulsante IT/EN e icone restano fissi in alto durante lo scorrimento (computer, tablet, smartphone), con fondo scuro semitrasparente a tutta larghezza; su smartphone la barra è più bassa. La fascia "Anteprima di sviluppo" sta sopra la barra e scorre via. Link `#id`, "Contattami", icona email e apertura dei progetti si fermano sotto la barra, mai coperti.
+
 ---
 
 ### 4.2 CHI SONO — Percorso ed esperienza professionale
@@ -340,9 +352,13 @@ La timeline deve sintetizzare le tappe significative del percorso, senza replica
 - I datori di lavoro sono **nominati**, ciascuno con una breve descrizione (eccezione alla regola 1.2, valida solo qui).
 - **Colonna lavoro**: in cima solo l'etichetta "Oggi"; per ogni azienda: nome in evidenza → descrizione → per ogni ruolo: anno in una pill (rettangolo con angoli arrotondati) + ruolo + competenze separate da " · ". Un'azienda con più ruoli compare una sola volta, con i ruoli sotto; le pill stanno sui ruoli.
 - **Colonna Formazione** (metà larghezza, colore diverso dal lavoro): titoli di studio con pill dell'anno e nota a capo.
+  - *(v1.3)* La pill mostra il **periodo** ("2021 – 2024") e sta alla riga dell'anno di inizio. Un **segmento oro** più spesso sale lungo la linea fino a una piccola tacca all'anno di fine. La linea non è in scala: l'anno di fine si colloca tra le righe vicine (es. 2024 tra 2025 e 2021).
+  - *(v1.3)* Nessuna intestazione visibile "Formazione" (resta solo come etichetta per i lettori di schermo).
+  - *(v1.3)* Colore **oro tenue** (`--color-edu` in theme.css), non acceso, contrasto ≥ 4.5:1 sul fondo scuro.
+  - *(v1.3)* Con le colonne impilate ogni titolo ha il segmento oro accanto per tutta la sua altezza e la pill con il periodo.
 - Le due colonne sono **allineate per anno**: righe di anni condivise, la pill di un anno è alla stessa altezza in entrambe; dove una colonna non ha voci la riga resta vuota.
 - Sotto 900px di larghezza (tablet verticale, telefono) la Formazione va sotto la timeline lavorativa.
-- Sotto le due timeline: linea di separazione e riga "Off-duty" (interessi) in corsivo, stessa grandezza del testo.
+- Sotto le due timeline: linea di separazione e riga "Off-duty" (interessi), stessa grandezza del testo, senza corsivo *(v1.3)*.
 - L'esperienza come istruttore di scacchi è inclusa.
 - Foto personale verticale (4:5), distinta da quella della Hero; su tablet e telefono resta 4:5 senza tagliare il viso.
 
@@ -705,6 +721,7 @@ Rispettare le impostazioni di accessibilità relative alla riduzione del movimen
 - Progetti approfondibili mediante espansione.
 - Link diretti condivisibili per ogni progetto (vedi 4.3). *(v1.1)*
 - Accesso rapido ai contatti. *(v1.1: rimosso il curriculum)*
+- **(v1.3) Barra fissa in alto** con monogramma, IT/EN e icone (vedi 4.1); nessun contenuto raggiunto con un link finisce sotto la barra; non copre il pulsante "Torna su".
 - **(v1.1) Pulsante "Torna su"**: compare dopo aver scorso una parte della pagina, discreto, coerente con lo stile, utilizzabile anche da tastiera e su smartphone; non deve coprire contenuti o pulsanti importanti.
 - Interazioni intuitive e riconoscibili.
 
@@ -988,3 +1005,13 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 5 | Timeline stile LinkedIn, colonna Formazione in colore distinto (azzurro), allineamento per anno; sotto 900px colonne impilate. |
 | 6 | Nomi delle aziende ammessi solo nella timeline del "Chi sono"; mai nei Progetti / AI Lab. |
 | 7 | Foto del "Chi sono" verticale 4:5 (`src/assets/images/about/ritratto-chi-sono.webp`), diversa da quella della Hero. Badge PROVVISORIO tolto dalla sezione. |
+
+## Appendice — Decisioni dell'11/12/2026 (collaudo "Chi sono" e barra fissa)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Periodi della Formazione: Laurea 2021 – 2024, Diploma 2010 – 2015. Pill del periodo alla riga dell'anno di inizio; segmento oro fino all'anno di fine. |
+| 2 | Colore della Formazione: oro tenue `#d4b35e` (contrasto circa 8:1 sul fondo della card). Sostituisce l'azzurro della decisione 10/12 n.5. |
+| 3 | Tolta l'intestazione visibile "Formazione"/"Education". Off-duty senza corsivo. |
+| 4 | Barra in alto fissa (sticky) su tutti i dispositivi, compatta su smartphone; la fascia "Anteprima di sviluppo" scorre via. Altezza nel token `--header-height`; `scroll-padding-top` evita che i link finiscano sotto la barra. |
+| 5 | Fino a quando il sito non è condiviso: a fine lavoro, dopo i test, Claude unisce la propria PR su `main` (pubblicazione) e avvisa quando la GitHub Action ha finito. |

@@ -12,7 +12,6 @@ export function About() {
   const { photo, timeline } = about;
   const { work, education } = timeline;
   const rows = buildTimelineRows(work, education.items);
-  const eduTitleId = `${about.id}-education`;
 
   return (
     <Section id={about.id} title={about.title} icon={about.icon} draft={about.draft}>
@@ -70,15 +69,21 @@ export function About() {
             </ol>
           </div>
 
-          {/* Formazione */}
+          {/* Formazione (senza intestazione visibile: l'etichetta è solo per i lettori di schermo) */}
           <div className={`${styles.column} ${styles.education}`}>
-            <h3 id={eduTitleId} className={styles.columnTitle}>
-              {education.label}
-            </h3>
-            <ol className={styles.list} aria-labelledby={eduTitleId}>
+            {/* Segmenti dei periodi: solo grafica, dall'anno di fine fino alla pill dell'anno di inizio */}
+            <div className={styles.periods} aria-hidden="true">
+              {education.items.map((item) => {
+                const span = rows.period(item);
+                return <span key={item.title} className={styles.period} style={{ '--row': `${span.start} / ${span.end}` }} />;
+              })}
+            </div>
+            <ol className={styles.list} aria-label={education.label}>
               {education.items.map((item) => (
-                <li key={item.title} className={styles.entry} style={{ '--row': rows.education(item.year) }}>
-                  <span className={styles.pill}>{item.year}</span>
+                <li key={item.title} className={styles.entry} style={{ '--row': rows.education(item) }}>
+                  <span className={styles.pill}>
+                    {item.start} – {item.end}
+                  </span>
                   <div className={styles.entryBody}>
                     <p className={styles.entryTitle}>{item.title}</p>
                     {item.note && <p className={styles.entryText}>{item.note}</p>}
