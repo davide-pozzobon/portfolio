@@ -1,77 +1,98 @@
-// AI Lab — progetti personali (italiano). Stessa logica dei progetti professionali:
+// AI Lab — progetti personali (italiano). Stessa logica dei progetti professionali (vedi projects.js):
 // ogni progetto è descritto una volta sola e ha un link diretto (…/portfolio/#id).
+// Testi definitivi forniti da Davide (23/12/2026): non riformulare.
 //
 // Campi in più rispetto ai progetti professionali:
-//   summary           breve descrizione (nella card)
-//   tech              tecnologie principali (nella card e nell'approfondimento)
-//   links             collegamenti opzionali: demo, repository GitHub { label, url }
+//   tech              tecnologie e strumenti (nella card e nell'approfondimento)
+//   links             facoltativo: pulsanti { label, url } che si aprono in una nuova scheda
+//   kpis              facoltativo: se manca non compare nulla
 //   image: null       mostra il riquadro "Screenshot reale" finché non c'è lo screenshot
 //   imagePlaceholder  testo e icona del riquadro segnaposto
-//
-// Testi PROVVISORI: contenuti definitivi in fase contenuti (requisiti §4.6, §11 n.8).
 
 export const aiLabSection = {
   id: 'ai-lab',
   title: 'AI Lab',
   subtitle: 'Progetti personali e AI-assisted development',
   icon: 'sparkles',
-  cardKpiCount: 0,
+  cardKpiCount: 2,
   labels: {
     explore: 'Scopri il progetto',
     caseStudy: 'Progetto',
-    // count = progetti in più rispetto a quelli in evidenza (calcolato dai dati)
     showAll: (count) => (count === 1 ? 'Mostra un altro progetto' : `Mostra altri ${count} progetti`),
     showLess: 'Mostra meno',
     collapse: 'Riduci finestra',
     close: 'Chiudi approfondimento',
     kpis: 'Indicatori principali',
-    tags: 'Tecnologie',
+    tags: 'Tecnologie e strumenti',
     links: 'Collegamenti',
   },
   storyBlocks: [
-    { key: 'need', title: 'L’esigenza', icon: 'target' },
-    { key: 'features', title: 'Funzionalità', icon: 'blocks' },
-    { key: 'aiProcess', title: 'Sviluppo assistito dall’AI', icon: 'sparkles' },
-    { key: 'challenges', title: 'Difficoltà e soluzioni', icon: 'flag' },
-    { key: 'result', title: 'Il risultato', icon: 'trendingUp' },
+    { key: 'idea', title: "L'idea", icon: 'lightbulb' },
+    { key: 'features', title: 'Cosa fa', icon: 'blocks' },
+    { key: 'making', title: "Come l'ho realizzato", icon: 'code' },
   ],
-};
-
-const placeholderStory = {
-  need: 'Testo segnaposto: problema o esigenza personale da cui nasce il progetto.',
-  features: 'Testo segnaposto: requisiti e funzionalità implementate.',
-  aiProcess: 'Testo segnaposto: come è stato usato lo sviluppo assistito dall’AI e quale è stato il mio ruolo.',
-  challenges: 'Testo segnaposto: difficoltà affrontate e soluzioni adottate.',
-  result: 'Testo segnaposto: risultato ottenuto ed eventuali evoluzioni future.',
 };
 
 export const aiLabProjects = [
   {
-    id: 'english-learning-app',
-    draft: true,
-    title: 'English Learning App',
-    category: 'Applicazione web per lo studio dell’inglese',
-    context: 'Progetto personale',
-    summary: 'Descrizione breve segnaposto dell’applicazione e del suo obiettivo.',
+    id: 'english-code',
+    title: "English Code: l'app che mi allena a parlare inglese",
+    category: 'Applicazione web',
+    summary: 'Frasi pronte per colloqui e lavoro, da scrivere, ascoltare e dire a voce.',
     image: null,
     imagePlaceholder: { label: 'Screenshot reale (da inserire)', icon: 'languages' },
-    imageAlt: 'Screenshot dell’applicazione English Learning App',
-    tech: ['Da definire'],
-    story: placeholderStory,
-    links: [],
+    imageAlt: 'Screenshot dell’applicazione English Code',
+    tech: ['Claude Code', 'Python', 'JavaScript', 'React', 'Excel'],
+    story: {
+      idea:
+        'Allenarmi a parlare inglese con frasi fatte, soprattutto per i colloqui e il lavoro.',
+      features: [
+        {
+          label: 'Scelta delle frasi',
+          text: "l'AI ne genera 50 alla volta, in quattro categorie (Colloquio, Business Analyst, Colleghi, Amici), e io decido quali tenere.",
+        },
+        {
+          label: 'Allenamento scritto',
+          text: 'traduzione in entrambe le direzioni, con più risposte accettate, e frasi da completare con la parola mancante.',
+        },
+        {
+          label: 'Ascolto e voce',
+          text: 'pronuncia audio, dettato, risposta a voce trascritta e confrontata con la frase corretta, registrazione da riascoltare.',
+        },
+        {
+          label: 'Ripasso',
+          text: 'le frasi sbagliate tornano presto, quelle sapute dopo giorni; sessioni con i soli errori.',
+        },
+        {
+          label: 'Lavoro',
+          text: 'dialoghi con la battuta mancante e glossario da Business Analyst.',
+        },
+        {
+          label: 'Progressi',
+          text: 'report di fine sessione, storico e grafici per categoria.',
+        },
+      ],
+      making:
+        "Ho progettato l'app da zero: funzioni, regole di correzione e protezioni sui dati (salvataggi sicuri, conferma prima di ogni modifica). L'ho sviluppata guidando Claude Code una funzione alla volta e collaudando ogni risultato. È nata sul mio PC (in Python), poi l'ho trasformata in un sito web, con il codice su GitHub.",
+    },
   },
   {
-    id: 'portfolio-professionale',
-    draft: true,
-    title: 'Professional Portfolio',
-    category: 'Progettazione e sviluppo AI-assisted',
-    context: 'Progetto personale',
-    summary: 'Descrizione breve segnaposto: questo sito, dai requisiti alla pubblicazione.',
+    id: 'portfolio',
+    title: "Questo portfolio: dai requisiti alla pubblicazione, sviluppato con l'AI",
+    category: 'Sito web',
+    summary: 'Il sito che stai guardando, costruito con Claude Code partendo da un documento di requisiti.',
     image: null,
-    imagePlaceholder: { label: 'Screenshot reale (da inserire)', icon: 'code' },
-    imageAlt: 'Screenshot del portfolio professionale',
-    tech: ['React', 'Vite', 'Claude Code'],
-    story: placeholderStory,
-    links: [{ label: 'Repository GitHub', url: 'https://github.com/davide-pozzobon/portfolio' }],
+    imagePlaceholder: { label: 'Screenshot reale (da inserire)', icon: 'monitor' },
+    imageAlt: 'Screenshot di questo portfolio',
+    tech: ['Claude Code', 'React', 'Vite', 'GitHub', 'GitHub Pages'],
+    story: {
+      idea:
+        "Raccontare i miei progetti meglio di quanto possa fare un CV e imparare a sviluppare con l'AI su un caso reale.",
+      features:
+        'Presenta percorso, progetti e competenze in italiano e inglese; ogni progetto si apre nella pagina e ha un link diretto da condividere; le bolle degli strumenti reagiscono al cursore; si adatta a computer, tablet e telefono.',
+      making:
+        'Ho scritto i requisiti, definito layout e contenuti, rivisto il piano di lavoro e collaudato ogni rilascio. Ho guidato lo sviluppo con Claude Code, un passo alla volta.',
+    },
+    links: [{ label: 'Vedi il codice su GitHub', url: 'https://github.com/davide-pozzobon/portfolio' }],
   },
 ];

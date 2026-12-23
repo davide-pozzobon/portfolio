@@ -5,8 +5,8 @@ import { ProjectMedia } from './ProjectMedia.jsx';
 import { KpiValue } from '../ui/KpiValue.jsx';
 import styles from './Project.module.css';
 
-// Anteprima del progetto: immagine, KPI (se presenti), titolo, categoria e contesto,
-// breve descrizione e tecnologie (se presenti, es. AI Lab), invito ad approfondire.
+// Anteprima del progetto: immagine, KPI (se presenti), titolo, categoria,
+// frase breve e tecnologie (se presenti, es. AI Lab), invito ad approfondire.
 // L'intera card è cliccabile (il pulsante nel titolo si estende su tutta la card).
 export function ProjectCard({ project, config, detailId, onOpen }) {
   const { labels, cardKpiCount = 2 } = config;
@@ -45,10 +45,7 @@ export function ProjectCard({ project, config, detailId, onOpen }) {
             <span className="visually-hidden"> — {labels.explore}</span>
           </button>
         </h3>
-        <p className={styles.meta}>
-          {project.category}
-          {project.context && <span className={styles.context}> · {project.context}</span>}
-        </p>
+        <p className={styles.meta}>{project.category}</p>
         {project.summary && <p className={styles.summary}>{project.summary}</p>}
         {project.tech?.length > 0 && (
           <div className={styles.cardTech}>

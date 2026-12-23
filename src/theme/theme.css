@@ -66,6 +66,7 @@
   --text-2xl: 1.75rem;
   --text-3xl: clamp(2rem, 4vw, 2.75rem);
   --text-kpi: clamp(1.5rem, 3vw, 2rem);
+  --text-kpi-compact: 1.25rem; /* KPI dove lo spazio è poco (card su tablet, approfondimento su telefono) */
   --line-height: 1.6;
 
   /* Spaziature */

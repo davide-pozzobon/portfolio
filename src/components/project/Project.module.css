@@ -90,10 +90,16 @@
   margin: 0 0 var(--space-2);
 }
 
+/* Una sola metrica: occupa tutta la larghezza */
+.cardKpi:only-child {
+  grid-column: 1 / -1;
+}
+
 .cardKpi,
 .detailKpi {
   display: flex;
   flex-direction: column-reverse; /* valore sopra, etichetta sotto (l'ordine di lettura resta etichetta → valore) */
+  justify-content: flex-end; /* valori allineati in alto anche con etichette di lunghezza diversa */
   margin: 0;
 }
 
@@ -273,9 +279,28 @@
 
 .detailKpis {
   display: grid;
-  grid-template-columns: repeat(var(--kpi-count, 3), minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   margin: var(--space-3) 0 0;
+}
+
+/* Colonne in base al numero di metriche (1-4); 4 diventano 2×2 su tablet */
+.detailKpis[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+
+.detailKpis[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detailKpis[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1000px) {
+  .detailKpis[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .detailKpi {
@@ -323,8 +348,32 @@
   max-width: 75ch;
 }
 
+.blockText strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.blockList {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.blockList li::marker {
+  color: var(--color-accent-light);
+}
+
 .tags {
   margin-top: var(--space-5);
+}
+
+.tagsTitle {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
 }
 
 .detailFooter {
@@ -339,6 +388,7 @@
 .collapse {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   min-height: 52px;
   padding: 0 var(--space-6);
@@ -391,6 +441,13 @@
   transform: translateY(-1px);
 }
 
+/* ===== Tablet: card strette, valori lunghi ("18 min → 12 s") su una riga sola ===== */
+@media (min-width: 641px) and (max-width: 900px) {
+  .cardKpi .kpiValue {
+    font-size: var(--text-kpi-compact);
+  }
+}
+
 /* ===== Smartphone ===== */
 @media (max-width: 640px) {
   .grid {
@@ -407,23 +464,25 @@
   }
 
   /* KPI impilati, uno per riga: valore a sinistra, etichetta a destra.
-     Nessun caso speciale per numeri dispari e spazio per etichette lunghe. */
-  .detailKpis {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
+     La colonna dei valori è larga quanto il valore più lungo: le etichette restano incolonnate. */
+  .detailKpis,
+  .detailKpis[data-count] {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
   }
 
   .detailKpi {
-    flex-direction: row-reverse;
-    justify-content: flex-end;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: baseline;
-    gap: var(--space-4);
     padding: var(--space-3) var(--space-4);
   }
 
   .detailKpi .kpiValue {
-    flex-shrink: 0;
-    min-width: 6.5rem;
+    order: -1;
+    font-size: var(--text-kpi-compact);
+    white-space: nowrap;
   }
 
   .detailKpi .kpiLabel {

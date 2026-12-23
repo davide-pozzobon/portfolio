@@ -9,8 +9,12 @@
 ## Regole assolute
 - Mai nomi di aziende o clienti: testi, alt delle immagini, nomi file, commit, commenti.
   Usare descrizioni anonime ("azienda software", "studio professionale", "compagnia assicurativa").
-  UNICA ECCEZIONE (decisione 10/12/2026): nella timeline del "Chi sono" (`content/*/about.js`) i datori
+  ECCEZIONE (decisione 10/12/2026): nella timeline del "Chi sono" (`content/*/about.js`) i datori
   di lavoro sono nominati. MAI nei Progetti / AI Lab (testi, immagini, alt, nomi file), né in commit e commenti.
+  ECCEZIONE per i Progetti (decisione 23/12/2026): sono ammessi i nomi di associazioni di categoria e di software
+  presenti nei testi approvati (`content/*/projects.js`, `content/*/ailab.js`). Aziende e clienti restano anonimi.
+- I testi di Progetti e AI Lab sono definitivi, forniti da Davide: non riformularli; segnalare gli errori, non correggerli.
+  I Word di origine non vanno mai nel repository.
 - Mai inventare dati professionali (KPI, risultati, ruoli). Segnaposto sempre marcati [PROVVISORIO].
 - Niente download del CV.
 - Email: mai in chiaro nel codice, solo in forma offuscata (src/lib).
@@ -38,7 +42,14 @@
 - Barra in alto fissa (sticky), altezza nel token `--header-height`; `scroll-padding-top` in global.css tiene
   link `#id` e sezioni sotto la barra. Ogni nuovo elemento fisso/sticky deve tenerne conto (z-index barra 40, "Torna su" 50).
 - Colori, font, spaziature, raggi, effetti SOLO in `src/theme/theme.css`.
-- Un progetto nuovo = una voce in `projects.js` / `ailab.js` + immagine. Nessun componente da modificare.
+- Un progetto nuovo = una voce in `projects.js` / `ailab.js` (in `it/` e `en/`, stesso `id` e stesso ordine) + immagine.
+  Nessun componente da modificare.
+- Progetti: Card (`summary`), Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti; sotto il titolo solo
+  la categoria. AI Lab: L'idea, Cosa fa, Come l'ho realizzato, Tecnologie e strumenti; metriche e link facoltativi.
+  Un blocco può essere un testo o un elenco `[{ label, text }]`.
+- Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
+  EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
+- Immagini dei progetti: per ora segnaposto unico `assets/images/projects/segnaposto.svg`.
 - Ogni progetto ha `id` = link diretto `#id`.
 
 ## Qualità (sempre)
