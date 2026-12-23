@@ -83,11 +83,16 @@
   padding: var(--space-4) var(--space-2) var(--space-1);
 }
 
+/* Il valore sta su una riga sola: se è lungo ("18 min → 12 sec") la sua colonna si allarga */
 .cardKpis {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
   gap: var(--space-3);
   margin: 0 0 var(--space-2);
+}
+
+.cardKpi .kpiValue {
+  white-space: nowrap;
 }
 
 /* Una sola metrica: occupa tutta la larghezza */
@@ -441,7 +446,7 @@
   transform: translateY(-1px);
 }
 
-/* ===== Tablet: card strette, valori lunghi ("18 min → 12 s") su una riga sola ===== */
+/* ===== Tablet: card strette, valori lunghi ("18 min → 12 sec") su una riga sola ===== */
 @media (min-width: 641px) and (max-width: 900px) {
   .cardKpi .kpiValue {
     font-size: var(--text-kpi-compact);

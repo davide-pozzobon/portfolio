@@ -88,6 +88,11 @@
   --header-blur: 12px;
   --z-header: 40;                              /* sopra il contenuto, sotto "Torna su" (50) */
 
+  /* Popup dei progetti (esempi di "Il mio metodo") */
+  --dialog-width: 820px;
+  --dialog-margin: var(--space-6);             /* distanza dai bordi dello schermo; su smartphone vedi sotto */
+  --color-backdrop: rgba(6, 6, 9, 0.78);
+
   /* Raggi degli angoli */
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -111,6 +116,7 @@
 @media (max-width: 640px) {
   :root {
     --header-height: 3.5rem;
+    --dialog-margin: var(--space-2);
     /* Bolle Tools: più piccole, ma con i nomi interi (3 per riga) */
     --bubble-lg: 102px;
     --bubble-md: 92px;

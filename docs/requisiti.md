@@ -1,8 +1,17 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.8 — Loghi degli strumenti, competenze in elenco**
+**Versione 1.9 — Il mio metodo definitivo, esempi in popup**
 
 ---
+
+## Registro modifiche v1.9
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | "Il mio metodo": testi definitivi IT/EN, nomi delle fasi (Analisi, Progettazione, Realizzazione, Risultati), nuove icone. | 4.7 |
+| 2 | Un esempio cliccabile per fase, che apre il progetto in un popup. | 4.7 |
+| 3 | Due metriche corrette nei Progetti; valori delle metriche sempre su una riga sola nelle card. | 4.3 |
+| 4 | Chiuse le decisioni aperte n.3 e n.10. | 11 |
 
 ## Registro modifiche v1.8
 
@@ -666,9 +675,7 @@ Questa sezione deve rappresentare in modo moderno, visivo e sintetico l'approcci
 
 Utilizzare una rappresentazione grafica composta da quattro fasi collegate.
 
-Analisi → Progettazione → Delivery → Impatto
-
-*(v1.1: nel mockup la fase 2 si chiama "Design", in questo documento "Progettazione". Il nome definitivo si sceglie in fase contenuti, vedi 11.)*
+Analisi → Progettazione → Realizzazione → Risultati (EN: Analysis → Design → Delivery → Results)
 
 Su desktop utilizzare preferibilmente una disposizione orizzontale.
 
@@ -676,22 +683,24 @@ Su smartphone adattare la rappresentazione allo spazio disponibile, mantenendo l
 
 Ogni fase deve essere accompagnata da un'icona e da una breve descrizione.
 
-**Fase 1 — Analisi**
-Comprendere le esigenze, ascoltare gli stakeholder, analizzare i processi esistenti e individuare inefficienze e opportunità.
+**(v1.9) Testi definitivi** in `src/content/it/method.js` e `src/content/en/method.js`. Icone: lente, cervello, martello, trofeo.
 
-**Fase 2 — Progettazione**
-Definire processi TO-BE, requisiti, funzionalità e soluzioni.
+| Fase | Esempio cliccabile | Progetto |
+|------|--------------------|----------|
+| 1. Analisi / Analysis | Audit interni e mappatura dei processi in un'azienda appena acquisita | `process-review` |
+| 2. Progettazione / Design | 11 flussi documentali e 46 classi definite in ARXivar | `arxivar` |
+| 3. Realizzazione / Delivery | 4 fornitori coordinati per un CRM su misura | `custom-crm` |
+| 4. Risultati / Results | Da 18 minuti a 12 secondi per ogni scheda prodotto | `ai-product-content` |
 
-**Fase 3 — Delivery**
-Coordinare implementazione, testing, rilascio e adozione delle soluzioni.
-Nei progetti personali, realizzare direttamente le applicazioni attraverso strumenti di sviluppo assistito dall'AI.
+**(v1.9) Esempi e popup**
 
-**Fase 4 — Impatto**
-Misurare i benefici, raccogliere feedback e migliorare progressivamente la soluzione.
+- L'esempio sta sotto il testo della fase: testo viola con freccia e linea sottile, senza l'aspetto di un pulsante. Su PC e tablet i 4 esempi sono allineati.
+- Il clic apre un popup con titolo, categoria, metriche, Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti. Nessuna immagine. I contenuti arrivano dai dati dei Progetti.
+- Si chiude con X, Esc, clic fuori e "Indietro" del browser; si resta nello stesso punto della pagina.
+- Il testo lungo scorre dentro il popup, la pagina sotto resta ferma. Su telefono occupa quasi tutto lo schermo. X e pulsante IT/EN sempre visibili.
+- L'indirizzo non cambia: i link diretti `#id` aprono sempre il progetto nella sezione Progetti.
 
 La rappresentazione deve integrarsi visivamente nel sito, senza assumere l'aspetto di una tradizionale slide aziendale.
-
-I testi definitivi saranno elaborati successivamente.
 
 ---
 
@@ -1010,14 +1019,14 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 |---|-----------|------|
 | 1 | Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina | Vedi 7.6 |
 | 2 | I tre indicatori della Hero | 2-3 parole ciascuno, concreti (es. "6+ anni di esperienza") |
-| 3 | Nome della fase 2 del metodo: "Design" (mockup) o "Progettazione" (documento) | Sceglierne uno e usarlo ovunque |
+| 3 | ~~Nome della fase 2 del metodo~~ | **Chiusa (v1.9)**: "Progettazione" (EN "Design") |
 | 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
 | 5 | Instagram e Facebook: inserirli o no nei contatti | Vedi 4.8 |
 | 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Restano da fornire le immagini |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
 | 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
 | 9 | ~~Nomi delle 4 macroaree di competenza, competenze, strumenti~~ | **Chiusa (v1.7)**: vedi 4.4 e 4.5 |
-| 10 | Testi del metodo di lavoro | Vedi 4.7 |
+| 10 | ~~Testi del metodo di lavoro~~ | **Chiusa (v1.9)**: vedi 4.7 |
 
 ---
 
@@ -1031,7 +1040,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 4 | Segnaposto dello scheletro: titoli dei progetti come nel mockup; KPI finti ma verosimili ("~0.000 / Metrica"); aziende sempre anonime; testi marcati [PROVVISORIO]. |
 | 5 | Dove il mockup contrasta con queste specifiche, vincono le specifiche (niente CV, aziende anonime, nessuna immagine con watermark). Gli screenshot del mockup non vanno nel repository. |
 | 6 | Bolle Tools: prima statiche; la fisica (repulsione, collisioni, inerzia) è l'ultimo passo dello Step 1, come blocco separato. |
-| 7 | Fase 2 del metodo: "Design" come segnaposto (nome nei dati), decisione finale in fase contenuti. |
+| 7 | Fase 2 del metodo: "Design" come segnaposto (nome nei dati), decisione finale in fase contenuti. *(Superata il 23/12/2026: "Progettazione", EN "Design".)* |
 | 8 | Tecnologie: React + Vite (base `/portfolio/`), CSS con variabili in un unico file tema, Motion per le transizioni, lucide-react per le icone, font self-hosted (@fontsource). Tutto gratuito. |
 
 ## Appendice — Pubblicazione di prova (08/12/2026)
@@ -1095,3 +1104,12 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 2 | Segni disegnati: mappa mentale (MindManager), cilindro (SQL); ridisegnati da immagini fornite da Davide: Zucchetti (righe ridotte per leggersi in piccolo), Wildix e JGalileo con i colori delle immagini, schiariti. Tustena CRM e ARXivar invariati. |
 | 3 | Attribuzione a selfh.st (CC BY 4.0) nel footer, in italiano e inglese. |
 | 4 | Competenze ed etichette dei progetti senza aspetto da pulsante. |
+
+## Appendice — Decisioni del 23/12/2026 ("Il mio metodo")
+
+| # | Decisione |
+|---|-----------|
+| 1 | Testi definitivi IT/EN forniti da Davide, usati parola per parola. Badge PROVVISORIO tolto dalla sezione. |
+| 2 | Fase 2: "Progettazione" in italiano, "Design" in inglese. |
+| 3 | Pulsante IT/EN anche dentro il popup, perché con il popup aperto la barra in alto non è raggiungibile. |
+| 4 | Metriche: `ai-product-content` "18 min → 12 sec"; `custom-crm` "8 referenti di 4 fornitori coordinati" / "8 contacts at 4 vendors coordinated". |
