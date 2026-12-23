@@ -84,8 +84,8 @@ export const about = {
         {
           start: 2010,
           end: 2015,
-          title: 'Diploma in Business Information Systems – IIS Einaudi-Scarpa, Montebelluna',
-          note: '(Accounting & IT technical diploma)',
+          title: 'High school diploma in Business Information Systems – IIS Einaudi-Scarpa, Montebelluna',
+          note: null,
         },
       ],
     },

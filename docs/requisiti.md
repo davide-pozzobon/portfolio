@@ -1,8 +1,18 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.4 — Formazione con due pill per titolo (decisioni dell'11/12/2026)**
+**Versione 1.5 — Testi definitivi di Progetti e AI Lab (decisioni del 23/12/2026)**
 
 ---
+
+## Registro modifiche v1.5
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Testi definitivi IT/EN di 15 progetti professionali e 2 progetti AI Lab; eliminati gli esempi e le loro immagini. | 4.3, 4.6 |
+| 2 | Case study: tolti il blocco "L'impatto" e il contesto aziendale; sotto il titolo solo la categoria; frase breve sulla card; da 1 a 4 metriche. | 4.3 |
+| 3 | AI Lab: blocchi "L'idea", "Cosa fa", "Come l'ho realizzato"; metriche e link facoltativi. | 4.6 |
+| 4 | Eccezione alla regola sui nomi: nei testi dei progetti sono ammessi associazioni di categoria e software. | 1.2, 7.5 |
+| 5 | Chiuse le decisioni aperte n.6 e n.8. | 11 |
 
 ## Registro modifiche v1.4
 
@@ -86,7 +96,8 @@ Il sito stesso rappresenterà un progetto di AI-assisted development, dalla defi
 - L'intelligenza artificiale deve rappresentare una componente del profilo professionale, senza oscurare l'esperienza consolidata.
 - Evitare la pubblicazione di informazioni aziendali riservate, dati personali di terzi e materiali non autorizzati.
 - **(v1.1) Non citare mai i nomi di aziende e clienti.** Usare descrizioni anonime del contesto (es. "azienda software", "studio professionale", "compagnia assicurativa"). Vale per testi, immagini, screenshot e nomi dei file.
-- **(v1.2) Unica eccezione:** nella timeline del "Chi sono" i datori di lavoro sono indicati con il loro nome (vedi 4.2). Nei progetti professionali e nell'AI Lab aziende e clienti restano sempre anonimi.
+- **(v1.2) Eccezione:** nella timeline del "Chi sono" i datori di lavoro sono indicati con il loro nome (vedi 4.2). Nei progetti professionali e nell'AI Lab aziende e clienti restano sempre anonimi.
+- **(v1.5) Eccezione nei progetti:** sono ammessi i nomi di associazioni di categoria e di software presenti nei testi approvati.
 
 ---
 
@@ -459,7 +470,14 @@ Ogni approfondimento deve contenere:
 
 Tutti i progetti devono adottare la stessa struttura grafica e narrativa, con la possibilità di adattare i contenuti alle specificità del progetto.
 
-L'elenco dei progetti e i relativi contenuti saranno definiti successivamente.
+**(v1.5) Struttura definitiva (sostituisce le indicazioni precedenti dove diverse)**
+
+- 15 progetti; i primi 4 in evidenza, gli altri 11 con "Mostra altri N progetti".
+- Card: immagine, prime 2 metriche, titolo, categoria, frase breve, invito all'approfondimento.
+- Approfondimento: titolo, categoria, tutte le metriche, immagine, Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti. Nessun blocco "L'impatto", nessun contesto aziendale.
+- Metriche da 1 a 4: in riga su computer, 4 diventano 2×2 su tablet, una per riga su telefono.
+- Valori mostrati come scritti, con il formato numerico della lingua (IT `1.200.000`, EN `1,200,000`; IT `600.000+ €`, EN `€600,000+`).
+- Un'unica immagine segnaposto neutra finché non arrivano quelle definitive.
 
 ---
 
@@ -614,6 +632,8 @@ I contenuti potranno includere:
 - Collegamento al repository GitHub, quando pubblico e appropriato.
 
 La sezione deve poter crescere nel tempo attraverso l'aggiunta di nuovi progetti.
+
+**(v1.5) Struttura definitiva**: L'idea, Cosa fa (testo o elenco puntato con voci in grassetto), Come l'ho realizzato, Tecnologie e strumenti. Metriche e link sono facoltativi: se mancano non resta spazio vuoto. Progetti: English Code (senza link per ora) e Portfolio (link al codice su GitHub, in una nuova scheda).
 
 ---
 
@@ -852,7 +872,7 @@ Prevedere un'architettura che consenta eventualmente di introdurre una versione 
 - Non includere credenziali, chiavi API o dati riservati nel repository.
 - Considerare pubblici tutti i contenuti distribuiti attraverso il sito. **(v1.1)** Essendo il repository pubblico, anche il codice, i testi provvisori e la cronologia delle modifiche sono visibili a chiunque.
 - Verificare i materiali prima della pubblicazione.
-- **(v1.1)** Verificare che non compaiano nomi di aziende o clienti in testi, immagini, nomi dei file o cronologia del repository. *(v1.2: eccetto la timeline del "Chi sono", vedi 1.2.)*
+- **(v1.1)** Verificare che non compaiano nomi di aziende o clienti in testi, immagini, nomi dei file o cronologia del repository. *(v1.2: eccetto la timeline del "Chi sono"; v1.5: eccetto associazioni di categoria e software nei progetti, vedi 1.2.)*
 
 ### 7.6 Anteprima link, favicon e titolo pagina *(nuovo in v1.1)*
 
@@ -972,9 +992,9 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 3 | Nome della fase 2 del metodo: "Design" (mockup) o "Progettazione" (documento) | Sceglierne uno e usarlo ovunque |
 | 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
 | 5 | Instagram e Facebook: inserirli o no nei contatti | Vedi 4.8 |
-| 6 | Elenco completo dei progetti professionali e scelta dei 4 in evidenza | Vedi 4.3 |
+| 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Restano da fornire le immagini |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
-| 8 | Progetti AI Lab da inserire | Vedi 4.6 |
+| 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
 | 9 | Nomi delle 4 macroaree di competenza, competenze, strumenti | Vedi 4.4 e 4.5 |
 | 10 | Testi del metodo di lavoro | Vedi 4.7 |
 
@@ -1023,3 +1043,14 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 5 | Fino a quando il sito non è condiviso: a fine lavoro, dopo i test, Claude unisce la propria PR su `main` (pubblicazione) e avvisa quando la GitHub Action ha finito. |
 | 6 | (v1.4) Formazione: due pill per titolo (fine in alto, inizio in basso allineato al lavoro), testo in mezzo lungo il segmento oro; lo spazio in più cade nella colonna lavoro tra due aziende. Sostituisce la pill unica del punto 1. |
 | 7 | Claude comunica con Davide sempre in italiano, anche quando lavora su testi in inglese. |
+
+## Appendice — Decisioni del 23/12/2026 (testi di Progetti e AI Lab)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Testi definitivi IT/EN forniti da Davide, usati parola per parola. Uniche modifiche: iniziale maiuscola all'inizio di ogni blocco e di ogni etichetta di competenze/tecnologie e le correzioni puntuali approvate da Davide. |
+| 2 | Metriche solo dalla tabella fornita da Davide (40 per lingua). In EN formato numerico inglese. |
+| 3 | Id dei progetti uguali nelle due lingue: `invoice-automation`, `ai-product-content`, `custom-crm`, `process-review`, `welfare-platform`, `marketplace`, `help-desk-hub`, `arxivar`, `ai-assistant`, `supply-chain`, `training`, `funded-innovation`, `dashboards`, `it-infrastructure`, `welfare-consulting`; AI Lab: `english-code`, `portfolio`. |
+| 4 | Etichette inglesi di Progetti, AI Lab e "Back to top". Le altre sezioni mostrano ancora il testo italiano in EN. |
+| 5 | "About me" (solo EN): diploma "High school diploma in Business Information Systems", nota tra parentesi tolta. |
+| 6 | I file Word di origine non vanno nel repository, che è pubblico. |

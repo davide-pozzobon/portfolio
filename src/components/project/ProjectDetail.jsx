@@ -11,12 +11,27 @@ const fadeIn = {
   animate: { opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.35 } },
 };
 
+// Contenuto di un blocco: un testo, oppure un elenco puntato [{ label, text }] con la voce in grassetto.
+function BlockContent({ content }) {
+  if (!Array.isArray(content)) return <p className={styles.blockText}>{content}</p>;
+  return (
+    <ul className={`${styles.blockText} ${styles.blockList}`}>
+      {content.map((item) => (
+        <li key={item.label}>
+          <strong>{item.label}:</strong> {item.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Approfondimento del progetto, mostrato al posto della card.
 // Usa la STESSA immagine della card (stesso campo "image" nei dati).
 // Le sezioni di testo seguono "storyBlocks" della sezione (professionali e AI Lab ne hanno di diverse).
 export function ProjectDetail({ project, number, config, detailId, onClose }) {
   const { labels, storyBlocks } = config;
   const headingId = `${detailId}-title`;
+  const kpis = project.kpis ?? [];
   const tags = project.tags ?? project.tech ?? [];
   const links = (project.links ?? []).filter((l) => l.url);
 
@@ -30,19 +45,19 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
 
       <motion.header {...fadeIn} className={styles.detailHead}>
         <p className={`${styles.eyebrow} ${styles.clearX}`}>
-          {labels.caseStudy} {String(number).padStart(2, '0')} · {project.category}
+          {labels.caseStudy} {String(number).padStart(2, '0')}
         </p>
         <h3 id={headingId} className={`${styles.detailTitle} ${styles.clearX}`} tabIndex={-1} data-detail-heading>
           {project.title}
         </h3>
         <p className={`${styles.meta} ${styles.clearX}`}>
-          {project.context}
-          <DraftBadge show={project.draft} className={styles.detailBadge} />
+          {project.category}
+          <DraftBadge show={Boolean(project.draft)} className={styles.detailBadge} />
         </p>
 
-        {project.kpis?.length > 0 && (
-          <dl className={styles.detailKpis} aria-label={labels.kpis} style={{ '--kpi-count': project.kpis.length }}>
-            {project.kpis.map((kpi) => (
+        {kpis.length > 0 && (
+          <dl className={styles.detailKpis} aria-label={labels.kpis} data-count={kpis.length}>
+            {kpis.map((kpi) => (
               <div key={kpi.label} className={styles.detailKpi}>
                 <dt className={styles.kpiLabel}>{kpi.label}</dt>
                 <dd className={styles.kpiValue}>
@@ -66,7 +81,7 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
                 <Icon name={block.icon} size={20} className={styles.blockIcon} />
                 <div>
                   <h4 className={styles.blockTitle}>{block.title}</h4>
-                  <p className={styles.blockText}>{project.story[block.key]}</p>
+                  <BlockContent content={project.story[block.key]} />
                 </div>
               </section>
             ) : null,
@@ -75,7 +90,7 @@ export function ProjectDetail({ project, number, config, detailId, onClose }) {
 
         {tags.length > 0 && (
           <div className={styles.tags}>
-            <h4 className="visually-hidden">{labels.tags}</h4>
+            <h4 className={styles.tagsTitle}>{labels.tags}</h4>
             <TagList tags={tags} label={labels.tags} />
           </div>
         )}
