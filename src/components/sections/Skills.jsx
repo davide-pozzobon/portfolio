@@ -1,7 +1,6 @@
 import { useContent } from '../../hooks/useLanguage.jsx';
 import { Section } from '../ui/Section.jsx';
 import { Icon } from '../ui/icons.jsx';
-import { TagList } from '../ui/Tag.jsx';
 import { Tools } from './Tools.jsx';
 import styles from './Skills.module.css';
 
@@ -15,7 +14,11 @@ export function Skills() {
           <li key={area.title} className={styles.card}>
             <Icon name={area.icon} size={22} strokeWidth={1.75} className={styles.icon} />
             <h3 className={styles.title}>{area.title}</h3>
-            <TagList tags={area.skills} label={`${skillsSection.listLabel}: ${area.title}`} />
+            <ul className={styles.skills} aria-label={`${skillsSection.listLabel}: ${area.title}`}>
+              {area.skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

@@ -1,6 +1,6 @@
 import styles from './Tag.module.css';
 
-// Etichetta compatta per competenze e strumenti.
+// Etichette compatte per competenze e strumenti dei progetti (non cliccabili).
 export function TagList({ tags, label }) {
   if (!tags?.length) return null;
   return (
