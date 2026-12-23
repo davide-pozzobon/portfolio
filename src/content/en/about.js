@@ -30,7 +30,7 @@ export const about = {
     work: [
       {
         company: 'Zaccariotto e Furlan',
-        description: 'Professional services firm (accounting, tax, payroll, management control, extraordinary transactions).',
+        description: 'Professional services firm (accounting, tax, payroll, management reporting and controlling, extraordinary transactions).',
         roles: [
           {
             year: 2025,
@@ -54,7 +54,7 @@ export const about = {
             year: 2017,
             role: 'Account Manager & Operations',
             skills:
-              'Corporate welfare · Client relations · Team coordination · Leadership · Training · General accounting · Cost accounting · Management control',
+              'Corporate welfare · Client relations · Team coordination · Leadership · Training · General accounting · Cost accounting · Management reporting and controlling · Public tenders',
           },
         ],
       },

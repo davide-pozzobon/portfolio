@@ -12,7 +12,7 @@
   ECCEZIONE (decisione 10/12/2026): nella timeline del "Chi sono" (`content/*/about.js`) i datori
   di lavoro sono nominati. MAI nei Progetti / AI Lab (testi, immagini, alt, nomi file), né in commit e commenti.
   ECCEZIONE per i Progetti (decisione 23/12/2026): sono ammessi i nomi di associazioni di categoria e di software
-  presenti nei testi approvati (`content/*/projects.js`, `content/*/ailab.js`). Aziende e clienti restano anonimi.
+  presenti nei testi approvati (`content/*/projects.js`, `content/*/ailab.js`) e nell'elenco strumenti (`content/*/tools.js`). Aziende e clienti restano anonimi.
 - I testi di Progetti e AI Lab sono definitivi, forniti da Davide: non riformularli; segnalare gli errori, non correggerli.
   I Word di origine non vanno mai nel repository.
 - Mai inventare dati professionali (KPI, risultati, ruoli). Segnaposto sempre marcati [PROVVISORIO].
@@ -49,6 +49,11 @@
   Un blocco può essere un testo o un elenco `[{ label, text }]`.
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
   EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
+- Skills e Tools: testi definitivi IT/EN (25 competenze, 18 strumenti); titolo e nomi delle aree in inglese in entrambe le lingue.
+- Uno strumento nuovo = una voce in `tools.js` (in `it/` e `en/`, stesso `id` e stesso ordine): `name`, `symbol` (sigla) oppure
+  `glyph` (segno disegnato in `ui/ToolGlyph.jsx`), `color`, `size`. Nessun logo ufficiale; colore del marchio, schiarito se scuro.
+- Bolle: devono stare tutte nel riquadro senza sovrapporsi, coi nomi interi, anche su telefono (misure in `theme.css`; l'altezza
+  cresce da sola). Lo sfalsamento verticale (`OFFSETS` in Tools.jsx) resta sotto metà dello spazio tra le righe.
 - Immagini dei progetti: per ora segnaposto unico `assets/images/projects/segnaposto.svg`.
 - Ogni progetto ha `id` = link diretto `#id`.
 

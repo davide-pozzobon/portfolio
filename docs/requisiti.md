@@ -1,8 +1,16 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.6 — Formazione: testo centrato tra le due pill**
+**Versione 1.7 — Testi definitivi di Expertise & Skills e Tools & Technologies**
 
 ---
+
+## Registro modifiche v1.7
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Expertise & Skills: 25 competenze definitive in 4 aree, IT/EN. | 4.4 |
+| 2 | Tools & Technologies: 18 strumenti definitivi, IT/EN; sigle o segni disegnati al posto dei loghi ufficiali. | 3.7, 4.5 |
+| 3 | Chiusa la decisione aperta n.9. | 11 |
 
 ## Registro modifiche v1.6
 
@@ -274,7 +282,7 @@ Le icone dovranno essere utilizzate per:
 - Identificare i collegamenti social.
 - Accompagnare i contenuti dei case study.
 
-Per LinkedIn, GitHub e gli strumenti tecnologici utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
+**(v1.7)** Per gli strumenti tecnologici nessun logo ufficiale (vedi 4.5). Per LinkedIn e GitHub utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
 
 ---
 
@@ -500,7 +508,7 @@ Le card devono essere più compatte rispetto a quelle dei progetti professionali
 
 Ogni card rappresenta una macroarea di competenza.
 
-La suddivisione in quattro macroaree è approvata. Le denominazioni e le competenze specifiche saranno definite successivamente.
+La suddivisione in quattro macroaree è approvata. **(v1.7)** Denominazioni e competenze sono definitive: 25 competenze in `src/content/it/skills.js` e `src/content/en/skills.js`. Titolo e nomi delle aree restano in inglese in entrambe le lingue.
 
 **Struttura delle card**
 
@@ -535,8 +543,7 @@ Deve rappresentare gli strumenti tecnologici attraverso un ecosistema di bolle f
 - Bolle tridimensionali o semitrasparenti.
 - Effetto vetro o glassmorphism.
 - Dimensioni leggermente differenti.
-- Loghi originali degli strumenti tecnologici.
-- Colori originali dei loghi, integrati nella palette del sito.
+- **(v1.7)** Nessun logo ufficiale: nome e sigla (o segno disegnato per il sito), con un colore che richiama il marchio, schiarito se troppo scuro.
 - Riflessi e illuminazione viola discreta.
 - Sfondo scuro coerente con il resto del portfolio.
 - Nome dello strumento leggibile all'interno o in prossimità della bolla.
@@ -584,7 +591,7 @@ I nomi degli strumenti devono essere consultabili anche senza interagire con le 
 
 Ottimizzare il sistema affinché non comprometta le prestazioni del sito.
 
-L'elenco definitivo degli strumenti sarà stabilito successivamente.
+**(v1.7)** Elenco definitivo: 18 strumenti (4 grandi, 9 medi, 5 piccoli) in `src/content/it/tools.js` e `src/content/en/tools.js`. Su ogni dispositivo si vedono tutti; su telefono il riquadro diventa più alto.
 
 **(v1.1)** La fisica delle bolle (repulsione, collisioni, inerzia) può essere sviluppata come blocco di lavoro separato all'interno dello Step 1 (vedi 10).
 
@@ -1002,7 +1009,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Restano da fornire le immagini |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
 | 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
-| 9 | Nomi delle 4 macroaree di competenza, competenze, strumenti | Vedi 4.4 e 4.5 |
+| 9 | ~~Nomi delle 4 macroaree di competenza, competenze, strumenti~~ | **Chiusa (v1.7)**: vedi 4.4 e 4.5 |
 | 10 | Testi del metodo di lavoro | Vedi 4.7 |
 
 ---
@@ -1061,3 +1068,14 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 4 | Etichette inglesi di Progetti, AI Lab e "Back to top". Le altre sezioni mostrano ancora il testo italiano in EN. |
 | 5 | "About me" (solo EN): diploma "High school diploma in Business Information Systems", nota tra parentesi tolta. |
 | 6 | I file Word di origine non vanno nel repository, che è pubblico. |
+
+## Appendice — Decisioni del 23/12/2026 (Skills e Tools)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Testi definitivi IT/EN di Skills e Tools forniti da Davide, usati parola per parola. Badge PROVVISORIO tolto dalle due sezioni. |
+| 2 | Colori indicati da Davide, somiglianti e non ufficiali: Zucchetti `#3b76f6`, ARXivar `#f98b16`, Wildix `#9a9ca1`, Tustena CRM `#fb8c4c`, JGalileo `#c4a5f5`. SQL: blu MySQL schiarito. |
+| 3 | Segni disegnati per il sito: X con gamba lunga (ARXivar), W ondulata (Wildix), esagono vuoto (Tustena CRM), J obliqua (JGalileo). |
+| 4 | Colori scelti senza una fonte certa e approvati da Davide: Microsoft 365 blu-viola, SharePoint verde acqua, Miro giallo, ChatGPT bianco. |
+| 5 | Progetti: "Agile / Scrum" in `ai-product-content`; in `custom-crm` "CRM Dynamics 365" / "Dynamics 365 CRM" al posto di "CRM" e "Zucchetti AGO Infinity" al posto di "AGO Infinity". |
+| 6 | "Chi sono": "Appalti e bandi pubblici" / "Public tenders" nel ruolo del 2017; solo in inglese "management reporting and controlling" al posto di "management control". |

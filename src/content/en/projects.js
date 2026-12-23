@@ -78,7 +78,7 @@ export const projects = [
       solution:
         'A workflow in which AI enriches product listings, an operator reviews and approves them, and the final content is saved in the integrated PIM system.',
     },
-    tags: ['Generative AI', 'Human-in-the-loop', 'PIM', 'E-commerce'],
+    tags: ['Generative AI', 'Human-in-the-loop', 'PIM', 'E-commerce', 'Agile / Scrum'],
   },
   {
     id: 'custom-crm',
@@ -101,11 +101,11 @@ export const projects = [
       contribution:
         'Shortlisted and selected the CRM vendor (2 candidates evaluated), analyzed processes by business function, defined CRM customization requirements, designed integrations and dashboards, coordinated stakeholders, performed functional and acceptance testing, and delivered training.',
       solution:
-        'Role-specific data entry, automated invoicing, integration between CRM, AGO Infinity and Wildix, management reporting dashboards, case management and document expiry tracking with automated alerts, and customer onboarding with pre-populated documents.',
+        'Role-specific data entry, automated invoicing, integration between CRM, Zucchetti AGO Infinity and Wildix, management reporting dashboards, case management and document expiry tracking with automated alerts, and customer onboarding with pre-populated documents.',
     },
     tags: [
-      'CRM',
-      'AGO Infinity',
+      'Dynamics 365 CRM',
+      'Zucchetti AGO Infinity',
       'Wildix',
       'Dashboards',
       'Process digitization',

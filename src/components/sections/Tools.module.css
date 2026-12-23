@@ -30,16 +30,12 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: var(--space-5) var(--space-7);
-  max-width: 860px;
+  gap: var(--space-5) var(--space-6);
+  max-width: 900px;
   margin: var(--space-7) auto 0;
-  padding: 0;
+  /* margine sopra e sotto per lo sfalsamento e la fluttuazione leggera */
+  padding: var(--space-2) 0;
   list-style: none;
-}
-
-/* Solo fluttuazione (smartphone/touch): un po' di margine sopra e sotto per muoversi */
-.drift {
-  padding-block: var(--space-2);
 }
 
 /* Con la fisica attiva: l'area delle bolle ha margine per muoversi (i confini) */
@@ -76,8 +72,8 @@
   transform: translateY(var(--dy, 0));
   background: var(--bubble-glass);
   border: 1px solid var(--color-border-strong);
+  /* niente backdrop-filter: su questo fondo non si vede e con 18 bolle rallenta il movimento */
   box-shadow: var(--bubble-shadow);
-  backdrop-filter: blur(6px);
 }
 
 .lg {
@@ -99,32 +95,26 @@
   line-height: 1;
 }
 
-.logo {
-  width: 42%;
-  height: auto;
-}
-
 .name {
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.15;
+  text-wrap: balance; /* nomi su due righe: "Microsoft / Entra ID" */
   color: var(--color-text);
 }
 
 @media (max-width: 640px) {
   .area {
-    padding: var(--space-5) var(--space-3) var(--space-6);
+    padding: var(--space-5) var(--space-2) var(--space-6);
   }
 
   .field {
-    gap: var(--space-5) var(--space-4);
+    gap: var(--space-5) var(--space-3);
     margin-top: var(--space-6);
   }
 
   .bubble {
-    --bubble-scale: 0.85;
-    width: calc(var(--bubble-size) * var(--bubble-scale));
-    height: calc(var(--bubble-size) * var(--bubble-scale));
-    transform: translateY(calc(var(--dy, 0) * 0.3));
+    padding: var(--space-1);
+    transform: translateY(calc(var(--dy, 0) * 0.5));
   }
 }
