@@ -79,6 +79,12 @@ export function About() {
                     {item.end}
                   </span>
                   <span className={styles.studyLine} aria-hidden="true" />
+                  {/* Copia invisibile del testo: riserva l'altezza nella riga dell'anno di fine, così le pill
+                      restano ferme mentre il testo visibile si centra tra le due (solo a colonne affiancate) */}
+                  <div className={`${styles.entryBody} ${styles.studyBody} ${styles.studySizer}`} aria-hidden="true">
+                    <p className={styles.entryTitle}>{item.title}</p>
+                    {item.note && <p className={styles.entryText}>{item.note}</p>}
+                  </div>
                   <div className={`${styles.entryBody} ${styles.studyBody}`}>
                     <p className={styles.entryTitle}>
                       <span className="visually-hidden">

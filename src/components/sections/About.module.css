@@ -159,8 +159,8 @@
   color: var(--color-text-muted);
 }
 
-/* Formazione: per ogni titolo pill dell'anno di fine (in alto), testo in mezzo lungo il
-   segmento oro, pill dell'anno di inizio (in basso). Righe: fine · testo · ... · inizio. */
+/* Formazione: per ogni titolo pill dell'anno di fine (in alto), testo centrato in verticale lungo
+   il segmento oro, pill dell'anno di inizio (in basso). Righe: fine · testo · ... · inizio. */
 .study {
   position: relative;
   display: grid;
@@ -177,8 +177,14 @@
 
 .studyBody {
   grid-column: 2;
-  grid-row: 2;
-  padding: var(--space-2) 0 var(--space-4);
+  grid-row: 2 / -2; /* tutto lo spazio tra le due pill */
+  align-self: center;
+  padding: var(--space-3) 0; /* distanza minima dalle pill, uguale sopra e sotto */
+}
+
+/* Copia invisibile del testo (vedi About.jsx): serve solo a colonne affiancate */
+.studySizer {
+  display: none;
 }
 
 .studyStart {
@@ -254,6 +260,12 @@
   .study {
     grid-row: var(--row);
     grid-template-rows: subgrid;
+  }
+
+  .studySizer {
+    display: grid;
+    grid-row: 2;
+    visibility: hidden;
   }
 }
 

@@ -1,8 +1,14 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.5 — Testi definitivi di Progetti e AI Lab (decisioni del 23/12/2026)**
+**Versione 1.6 — Formazione: testo centrato tra le due pill**
 
 ---
+
+## Registro modifiche v1.6
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Formazione: titolo e nota centrati in verticale tra la pill dell'anno di fine e quella dell'anno di inizio, con una distanza minima dalle pill. Le pill non cambiano posizione. Vale su tutti i dispositivi. | 4.2 |
 
 ## Registro modifiche v1.5
 
@@ -370,6 +376,7 @@ La timeline deve sintetizzare le tappe significative del percorso, senza replica
 - **Colonna lavoro**: in cima solo l'etichetta "Oggi"; per ogni azienda: nome in evidenza → descrizione → per ogni ruolo: anno in una pill (rettangolo con angoli arrotondati) + ruolo + competenze separate da " · ". Un'azienda con più ruoli compare una sola volta, con i ruoli sotto; le pill stanno sui ruoli.
 - **Colonna Formazione** (metà larghezza, colore diverso dal lavoro): titoli di studio con pill dell'anno e nota a capo.
   - *(v1.4, sostituisce la pill unica della v1.3)* Per ogni titolo **due pill**: l'anno di fine in alto e l'anno di inizio in basso, alla stessa altezza della pill dello stesso anno nel lavoro (es. 2021 con TreCuori). Titolo e descrizione stanno **in mezzo**, lungo un **segmento oro** più spesso che unisce le due pill. La linea non è in scala: l'anno di fine si colloca tra le righe vicine (es. 2024 tra 2025 e 2021). Se il testo è più alto dello spazio disponibile, la colonna lavoro si allunga in quel punto, tra due aziende. Per i lettori di schermo il periodo è letto come "2021 – 2024".
+  - *(v1.6)* Titolo e nota sono **centrati in verticale** tra le due pill, senza mai sovrapporsi; la posizione delle pill non cambia.
   - *(v1.3)* Nessuna intestazione visibile "Formazione" (resta solo come etichetta per i lettori di schermo).
   - *(v1.3)* Colore **oro tenue** (`--color-edu` in theme.css), non acceso, contrasto ≥ 4.5:1 sul fondo scuro.
   - *(v1.4)* Con le colonne impilate stessa logica: pill di fine, testo lungo il segmento oro, pill di inizio.
