@@ -1,8 +1,17 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.7 — Testi definitivi di Expertise & Skills e Tools & Technologies**
+**Versione 1.8 — Loghi degli strumenti, competenze in elenco**
 
 ---
+
+## Registro modifiche v1.8
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Expertise & Skills: competenze in elenco puntato su due colonne (una su telefono), senza riquadri. | 4.4 |
+| 2 | Etichette dei progetti e di AI Lab: testo bianco, bordo trasparente. | 4.3, 4.6 |
+| 3 | Tools & Technologies: loghi degli strumenti al posto delle sigle. Annulla la regola "nessun logo ufficiale" della v1.7. | 3.7, 4.5 |
+| 4 | Footer: attribuzione dei loghi. | 4.8 |
 
 ## Registro modifiche v1.7
 
@@ -282,7 +291,7 @@ Le icone dovranno essere utilizzate per:
 - Identificare i collegamenti social.
 - Accompagnare i contenuti dei case study.
 
-**(v1.7)** Per gli strumenti tecnologici nessun logo ufficiale (vedi 4.5). Per LinkedIn e GitHub utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
+**(v1.8)** Per LinkedIn, GitHub e gli strumenti tecnologici (vedi 4.5) utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
 
 ---
 
@@ -516,9 +525,7 @@ Ogni card deve contenere:
 
 - Icona rappresentativa della macroarea.
 - Titolo della macroarea.
-- Competenze raggruppate sotto forma di tag.
-
-I tag devono essere compatti, leggibili e graficamente coerenti.
+- **(v1.8)** Competenze in elenco puntato: puntino viola, testo bianco non in grassetto, senza riquadri né bordi. Due colonne su PC e tablet, una su telefono.
 
 **Principi**
 
@@ -543,7 +550,7 @@ Deve rappresentare gli strumenti tecnologici attraverso un ecosistema di bolle f
 - Bolle tridimensionali o semitrasparenti.
 - Effetto vetro o glassmorphism.
 - Dimensioni leggermente differenti.
-- **(v1.7)** Nessun logo ufficiale: nome e sigla (o segno disegnato per il sito), con un colore che richiama il marchio, schiarito se troppo scuro.
+- **(v1.8)** Loghi degli strumenti con i colori originali, schiariti se troppo scuri, di dimensione visiva simile. Dove non c'è un logo libero, un segno disegnato per il sito. Fonti e licenze in `src/assets/logos/LICENZE.md`.
 - Riflessi e illuminazione viola discreta.
 - Sfondo scuro coerente con il resto del portfolio.
 - Nome dello strumento leggibile all'interno o in prossimità della bolla.
@@ -703,7 +710,7 @@ Prevedere:
 
 Utilizzare icone riconoscibili e pulsanti coerenti con l'identità grafica.
 
-Prevedere un footer minimale contenente il nome del professionista ed eventuali ulteriori informazioni necessarie.
+Prevedere un footer minimale contenente il nome del professionista ed eventuali ulteriori informazioni necessarie. **(v1.8)** Contiene l'attribuzione dei loghi richiesta dalla licenza CC BY 4.0, con link alla raccolta e alla licenza.
 
 Evitare elementi superflui e complessità non necessarie.
 
@@ -1079,3 +1086,12 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 4 | Colori scelti senza una fonte certa e approvati da Davide: Microsoft 365 blu-viola, SharePoint verde acqua, Miro giallo, ChatGPT bianco. |
 | 5 | Progetti: "Agile / Scrum" in `ai-product-content`; in `custom-crm` "CRM Dynamics 365" / "Dynamics 365 CRM" al posto di "CRM" e "Zucchetti AGO Infinity" al posto di "AGO Infinity". |
 | 6 | "Chi sono": "Appalti e bandi pubblici" / "Public tenders" nel ruolo del 2017; solo in inglese "management reporting and controlling" al posto di "management control". |
+
+## Appendice — Decisioni del 23/12/2026 (loghi, elenco competenze, etichette)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Loghi veri per SharePoint, Excel, Microsoft 365, Microsoft Entra ID, Dynamics 365, ChatGPT, GitHub, Claude Code (stella di Claude), React, Miro; logo IBM per AS400. Sostituisce le sigle e i colori decisi in precedenza. |
+| 2 | Segni disegnati: mappa mentale (MindManager), cilindro (SQL); ridisegnati da immagini fornite da Davide: Zucchetti (righe ridotte per leggersi in piccolo), Wildix e JGalileo con i colori delle immagini, schiariti. Tustena CRM e ARXivar invariati. |
+| 3 | Attribuzione a selfh.st (CC BY 4.0) nel footer, in italiano e inglese. |
+| 4 | Competenze ed etichette dei progetti senza aspetto da pulsante. |

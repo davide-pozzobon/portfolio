@@ -63,7 +63,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   width: var(--bubble-size);
   height: var(--bubble-size);
   padding: var(--space-2);
@@ -88,9 +88,8 @@
   --bubble-size: var(--bubble-sm);
 }
 
+/* Logo o segno: l'altezza è in "em", quindi proporzionale alla bolla */
 .symbol {
-  font-family: var(--font-title);
-  font-weight: 700;
   font-size: calc(var(--bubble-size) * 0.26);
   line-height: 1;
 }
@@ -114,7 +113,8 @@
   }
 
   .bubble {
-    padding: var(--space-1);
+    /* più margine sotto: il nome sale verso la parte larga del cerchio e resta intero */
+    padding: var(--space-1) var(--space-1) var(--space-3);
     transform: translateY(calc(var(--dy, 0) * 0.5));
   }
 }

@@ -6,3 +6,18 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+.credits {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.credits a:hover {
+  color: var(--color-text);
+}

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useContent } from '../../hooks/useLanguage.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
+import { ToolLogo } from '../ui/ToolLogo.jsx';
 import { ToolGlyph } from '../ui/ToolGlyph.jsx';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
@@ -47,7 +48,7 @@ export function Tools() {
             style={{ '--dy': `${OFFSETS[i % OFFSETS.length]}px` }}
           >
             <span className={styles.symbol} style={{ color: tool.color }} aria-hidden="true">
-              {tool.glyph ? <ToolGlyph name={tool.glyph} /> : tool.symbol}
+              {tool.logo ? <ToolLogo name={tool.logo} /> : <ToolGlyph name={tool.glyph} />}
             </span>
             <span className={styles.name}>{tool.name}</span>
           </li>

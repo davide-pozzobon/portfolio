@@ -35,7 +35,41 @@
   font-weight: 700;
 }
 
+/* Elenco su due colonne, lette da sinistra a destra; su smartphone una sola */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.skills li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.skills li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(0.7em - 3px); /* centrato sulla prima riga */
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+}
+
 @media (max-width: 640px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
   .grid {
     grid-template-columns: 1fr;
     gap: var(--space-3);

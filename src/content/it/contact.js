@@ -25,6 +25,13 @@ export const contactSection = {
 export const footer = {
   name: 'Davide Pozzobon',
   tagline: 'Professional Portfolio',
+  // Attribuzione richiesta dalla licenza CC BY 4.0 dei loghi selfh.st: non togliere finché si usano
+  credits: {
+    before: 'Alcuni loghi:',
+    source: { label: 'selfh.st/icons', url: 'https://github.com/selfhst/icons' },
+    license: { label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/deed.it' },
+    after: 'I marchi appartengono ai rispettivi proprietari.',
+  },
 };
 
 export const backToTop = {

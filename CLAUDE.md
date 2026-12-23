@@ -25,7 +25,8 @@
 - Fase di sviluppo: `noindex` in index.html e fascia "Anteprima di sviluppo" attiva; si tolgono solo al lancio.
 - Repo PUBBLICO: codice, testi e cronologia sono visibili a tutti. Mai credenziali o dati riservati.
 - Solo librerie/servizi gratuiti; segnalare prima qualsiasi costo. Evitare dipendenze superflue.
-- Immagini: una sola per progetto, definita nei dati, usata in card e approfondimento. No stock con watermark, no loghi altrui.
+- Immagini: una sola per progetto, definita nei dati, usata in card e approfondimento. No stock con watermark, no loghi altrui
+  (eccezione: i loghi degli strumenti nelle bolle, vedi Tools).
 
 ## Architettura
 - React + Vite, base path `/portfolio/` (sito su davide-pozzobon.github.io/portfolio/).
@@ -50,8 +51,11 @@
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
   EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
 - Skills e Tools: testi definitivi IT/EN (25 competenze, 18 strumenti); titolo e nomi delle aree in inglese in entrambe le lingue.
-- Uno strumento nuovo = una voce in `tools.js` (in `it/` e `en/`, stesso `id` e stesso ordine): `name`, `symbol` (sigla) oppure
-  `glyph` (segno disegnato in `ui/ToolGlyph.jsx`), `color`, `size`. Nessun logo ufficiale; colore del marchio, schiarito se scuro.
+- Uno strumento nuovo = una voce in `tools.js` (in `it/` e `en/`, stesso `id` e stesso ordine): `name`, `size` e
+  `logo` (file in `assets/logos/`, senza .svg) oppure `glyph` + `color` (segno disegnato in `ui/ToolGlyph.jsx`).
+  Loghi ufficiali ammessi (decisione 23/12/2026): solo SVG con licenza libera, colori originali, schiariti se troppo scuri;
+  ogni file va registrato in `assets/logos/LICENZE.md`. L'attribuzione a selfh.st nel footer (`credits`) è obbligatoria.
+- Competenze ed etichette dei progetti non devono sembrare pulsanti: niente bordi visibili né effetti al passaggio del mouse.
 - Bolle: devono stare tutte nel riquadro senza sovrapporsi, coi nomi interi, anche su telefono (misure in `theme.css`; l'altezza
   cresce da sola). Lo sfalsamento verticale (`OFFSETS` in Tools.jsx) resta sotto metà dello spazio tra le righe.
 - Immagini dei progetti: per ora segnaposto unico `assets/images/projects/segnaposto.svg`.
