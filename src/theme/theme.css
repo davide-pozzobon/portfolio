@@ -107,9 +107,13 @@
   --duration-count: 1.2;
 }
 
-/* Smartphone: barra fissa compatta */
+/* Smartphone: barra fissa compatta, bolle più piccole */
 @media (max-width: 640px) {
   :root {
     --header-height: 3.5rem;
+    /* Bolle Tools: più piccole, ma con i nomi interi (3 per riga) */
+    --bubble-lg: 102px;
+    --bubble-md: 92px;
+    --bubble-sm: 84px;
   }
 }

@@ -1,13 +1,15 @@
 import { useRef } from 'react';
 import { useContent } from '../../hooks/useLanguage.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
+import { ToolGlyph } from '../ui/ToolGlyph.jsx';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 import { useBubblePhysics } from '../../hooks/useBubblePhysics.js';
 import styles from './Tools.module.css';
 
 // Piccoli spostamenti verticali per dare alle bolle una disposizione naturale, non a griglia.
-const OFFSETS = [0, -18, 22, -8, 14, -22, 8, 20, -12];
+// Restano sotto metà dello spazio tra le righe (Tools.module.css), così le bolle ferme non si toccano.
+const OFFSETS = [0, -8, 9, -4, 7, -9, 4, 8, -6];
 
 // Tools & Technologies.
 // - Con mouse (o penna) e animazioni consentite: bolle con fisica (fluttuazione, repulsione dal
@@ -35,22 +37,18 @@ export function Tools() {
 
       <ul
         ref={fieldRef}
-        className={`${styles.field} ${physics ? styles.live : ''} ${mode === 'float' ? styles.drift : ''}`}
+        className={`${styles.field} ${physics ? styles.live : ''}`}
         aria-label={toolsSection.label}
       >
         {items.map((tool, i) => (
           <li
-            key={tool.name}
+            key={tool.id}
             className={`${styles.bubble} ${styles[tool.size ?? 'md']}`}
             style={{ '--dy': `${OFFSETS[i % OFFSETS.length]}px` }}
           >
-            {tool.logo ? (
-              <img className={styles.logo} src={tool.logo} alt="" />
-            ) : (
-              <span className={styles.symbol} style={{ color: tool.color }} aria-hidden="true">
-                {tool.symbol}
-              </span>
-            )}
+            <span className={styles.symbol} style={{ color: tool.color }} aria-hidden="true">
+              {tool.glyph ? <ToolGlyph name={tool.glyph} /> : tool.symbol}
+            </span>
             <span className={styles.name}>{tool.name}</span>
           </li>
         ))}

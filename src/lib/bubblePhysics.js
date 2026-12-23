@@ -11,6 +11,7 @@ const SPRING = 0.012; // richiamo verso la casa (ritorno graduale)
 const DAMPING = 0.9; // smorzamento della velocità a ogni passo (0–1)
 const MAX_SPEED = 14; // px per passo: evita scatti con spinte forti
 const BOUNCE = 0.45; // quanto "rimbalza" su bordi e altre bolle
+const MAX_PASSES = 12; // correzioni massime di collisioni e confini a ogni passo
 
 export function createBubbles(homes, rand = Math.random) {
   return homes.map((h) => ({
@@ -60,7 +61,18 @@ export function step(bubbles, { time, dt, pointer, bounds, influence, push, floa
     b.y += b.vy * k;
   }
 
-  // Collisioni tra bolle: le separo e scambio parte della velocità lungo la direzione d'urto
+  // Collisioni e confini insieme, più volte per passo: con molte bolle, separarne due (o fermarne
+  // una sul bordo) può avvicinarne altre. Si smette appena non c'è più nulla da correggere.
+  for (let pass = 0; pass < MAX_PASSES; pass++) {
+    const collided = separate(bubbles);
+    const pushed = keepInside(bubbles, bounds);
+    if (!collided && !pushed) break;
+  }
+}
+
+// Collisioni tra bolle: le separo e scambio parte della velocità lungo la direzione d'urto
+function separate(bubbles) {
+  let moved = false;
   for (let i = 0; i < bubbles.length; i++) {
     for (let j = i + 1; j < bubbles.length; j++) {
       const a = bubbles[i];
@@ -69,7 +81,8 @@ export function step(bubbles, { time, dt, pointer, bounds, influence, push, floa
       const dy = c.y - a.y;
       const d = Math.hypot(dx, dy) || 0.001;
       const min = a.r + c.r + 4;
-      if (d < min) {
+      if (d < min - 0.01) {
+        moved = true;
         const nx = dx / d;
         const ny = dy / d;
         const overlap = (min - d) / 2;
@@ -88,12 +101,17 @@ export function step(bubbles, { time, dt, pointer, bounds, influence, push, floa
       }
     }
   }
+  return moved;
+}
 
-  // Confini: la bolla resta sempre interamente dentro l'area
+// Confini: la bolla resta sempre interamente dentro l'area
+function keepInside(bubbles, bounds) {
+  let moved = false;
   for (const b of bubbles) {
-    if (b.x - b.r < bounds.left) { b.x = bounds.left + b.r; b.vx = Math.abs(b.vx) * BOUNCE; }
-    if (b.x + b.r > bounds.right) { b.x = bounds.right - b.r; b.vx = -Math.abs(b.vx) * BOUNCE; }
-    if (b.y - b.r < bounds.top) { b.y = bounds.top + b.r; b.vy = Math.abs(b.vy) * BOUNCE; }
-    if (b.y + b.r > bounds.bottom) { b.y = bounds.bottom - b.r; b.vy = -Math.abs(b.vy) * BOUNCE; }
+    if (b.x - b.r < bounds.left) { b.x = bounds.left + b.r; b.vx = Math.abs(b.vx) * BOUNCE; moved = true; }
+    if (b.x + b.r > bounds.right) { b.x = bounds.right - b.r; b.vx = -Math.abs(b.vx) * BOUNCE; moved = true; }
+    if (b.y - b.r < bounds.top) { b.y = bounds.top + b.r; b.vy = Math.abs(b.vy) * BOUNCE; moved = true; }
+    if (b.y + b.r > bounds.bottom) { b.y = bounds.bottom - b.r; b.vy = -Math.abs(b.vy) * BOUNCE; moved = true; }
   }
+  return moved;
 }

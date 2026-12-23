@@ -98,7 +98,7 @@ export const projects = [
       solution:
         "Processo in cui l'AI arricchisce la scheda, un operatore la verifica e la approva, e il risultato viene salvato nel PIM integrato.",
     },
-    tags: ['AI generativa', 'Human-in-the-loop', 'PIM', 'E-commerce'],
+    tags: ['AI generativa', 'Human-in-the-loop', 'PIM', 'E-commerce', 'Agile / Scrum'],
   },
   {
     id: 'custom-crm',
@@ -121,11 +121,11 @@ export const projects = [
       contribution:
         'Scouting e selezione del fornitore CRM (2 candidati valutati), analisi dei processi per funzione aziendale, definizione di come personalizzare il CRM, progettazione delle integrazioni e delle dashboard, coordinamento stakeholder, test e collaudo, formazione.',
       solution:
-        'Inserimento dati su misura per funzione, fatturazione automatica, integrazione CRM - AGO Infinity - Wildix, dashboard di controllo di gestione, pratiche varie e scadenze documentali con avvisi automatici, acquisizione clienti con documenti precompilati.',
+        'Inserimento dati su misura per funzione, fatturazione automatica, integrazione CRM - Zucchetti AGO Infinity - Wildix, dashboard di controllo di gestione, pratiche varie e scadenze documentali con avvisi automatici, acquisizione clienti con documenti precompilati.',
     },
     tags: [
-      'CRM',
-      'AGO Infinity',
+      'CRM Dynamics 365',
+      'Zucchetti AGO Infinity',
       'Wildix',
       'Dashboard',
       'Digitalizzazione dei processi',

@@ -60,7 +60,7 @@ export const about = {
             year: 2017,
             role: 'Account Manager & Operations',
             skills:
-              'Welfare aziendale · Rapporto con il cliente · Coordinamento del team · Leadership · Formazione · Contabilità generale · Contabilità analitica · Controllo di gestione',
+              'Welfare aziendale · Rapporto con il cliente · Coordinamento del team · Leadership · Formazione · Contabilità generale · Contabilità analitica · Controllo di gestione · Appalti e bandi pubblici',
           },
         ],
       },

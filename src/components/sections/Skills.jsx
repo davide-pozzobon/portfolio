@@ -15,7 +15,7 @@ export function Skills() {
           <li key={area.title} className={styles.card}>
             <Icon name={area.icon} size={22} strokeWidth={1.75} className={styles.icon} />
             <h3 className={styles.title}>{area.title}</h3>
-            <TagList tags={area.skills} label={`Competenze: ${area.title}`} />
+            <TagList tags={area.skills} label={`${skillsSection.listLabel}: ${area.title}`} />
           </li>
         ))}
       </ul>
