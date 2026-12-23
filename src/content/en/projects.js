@@ -65,7 +65,7 @@ export const projects = [
     image: placeholderImage,
     imageAlt: placeholderAlt,
     kpis: [
-      { value: '18 min → 12 s', label: 'time per product listing' },
+      { value: '18 min → 12 sec', label: 'time per product listing' },
       { value: '90×', label: 'product listings in the same amount of time' },
     ],
     story: {
@@ -91,7 +91,7 @@ export const projects = [
     kpis: [
       { value: '21', label: 'processes digitized' },
       { value: '46', label: 'people trained' },
-      { value: '8', label: 'vendors coordinated' },
+      { value: '8', label: 'contacts at 4 vendors coordinated' },
     ],
     story: {
       challenge:

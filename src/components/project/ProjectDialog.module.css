@@ -1,0 +1,110 @@
+.dialog {
+  width: min(var(--dialog-width), 100vw - 2 * var(--dialog-margin));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  background: var(--color-card-soft);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glow-strong);
+  animation: appear var(--duration-base) var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+  animation: fade var(--duration-base) var(--ease-out);
+}
+
+/* Barra con IT/EN e X sempre visibile; scorre solo il contenuto */
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2 * var(--dialog-margin));
+  max-height: calc(100dvh - 2 * var(--dialog-margin));
+}
+
+.toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.closeX {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.closeX:hover {
+  background: var(--color-accent);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* a fine testo non scorre la pagina sotto */
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.category {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Smartphone: quasi tutto lo schermo */
+@media (max-width: 640px) {
+  .panel {
+    height: calc(100vh - 2 * var(--dialog-margin));
+    height: calc(100dvh - 2 * var(--dialog-margin));
+  }
+
+  .toolbar {
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  }
+
+  .scroll {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+}

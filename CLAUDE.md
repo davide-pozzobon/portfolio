@@ -60,6 +60,13 @@
   cresce da sola). Lo sfalsamento verticale (`OFFSETS` in Tools.jsx) resta sotto metà dello spazio tra le righe.
 - Immagini dei progetti: per ora segnaposto unico `assets/images/projects/segnaposto.svg`.
 - Ogni progetto ha `id` = link diretto `#id`.
+- "Il mio metodo" (`method.js`): testi definitivi IT/EN. Fasi: Analisi, Progettazione, Realizzazione, Risultati (EN: Analysis,
+  Design, Delivery, Results). Ogni fase ha `example: { text, projectId }`: il popup prende i testi da `projects.js`, mai duplicarli.
+- Popup (`project/ProjectDialog.jsx`, `<dialog>` nativo): non cambia l'indirizzo (il `#id` è solo della sezione Progetti);
+  X, Esc, clic fuori e "Indietro" passano dalla cronologia (`hooks/useDialogHistory.js`). IT/EN anche dentro il popup.
+  Blocco dello scorrimento su `body`, mai su `html` (sposterebbe la barra fissa).
+- Parti comuni a popup e approfondimento in `project/ProjectContent.jsx`: una modifica lì vale per entrambi.
+- Metriche sulle card: valore sempre su una riga sola.
 
 ## Qualità (sempre)
 - Smartphone curato quanto il desktop. Accessibilità: tastiera, focus visibili, alt, etichette.

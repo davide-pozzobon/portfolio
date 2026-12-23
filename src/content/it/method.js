@@ -1,10 +1,11 @@
 // "Il mio metodo" (italiano): quattro fasi collegate (requisiti §4.7).
-// Testi PROVVISORI, ripresi dalle specifiche. Il nome della fase 2 ("Design" o
-// "Progettazione") si decide in fase contenuti (requisiti §11 n.3).
+// Testi definitivi forniti da Davide (23/12/2026): non riformulare.
+//
+// example    esempio cliccabile sotto la fase: apre il popup del progetto "projectId"
+//            (id di projects.js). I testi del popup arrivano da lì: non copiarli qui.
 
 export const methodSection = {
   id: 'metodo',
-  draft: true,
   title: 'Il mio metodo',
   subtitle: 'Dal problema alla soluzione.',
   icon: 'route',
@@ -12,22 +13,38 @@ export const methodSection = {
     {
       name: 'Analisi',
       icon: 'search',
-      text: 'Comprendere le esigenze, ascoltare gli stakeholder, analizzare i processi esistenti e individuare inefficienze e opportunità.',
+      text: 'Parlo con chi svolge il lavoro ogni giorno, mappo i processi esistenti e raccolgo i requisiti.',
+      example: {
+        text: "Audit interni e mappatura dei processi in un'azienda appena acquisita",
+        projectId: 'process-review',
+      },
     },
     {
-      name: 'Design',
-      icon: 'penTool',
-      text: 'Definire processi TO-BE, requisiti, funzionalità e soluzioni.',
+      name: 'Progettazione',
+      icon: 'brain',
+      text: "Ridisegno i processi, scrivo l'analisi funzionale e valuto fornitori e soluzioni.",
+      example: {
+        text: '11 flussi documentali e 46 classi definite in ARXivar',
+        projectId: 'arxivar',
+      },
     },
     {
-      name: 'Delivery',
-      icon: 'rocket',
-      text: 'Coordinare implementazione, testing, rilascio e adozione delle soluzioni. Nei progetti personali, realizzarle direttamente con lo sviluppo assistito dall’AI.',
+      name: 'Realizzazione',
+      icon: 'hammer',
+      text: "Coordino sviluppatori e fornitori, eseguo test e collaudo e seguo il rilascio. Nei progetti personali sviluppo io, con l'AI.",
+      example: {
+        text: '4 fornitori coordinati per un CRM su misura',
+        projectId: 'custom-crm',
+      },
     },
     {
-      name: 'Impatto',
-      icon: 'chartColumn',
-      text: 'Misurare i benefici, raccogliere feedback e migliorare progressivamente la soluzione.',
+      name: 'Risultati',
+      icon: 'trophy',
+      text: 'Formo gli utenti, controllo che la soluzione venga usata e misuro i risultati.',
+      example: {
+        text: 'Da 18 minuti a 12 secondi per ogni scheda prodotto',
+        projectId: 'ai-product-content',
+      },
     },
   ],
 };
