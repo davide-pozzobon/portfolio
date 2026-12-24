@@ -1,8 +1,17 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 1.9 — Il mio metodo definitivo, esempi in popup**
+**Versione 2.0 — Hero e Contatti definitivi, inglese completo**
 
 ---
+
+## Registro modifiche v2.0
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Hero: titolo professionale, ambiti, presentazione e tre indicatori definitivi, IT/EN. | 1, 4.1 |
+| 2 | Contatti: testi definitivi IT/EN, link LinkedIn, email reale (solo in forma codificata). Niente Instagram e Facebook. | 4.8 |
+| 3 | Inglese completo: tradotti anche barra in alto, fascia di anteprima ed etichette per i lettori di schermo. | 7.4 |
+| 4 | Chiuse le decisioni aperte n.2 e n.5. | 11 |
 
 ## Registro modifiche v1.9
 
@@ -98,7 +107,7 @@
 
 Realizzare un portfolio professionale personale per Davide Pozzobon, destinato principalmente a recruiter, HR Manager, IT Manager, responsabili aziendali e potenziali interlocutori professionali.
 
-Il sito deve valorizzare un professionista con oltre 6 anni di esperienza negli ambiti Business Analysis, Digital Transformation, Process Improvement, IT Project Management e Business Applications.
+Il sito deve valorizzare un professionista con oltre 5 anni di esperienza come Business Analyst, negli ambiti Business Analysis, Digital Transformation, Process Improvement, IT Project Management e Business Applications.
 
 Deve inoltre comunicare l'interesse e la progressiva specializzazione nell'innovazione tecnologica, nell'automazione e nello sviluppo di applicazioni attraverso strumenti di intelligenza artificiale.
 
@@ -353,7 +362,13 @@ Non mescolare gli anni di esperienza con KPI appartenenti a specifici case study
 - Centro: valore distintivo per le aziende (gestione dei progetti dall'analisi al rilascio).
 - Destra: innovazione e orientamento al futuro.
 
-I testi definitivi saranno stabiliti in fase contenuti (vedi 11).
+**(v2.0) Testi definitivi** in `src/content/it/site.js` e `src/content/en/site.js`:
+
+- Titolo professionale, uguale nelle due lingue: "Business Analyst & Digital Transformation", mostrato in maiuscolo viola sopra il nome.
+- Ambiti, uguali nelle due lingue: Project Management, Process Improvement, Systems Integration, AI & Automation. Testo viola separato da puntini, senza aspetto da pulsante; ogni ambito resta intero quando si va a capo.
+- Presentazione e, su una riga separata, la frase sui 15 progetti: non è un link, solo "15 progetti reali" / "15 real projects" in grassetto bianco. Il numero va aggiornato a mano se cambia quello dei progetti professionali.
+- Indicatori (sostituiscono il limite di 2-3 parole): "5+ anni da Business Analyst", "Dall'analisi al go-live", "Sviluppo con l'AI" (EN: "5+ years as a Business Analyst", "From analysis to go-live", "AI-assisted development").
+- Il ritratto resta provvisorio, con il suo badge.
 
 **Intestazione**
 
@@ -713,8 +728,8 @@ Prevedere:
 - Collegamento al profilo LinkedIn.
 - Collegamento al profilo GitHub.
 - **(v1.1)** Indirizzo email personale principale di Davide, **visibile ma offuscato**: il visitatore lo legge e lo può usare (anche con un click), ma è scritto nel codice in modo che i programmi automatici che raccolgono indirizzi per lo spam non lo trovino facilmente.
-- Eventuali collegamenti a Instagram e Facebook (da decidere in fase contenuti, vedi 11).
-- Eventuale breve messaggio relativo alle opportunità professionali.
+- **(v2.0)** Nessun collegamento a Instagram e Facebook.
+- **(v2.0)** Titolo "Entriamo in contatto" / "Let's get in touch" e messaggio "Opportunità professionali e collaborazioni" / "Professional opportunities and collaborations".
 - *(v1.1: rimosso l'accesso al curriculum in PDF. Chi vuole approfondire scrive direttamente.)*
 
 Utilizzare icone riconoscibili e pulsanti coerenti con l'identità grafica.
@@ -892,6 +907,7 @@ Prevedere un'architettura che consenta eventualmente di introdurre una versione 
 - Il parametro funziona insieme ai link diretti dei progetti (es. `.../portfolio/?lang=en#id-progetto`), utile per inviare il link giusto nelle candidature.
 - Pulsante IT/EN sempre visibile in alto. La scelta si ricorda solo nell'indirizzo (`?lang`), nessun salvataggio nel browser.
 - L'attributo `lang` della pagina segue la lingua attiva.
+- **(v2.0)** Tutte le sezioni sono tradotte, comprese le etichette per i lettori di schermo.
 - Limite noto: anteprima link (Open Graph) e titolo della pagina sono nell'HTML statico e restano in italiano; da rivalutare al lancio.
 - Nessun servizio esterno o a pagamento.
 
@@ -1018,10 +1034,10 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | # | Decisione | Note |
 |---|-----------|------|
 | 1 | Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina | Vedi 7.6 |
-| 2 | I tre indicatori della Hero | 2-3 parole ciascuno, concreti (es. "6+ anni di esperienza") |
+| 2 | ~~I tre indicatori della Hero~~ | **Chiusa (v2.0)**: vedi 4.1 |
 | 3 | ~~Nome della fase 2 del metodo~~ | **Chiusa (v1.9)**: "Progettazione" (EN "Design") |
 | 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
-| 5 | Instagram e Facebook: inserirli o no nei contatti | Vedi 4.8 |
+| 5 | ~~Instagram e Facebook: inserirli o no nei contatti~~ | **Chiusa (v2.0)**: no, solo email, LinkedIn e GitHub |
 | 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Restano da fornire le immagini |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
 | 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
@@ -1113,3 +1129,13 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 2 | Fase 2: "Progettazione" in italiano, "Design" in inglese. |
 | 3 | Pulsante IT/EN anche dentro il popup, perché con il popup aperto la barra in alto non è raggiungibile. |
 | 4 | Metriche: `ai-product-content` "18 min → 12 sec"; `custom-crm` "8 referenti di 4 fornitori coordinati" / "8 contacts at 4 vendors coordinated". |
+
+## Appendice — Decisioni del 24/12/2026 (Hero e Contatti)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Testi definitivi IT/EN di Hero, indicatori e Contatti forniti da Davide, usati parola per parola. Badge PROVVISORIO tolto da queste parti; resta sul ritratto. |
+| 2 | Titolo professionale in maiuscolo viola, leggermente più grande. Ambiti come testo con puntini, non come etichette. |
+| 3 | Email reale salvata solo in forma codificata, in un unico file (`src/content/it/contact.js`). Mai in chiaro in file, documenti, commit, PR o screenshot nel repository. |
+| 4 | Instagram e Facebook esclusi. |
+| 5 | Inglese completo. In italiano restano solo titolo della pagina e anteprima del link (decisione aperta n.1). |

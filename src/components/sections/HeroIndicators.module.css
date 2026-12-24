@@ -45,6 +45,7 @@
   font-size: var(--text-kpi);
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .label {
@@ -69,7 +70,7 @@
   }
 
   .visual {
-    width: 3rem;
+    width: 6.25rem; /* spazio per "5+ years" su una riga; stessa colonna per le icone */
     flex-shrink: 0;
   }
 }

@@ -3,7 +3,7 @@ import { DraftBadge } from '../ui/DraftBadge.jsx';
 import { Icon } from '../ui/icons.jsx';
 import styles from './HeroIndicators.module.css';
 
-// Tre indicatori del profilo: un valore (es. "6+") oppure un'icona, più una breve etichetta.
+// Tre indicatori del profilo: un valore (es. "5+ anni") oppure un'icona, più una breve etichetta.
 export function HeroIndicators() {
   const { site } = useContent('site');
   const { indicators } = site;

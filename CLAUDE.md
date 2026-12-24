@@ -17,7 +17,8 @@
   I Word di origine non vanno mai nel repository.
 - Mai inventare dati professionali (KPI, risultati, ruoli). Segnaposto sempre marcati [PROVVISORIO].
 - Niente download del CV.
-- Email: mai in chiaro nel codice, solo in forma offuscata (src/lib).
+- Email: mai in chiaro in file, documenti, commit, PR o screenshot nel repository. Solo codificata (`npm run encode-email`),
+  salvata una volta sola in `content/it/contact.js` (l'inglese la riprende da lì).
 - Non pubblicare senza approvazione esplicita. Il sito si pubblica solo da `main` (GitHub Action).
 - Su `main` si scrive SOLO tramite pull request. Mai push diretti su `main`.
   Regola temporanea (11/12/2026), finché il sito non è condiviso: a fine lavoro, dopo i test, Claude fa il merge
@@ -48,6 +49,10 @@
 - Progetti: Card (`summary`), Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti; sotto il titolo solo
   la categoria. AI Lab: L'idea, Cosa fa, Come l'ho realizzato, Tecnologie e strumenti; metriche e link facoltativi.
   Un blocco può essere un testo o un elenco `[{ label, text }]`.
+- Hero, indicatori (`site.js`) e Contatti (`contact.js`): testi definitivi IT/EN, non riformulare. Di provvisorio resta solo il ritratto.
+  "15 progetti reali" / "15 real projects" è scritto a mano: aggiornarlo nelle due lingue se cambia il numero dei progetti professionali.
+  Contatti: solo email, LinkedIn e GitHub (niente Instagram e Facebook).
+- Inglese completo: ogni testo nuovo va scritto in `it/` e `en/`, comprese le etichette per lettori di schermo.
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
   EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
 - Skills e Tools: testi definitivi IT/EN (25 competenze, 18 strumenti); titolo e nomi delle aree in inglese in entrambe le lingue.
