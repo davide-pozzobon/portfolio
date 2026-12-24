@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useContent } from '../../hooks/useLanguage.jsx';
 import { Button } from '../ui/Button.jsx';
 import { DraftBadge } from '../ui/DraftBadge.jsx';
@@ -21,14 +22,21 @@ export function Hero() {
             {hero.name}
           </h1>
           <p className={styles.domains}>
+            {/* Ogni ambito resta intero: si va a capo solo dopo il puntino */}
             {hero.domains.map((d, i) => (
-              <span key={d}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                {d}
-              </span>
+              <Fragment key={d}>
+                <span className={styles.domain}>
+                  {d}
+                  {i < hero.domains.length - 1 && <span aria-hidden="true"> ·</span>}
+                </span>{' '}
+              </Fragment>
             ))}
           </p>
           <p className={styles.text}>{hero.intro}</p>
+          <p className={styles.text}>
+            {hero.projectsLine.before} <strong className={styles.strong}>{hero.projectsLine.strong}</strong>
+            {hero.projectsLine.after}
+          </p>
           <div className={styles.actions}>
             <Button onClick={() => scrollToSection(hero.cta.target)}>{hero.cta.label}</Button>
           </div>

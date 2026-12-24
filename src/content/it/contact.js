@@ -4,19 +4,20 @@
 // Per ottenere la forma codificata di un indirizzo:
 //   npm run encode-email -- indirizzo@dominio.it
 // e incollare il risultato in "emailEncoded".
-// Valore attuale: indirizzo SEGNAPOSTO su dominio di esempio (example.com), non reale.
+// È salvata solo qui: content/en/contact.js la riprende da questo file.
+// Testi definitivi forniti da Davide (24/12/2026). Instagram e Facebook: esclusi per scelta.
 
 export const contactSection = {
   id: 'contatti',
-  draft: true,
+  draft: false,
   title: 'Entriamo in contatto',
   message: 'Opportunità professionali e collaborazioni',
-  emailEncoded: 'bW9jLmVscG1heGVAZW1vbmdvYy5lbW9u',
+  emailEncoded: 'bW9jLmxpYW1nQDdub2JvenpvcC5lZGl2YWQ=',
   emailLabel: 'Email',
   emailLoading: 'Indirizzo email', // testo mostrato per un istante prima che l'indirizzo venga ricomposto
   links: [
-    // url: null = link non ancora disponibile [PROVVISORIO]
-    { type: 'linkedin', label: 'LinkedIn', url: null },
+    // url: null = link non disponibile: compare la scritta "unavailable"
+    { type: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/davidepozzobon7/' },
     { type: 'github', label: 'GitHub', url: 'https://github.com/davide-pozzobon' },
   ],
   unavailable: 'link in arrivo',
