@@ -13,7 +13,7 @@ export const aiLabSection = {
   id: 'ai-lab',
   title: 'AI Lab',
   subtitle: 'Progetti personali e AI-assisted development',
-  icon: 'sparkles',
+  icon: 'flask',
   cardKpiCount: 2,
   labels: {
     explore: 'Scopri il progetto',

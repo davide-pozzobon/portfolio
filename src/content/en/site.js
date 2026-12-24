@@ -50,7 +50,7 @@ export const site = {
     items: [
       { value: '5+ years', label: 'as a Business Analyst' },
       { icon: 'workflow', label: 'From analysis to go-live' },
-      { icon: 'sparkles', label: 'AI-assisted development' },
+      { icon: 'bot', label: 'AI-assisted development' },
     ],
   },
 };

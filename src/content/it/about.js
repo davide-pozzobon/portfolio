@@ -13,7 +13,7 @@ export const about = {
   id: 'chi-sono',
   draft: false,
   title: 'Chi sono',
-  icon: 'user',
+  icon: 'fingerprint',
 
   photo: {
     image: photoFile,

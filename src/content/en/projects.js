@@ -9,7 +9,7 @@ export const projectsSection = {
   id: 'progetti', // the section id does not change with the language
   title: 'Professional Projects',
   subtitle: 'Real problems. Solutions. Results.',
-  icon: 'briefcase',
+  icon: 'rocket',
   cardKpiCount: 2,
   labels: {
     explore: 'Explore the project',

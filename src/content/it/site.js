@@ -58,7 +58,7 @@ export const site = {
     items: [
       { value: '5+ anni', label: 'da Business Analyst' },
       { icon: 'workflow', label: "Dall'analisi al go-live" },
-      { icon: 'sparkles', label: "Sviluppo con l'AI" },
+      { icon: 'bot', label: "Sviluppo con l'AI" },
     ],
   },
 };

@@ -8,7 +8,7 @@ export const about = {
   id: 'chi-sono', // the section id does not change with the language
   draft: false,
   title: 'About me',
-  icon: 'user',
+  icon: 'fingerprint',
 
   photo: {
     image: photoFile,
