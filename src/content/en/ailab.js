@@ -5,7 +5,7 @@ export const aiLabSection = {
   id: 'ai-lab',
   title: 'AI Lab',
   subtitle: 'Personal projects and AI-assisted development',
-  icon: 'sparkles',
+  icon: 'flask',
   cardKpiCount: 2,
   labels: {
     explore: 'Explore the project',

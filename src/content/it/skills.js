@@ -6,7 +6,7 @@ export const skillsSection = {
   id: 'competenze',
   draft: false,
   title: 'Expertise & Skills',
-  icon: 'layers',
+  icon: 'dna',
   // Etichetta letta dai lettori di schermo prima del nome dell'area
   listLabel: 'Competenze',
   areas: [

@@ -28,7 +28,7 @@ export const projectsSection = {
   id: 'progetti',
   title: 'Progetti professionali',
   subtitle: 'Problemi reali. Soluzioni. Risultati.',
-  icon: 'briefcase',
+  icon: 'rocket',
   cardKpiCount: 2,
   labels: {
     explore: 'Esplora il progetto',

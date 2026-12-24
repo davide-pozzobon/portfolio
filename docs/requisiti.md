@@ -1,8 +1,14 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.0 — Hero e Contatti definitivi, inglese completo**
+**Versione 2.1 — Nuove icone dei titoli**
 
 ---
+
+## Registro modifiche v2.1
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Nuove icone per quattro titoli di sezione e per l'indicatore "Sviluppo con l'AI". | 3.7 |
 
 ## Registro modifiche v2.0
 
@@ -308,6 +314,8 @@ Le icone dovranno essere utilizzate per:
 - Evidenziare azioni e interazioni.
 - Identificare i collegamenti social.
 - Accompagnare i contenuti dei case study.
+
+**(v2.1)** Icone scelte da Davide (nomi Lucide), uguali in italiano e inglese: "Chi sono" FingerprintPattern, "Progetti professionali" Rocket, "Expertise & Skills" Dna, "AI Lab" FlaskConical, indicatore "Sviluppo con l'AI" Bot. "Tools & Technologies" resta senza icona.
 
 **(v1.8)** Per LinkedIn, GitHub e gli strumenti tecnologici (vedi 4.5) utilizzare, quando disponibili e nel rispetto delle relative condizioni d'uso, i loghi ufficiali e riconoscibili.
 
