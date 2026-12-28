@@ -314,10 +314,10 @@
   border-radius: var(--radius-md);
 }
 
+/* Stesso formato delle immagini (16:9): si vedono intere. Usato anche dal popup (ProjectDialog) */
 .detailMedia {
   margin-top: var(--space-5);
   aspect-ratio: 16 / 9;
-  max-height: 420px;
   width: 100%;
   overflow: hidden;
   border-radius: var(--radius-md);

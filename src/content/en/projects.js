@@ -1,9 +1,21 @@
 // Professional projects (English). Final texts provided by Davide on 23/12/2026: do not rephrase.
 // Same structure, ids and order as content/it/projects.js: see the notes there.
 
-import placeholderImage from '../../assets/images/projects/segnaposto.svg';
-
-const placeholderAlt = 'Abstract illustration (placeholder image)';
+import invoiceAutomationImage from '../../assets/images/projects/01-invoice-automation.webp';
+import aiProductContentImage from '../../assets/images/projects/02-ai-product-content.webp';
+import customCrmImage from '../../assets/images/projects/03-custom-crm.webp';
+import processReviewImage from '../../assets/images/projects/04-process-review.webp';
+import welfarePlatformImage from '../../assets/images/projects/05-welfare-platform.webp';
+import marketplaceImage from '../../assets/images/projects/06-marketplace-eng.webp';
+import helpDeskHubImage from '../../assets/images/projects/07-help-desk-hub.webp';
+import arxivarImage from '../../assets/images/projects/08-arxivar.webp';
+import aiAssistantImage from '../../assets/images/projects/09-ai-assistant.webp';
+import supplyChainImage from '../../assets/images/projects/10-supply-chain.webp';
+import trainingImage from '../../assets/images/projects/11-training.webp';
+import fundedInnovationImage from '../../assets/images/projects/12-funded-innovation-eng.webp';
+import dashboardsImage from '../../assets/images/projects/13-dashboards.webp';
+import itInfrastructureImage from '../../assets/images/projects/14-it-infrastructure.webp';
+import welfareConsultingImage from '../../assets/images/projects/15-welfare-consulting.webp';
 
 export const projectsSection = {
   id: 'progetti', // the section id does not change with the language
@@ -36,8 +48,8 @@ export const projects = [
     title: 'Invoice Automation: From Invoice to Payment Without Manual Intervention',
     category: 'Process Automation',
     summary: 'Automating accounts receivable and accounts payable processes across the web platform and ERP.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: invoiceAutomationImage,
+    imageAlt: 'Scattered purple invoices enter a black scanner and come out sorted and approved',
     kpis: [
       { value: '220/day', label: 'supplier invoices posted automatically' },
       { value: '90%', label: 'supplier invoices processed without manual intervention' },
@@ -62,8 +74,8 @@ export const projects = [
     title: 'AI-Powered Product Content Enrichment',
     category: 'Artificial Intelligence',
     summary: 'AI generates product listings, which are reviewed and approved before being stored in the PIM system and published.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: aiProductContentImage,
+    imageAlt: 'A robotic arm paints the product page of a purple bag',
     kpis: [
       { value: '18 min → 12 sec', label: 'time per product listing' },
       { value: '90×', label: 'product listings in the same amount of time' },
@@ -86,8 +98,8 @@ export const projects = [
     title: 'Customized CRM: Three Systems in One',
     category: 'CRM and Systems Integration',
     summary: 'CRM, ERP and telephony integrated, bringing information together in one place.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: customCrmImage,
+    imageAlt: 'A large CRM cube connected to the ERP, the phone system and other systems',
     kpis: [
       { value: '21', label: 'processes digitized' },
       { value: '46', label: 'people trained' },
@@ -119,8 +131,8 @@ export const projects = [
     title: 'Process Review Project: Company Acquisition',
     category: 'Process Improvement',
     summary: 'A newly acquired company brought in line with the group’s processes and ERP within 4 months.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: processReviewImage,
+    imageAlt: 'Cutaway office building with glowing lines representing its processes',
     kpis: [
       { value: '4 months', label: 'to replace the ERP' },
       { value: '100%', label: 'of staff trained' },
@@ -150,8 +162,8 @@ export const projects = [
     title: 'New Employee Benefits Platform and ERP Integration',
     category: 'Digital Transformation',
     summary: 'The web platform and ERP are aligned: data flows automatically, eliminating duplicate data entry.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: welfarePlatformImage,
+    imageAlt: 'People walking through a glass tunnel between the WELFARE and ERP blocks',
     kpis: [
       { value: '25,000', label: 'master data records migrated' },
       { value: '1,200,000', label: 'expenditure records migrated' },
@@ -183,8 +195,8 @@ export const projects = [
     title: 'From Platform to Marketplace: Integration with External Web Platforms',
     category: 'Systems Integration',
     summary: 'Customers can purchase partners’ travel and healthcare packages directly using their employee benefits credit.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: marketplaceImage,
+    imageAlt: 'Vending machine with Travel, Healthcare, Sports, Education and Pension buttons',
     kpis: [
       { value: '7', label: 'partner platforms integrated' },
       { value: '5,000+', label: 'additional offers available' },
@@ -207,8 +219,8 @@ export const projects = [
     title: 'Web-Based Help Desk Hub: Customer Ticketing, Supplier Onboarding and Employee Benefits Case Management',
     category: 'Business Applications',
     summary: 'Tickets, cases and suppliers managed in a single tool designed around back-office requirements.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: helpDeskHubImage,
+    imageAlt: 'Black cube with a HELP DESK sign and operators wearing headsets at work',
     kpis: [
       { value: '12,000+', label: 'tickets handled per month' },
       { value: '-58%', label: 'average ticket handling time' },
@@ -233,8 +245,8 @@ export const projects = [
     title: 'ARXivar: Process Design, Document Classification and Access Permissions',
     category: 'Document Management',
     summary: 'Every document knows who to go through, what it needs and where to end up.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: arxivarImage,
+    imageAlt: 'Purple documents moving from one workstation to the next and into a filing cabinet',
     kpis: [
       { value: '11', label: 'document workflows digitized' },
       { value: '46', label: 'document classes defined' },
@@ -265,8 +277,8 @@ export const projects = [
     title: 'AI Assistant for E-commerce Integrated with Platform Data',
     category: 'Artificial Intelligence',
     summary: 'Customers receive immediate answers at any time, based on up-to-date data.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: aiAssistantImage,
+    imageAlt: 'Smiling robot with a headset waving next to a chat bubble',
     kpis: [
       { value: '32%', label: 'of all inquiries resolved without human intervention' },
       { value: '24/7', label: 'support availability' },
@@ -289,8 +301,8 @@ export const projects = [
     title: 'E-commerce Supply Chain',
     category: 'Logistics and ERP',
     summary: 'From online order to shipment, every step is integrated with the ERP.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: supplyChainImage,
+    imageAlt: 'Warehouse with shelves, orange boxes, purple forklifts and robots at work',
     kpis: [
       { value: '4', label: 'systems integrated: web platform, ERP and two carriers' },
     ],
@@ -319,8 +331,8 @@ export const projects = [
     title: 'Training for Over 100 Professionals: Payroll and Employment Consultants, Accountants and Trade Associations',
     category: 'Training',
     summary: 'Employee benefits expertise for the professionals who advise companies on these programs every day.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: trainingImage,
+    imageAlt: 'Trainer in a full amphitheater in front of a screen reading WELFARE',
     kpis: [
       { value: '100+', label: 'professionals trained' },
       { value: '52', label: 'trade association branches trained' },
@@ -344,8 +356,8 @@ export const projects = [
     title: 'Management of Funded Innovation Projects: Over €600,000 Secured',
     category: 'Project Management',
     summary: 'Recovering part of the company’s innovation costs through tax incentives.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: fundedInnovationImage,
+    imageAlt: 'Black piggy bank with circuits and the letters R&D, with euro coins dropping in',
     kpis: [
       { value: '€600,000+', label: 'in tax incentives secured' },
       { value: '7', label: 'projects across R&D, Training 4.0 and Patent Box' },
@@ -373,8 +385,8 @@ export const projects = [
     title: 'Dashboards and Data Management for Management Reporting and Controlling',
     category: 'Data Analysis',
     summary: 'Monitor the company’s finances and operations using automatically updated data.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: dashboardsImage,
+    imageAlt: 'Data from ERP, CRM, web and Excel flowing into a single dashboard',
     kpis: [
       { value: '12', label: 'dashboards developed' },
       { value: '48', label: 'database tables and general ledger accounts linked' },
@@ -403,8 +415,8 @@ export const projects = [
     title: 'IT Infrastructure Optimization: Cloud, Network, Device Fleet, Telephony, Email and Document Management',
     category: 'IT Infrastructure',
     summary: 'Reorganizing the IT infrastructure to eliminate unnecessary costs and enable long-term scalability.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: itInfrastructureImage,
+    imageAlt: 'Tangled pile of servers, computers, phones, printers and emails',
     kpis: [
       { value: '79', label: 'devices migrated to Entra ID' },
       { value: '6', label: 'locations with standardized configurations' },
@@ -439,8 +451,8 @@ export const projects = [
     title: 'Employee Benefits Consulting: Company Policies and Support with Union Agreements',
     category: 'Consulting',
     summary: 'Tailored employee benefits plans, from needs analysis to employee training.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: welfareConsultingImage,
+    imageAlt: 'Tailor measuring a jacket with the word WELFARE on it',
     kpis: [
       { value: '92', label: 'employee benefits plans implemented' },
       { value: '3,254', label: 'employees covered' },

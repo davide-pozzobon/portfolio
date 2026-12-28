@@ -2,9 +2,11 @@ import { useEffect, useRef } from 'react';
 import { Icon } from '../ui/icons.jsx';
 import { LanguageSwitch } from '../ui/LanguageSwitch.jsx';
 import { ProjectKpis, ProjectStory, ProjectTags } from './ProjectContent.jsx';
+import { ProjectMedia } from './ProjectMedia.jsx';
+import projectStyles from './Project.module.css';
 import styles from './ProjectDialog.module.css';
 
-// Progetto in un popup sopra la pagina (senza immagine). Usa <dialog> del browser:
+// Progetto in un popup sopra la pagina. Usa <dialog> del browser:
 // il resto della pagina non è raggiungibile, nemmeno da tastiera, finché è aperto.
 // Si chiude con X, Esc, clic fuori; il tasto "Indietro" è gestito da useDialogHistory.
 export function ProjectDialog({ project, config, onClose }) {
@@ -90,6 +92,9 @@ export function ProjectDialog({ project, config, onClose }) {
           </h3>
           <p className={styles.category}>{project.category}</p>
           <ProjectKpis project={project} config={config} />
+          <div className={projectStyles.detailMedia}>
+            <ProjectMedia project={project} alt={project.imageAlt} />
+          </div>
           <ProjectStory project={project} config={config} />
           <ProjectTags project={project} config={config} />
         </div>

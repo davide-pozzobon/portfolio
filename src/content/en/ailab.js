@@ -1,6 +1,8 @@
 // AI Lab — personal projects (English). Final texts provided by Davide on 23/12/2026: do not rephrase.
 // Same structure, ids and order as content/it/ailab.js: see the notes there.
 
+import englishCodeImage from '../../assets/images/projects/ailab-01-english-code.webp';
+
 export const aiLabSection = {
   id: 'ai-lab',
   title: 'AI Lab',
@@ -31,9 +33,8 @@ export const aiLabProjects = [
     title: 'English Code: the app that helps me practice speaking English',
     category: 'Web application',
     summary: 'Ready-made phrases for interviews and work, to write, hear and say aloud.',
-    image: null,
-    imagePlaceholder: { label: 'Real screenshot (to be added)', icon: 'languages' },
-    imageAlt: 'Screenshot of the English Code app',
+    image: englishCodeImage,
+    imageAlt: 'English Code screen showing an English sentence translated correctly',
     tech: ['Claude Code', 'Python', 'JavaScript', 'React', 'Excel'],
     story: {
       idea:

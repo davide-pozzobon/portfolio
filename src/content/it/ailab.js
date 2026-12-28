@@ -9,6 +9,8 @@
 //   image: null       mostra il riquadro "Screenshot reale" finché non c'è lo screenshot
 //   imagePlaceholder  testo e icona del riquadro segnaposto
 
+import englishCodeImage from '../../assets/images/projects/ailab-01-english-code.webp';
+
 export const aiLabSection = {
   id: 'ai-lab',
   title: 'AI Lab',
@@ -39,9 +41,8 @@ export const aiLabProjects = [
     title: "English Code: l'app che mi allena a parlare inglese",
     category: 'Applicazione web',
     summary: 'Frasi pronte per colloqui e lavoro, da scrivere, ascoltare e dire a voce.',
-    image: null,
-    imagePlaceholder: { label: 'Screenshot reale (da inserire)', icon: 'languages' },
-    imageAlt: 'Screenshot dell’applicazione English Code',
+    image: englishCodeImage,
+    imageAlt: 'Schermata di English Code con una frase in inglese tradotta correttamente',
     tech: ['Claude Code', 'Python', 'JavaScript', 'React', 'Excel'],
     story: {
       idea:
