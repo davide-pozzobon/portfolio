@@ -2,6 +2,7 @@
 // Same structure, ids and order as content/it/ailab.js: see the notes there.
 
 import englishCodeImage from '../../assets/images/projects/ailab-01-english-code.webp';
+import portfolioImage from '../../assets/images/projects/ailab-02-portfolio-mano-eng.webp';
 
 export const aiLabSection = {
   id: 'ai-lab',
@@ -74,9 +75,8 @@ export const aiLabProjects = [
     title: 'This portfolio: from requirements to launch, developed with AI',
     category: 'Website',
     summary: "The website you're viewing, built with Claude Code from a requirements document.",
-    image: null,
-    imagePlaceholder: { label: 'Real screenshot (to be added)', icon: 'monitor' },
-    imageAlt: 'Screenshot of this portfolio',
+    image: portfolioImage,
+    imageAlt: 'Home page of this portfolio, with the introduction and animated portrait of Davide Pozzobon',
     tech: ['Claude Code', 'React', 'Vite', 'GitHub', 'GitHub Pages'],
     story: {
       idea:

@@ -74,9 +74,10 @@
   cresce da sola). Lo sfalsamento verticale (`OFFSETS` in Tools.jsx) resta sotto metà dello spazio tra le righe.
 - Immagini dei progetti: definitive (28/12/2026), in `assets/images/projects/`, WebP 1920×1080. Nome: numero + id (`01-invoice-automation.webp`);
   AI Lab con prefisso `ailab-`. Non modificarle, rinominarle o ricomprimerle.
-  Uguali nelle due lingue, tranne `06-marketplace` e `12-funded-innovation` (contengono testo): `-ita` in `it/`, `-eng` in `en/`.
+  Uguali nelle due lingue, tranne `06-marketplace`, `12-funded-innovation` e `ailab-02-portfolio-mano` (contengono testo):
+  `-ita` in `it/`, `-eng` in `en/`.
   Card 16:10 (taglia un po' i lati); approfondimento e popup 16:9, immagine sempre intera (`.detailMedia`).
-  Segnaposto solo per `portfolio` (AI Lab), in attesa dello screenshot.
+  Nessun progetto usa più il segnaposto; il componente `ui/ImagePlaceholder.jsx` resta per progetti futuri (`imagePlaceholder` nei dati).
 - Ogni progetto ha `id` = link diretto `#id`.
 - "Il mio metodo" (`method.js`): testi definitivi IT/EN. Fasi: Analisi, Progettazione, Realizzazione, Risultati (EN: Analysis,
   Design, Delivery, Results). Ogni fase ha `example: { text, projectId }`: il popup prende i testi da `projects.js`, mai duplicarli.
