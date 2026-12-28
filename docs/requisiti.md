@@ -1,8 +1,16 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.1 — Nuove icone dei titoli**
+**Versione 2.2 — Immagini definitive dei progetti**
 
 ---
+
+## Registro modifiche v2.2
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Immagini definitive per i 15 progetti e per English Code; due immagini cambiano con la lingua. | 3.6, 4.3, 4.6 |
+| 2 | Immagine intera nel progetto aperto e aggiunta nel popup di "Il mio metodo". | 4.3, 4.7 |
+| 3 | Simboli di Excel e Power BI ammessi nell'immagine 13. | 3.6 |
 
 ## Registro modifiche v2.1
 
@@ -301,6 +309,8 @@ Evitare un utilizzo eccessivo di immagini stock generiche.
 - Non usare immagini prese da siti terzi, né immagini con watermark o loghi di altri.
 - Le immagini non devono mostrare nomi o loghi di aziende e clienti (vedi 1.2).
 - Ogni progetto ha **una sola immagine principale**, usata sia nella card sia nell'approfondimento (vedi 4.3).
+- **(v2.2)** Eccezione ai loghi: nell'immagine 13 (`dashboards`) sono ammessi i simboli di Excel e Power BI.
+- **(v2.2)** Le immagini sono uguali nelle due lingue, tranne `marketplace` e `funded-innovation`, che contengono testo: file `-ita` in italiano, `-eng` in inglese.
 
 ### 3.7 Iconografia
 
@@ -533,7 +543,7 @@ Tutti i progetti devono adottare la stessa struttura grafica e narrativa, con la
 - Approfondimento: titolo, categoria, tutte le metriche, immagine, Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti. Nessun blocco "L'impatto", nessun contesto aziendale.
 - Metriche da 1 a 4: in riga su computer, 4 diventano 2×2 su tablet, una per riga su telefono.
 - Valori mostrati come scritti, con il formato numerico della lingua (IT `1.200.000`, EN `1,200,000`; IT `600.000+ €`, EN `€600,000+`).
-- Un'unica immagine segnaposto neutra finché non arrivano quelle definitive.
+- **(v2.2)** Immagini definitive in formato 16:9: intere nell'approfondimento, ritagliate a 16:10 nelle card.
 
 ---
 
@@ -718,7 +728,8 @@ Ogni fase deve essere accompagnata da un'icona e da una breve descrizione.
 **(v1.9) Esempi e popup**
 
 - L'esempio sta sotto il testo della fase: testo viola con freccia e linea sottile, senza l'aspetto di un pulsante. Su PC e tablet i 4 esempi sono allineati.
-- Il clic apre un popup con titolo, categoria, metriche, Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti. Nessuna immagine. I contenuti arrivano dai dati dei Progetti.
+- Il clic apre un popup con titolo, categoria, metriche, Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti. I contenuti arrivano dai dati dei Progetti.
+- **(v2.2)** Dopo le metriche il popup mostra l'immagine del progetto, intera. Sostituisce la scelta "nessuna immagine" della v1.9.
 - Si chiude con X, Esc, clic fuori e "Indietro" del browser; si resta nello stesso punto della pagina.
 - Il testo lungo scorre dentro il popup, la pagina sotto resta ferma. Su telefono occupa quasi tutto lo schermo. X e pulsante IT/EN sempre visibili.
 - L'indirizzo non cambia: i link diretti `#id` aprono sempre il progetto nella sezione Progetti.
@@ -1046,7 +1057,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 3 | ~~Nome della fase 2 del metodo~~ | **Chiusa (v1.9)**: "Progettazione" (EN "Design") |
 | 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
 | 5 | ~~Instagram e Facebook: inserirli o no nei contatti~~ | **Chiusa (v2.0)**: no, solo email, LinkedIn e GitHub |
-| 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Restano da fornire le immagini |
+| 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Immagini fornite (v2.2) |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
 | 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
 | 9 | ~~Nomi delle 4 macroaree di competenza, competenze, strumenti~~ | **Chiusa (v1.7)**: vedi 4.4 e 4.5 |
@@ -1147,3 +1158,12 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 3 | Email reale salvata solo in forma codificata, in un unico file (`src/content/it/contact.js`). Mai in chiaro in file, documenti, commit, PR o screenshot nel repository. |
 | 4 | Instagram e Facebook esclusi. |
 | 5 | Inglese completo. In italiano restano solo titolo della pagina e anteprima del link (decisione aperta n.1). |
+
+## Appendice — Decisioni del 28/12/2026 (immagini dei progetti)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Immagini definitive e testi alternativi IT/EN forniti da Davide per i 15 progetti e per `english-code`. `portfolio` (AI Lab) resta con il segnaposto fino allo screenshot. |
+| 2 | `marketplace` e `funded-innovation` hanno un'immagine per lingua (`-ita`, `-eng`); tutte le altre sono uguali. |
+| 3 | Immagine intera (16:9) nel progetto aperto e nel popup di "Il mio metodo", dopo le metriche. Card sempre 16:10. |
+| 4 | Simboli di Excel e Power BI ammessi nell'immagine 13. |

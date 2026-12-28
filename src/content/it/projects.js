@@ -19,10 +19,23 @@
 // Aziende e clienti sempre anonimi; ammessi solo i nomi di software e associazioni di categoria
 // presenti nei testi approvati (requisiti §1.2).
 
-// Segnaposto unico finché non arrivano le immagini vere: una per progetto, da mettere in "image".
-import placeholderImage from '../../assets/images/projects/segnaposto.svg';
-
-const placeholderAlt = 'Illustrazione astratta (immagine segnaposto)';
+// Immagini 16:9, una per progetto. Nome del file: numero + id. Se l'immagine contiene testo da tradurre
+// ci sono due file: -ita qui, -eng in content/en/projects.js.
+import invoiceAutomationImage from '../../assets/images/projects/01-invoice-automation.webp';
+import aiProductContentImage from '../../assets/images/projects/02-ai-product-content.webp';
+import customCrmImage from '../../assets/images/projects/03-custom-crm.webp';
+import processReviewImage from '../../assets/images/projects/04-process-review.webp';
+import welfarePlatformImage from '../../assets/images/projects/05-welfare-platform.webp';
+import marketplaceImage from '../../assets/images/projects/06-marketplace-ita.webp';
+import helpDeskHubImage from '../../assets/images/projects/07-help-desk-hub.webp';
+import arxivarImage from '../../assets/images/projects/08-arxivar.webp';
+import aiAssistantImage from '../../assets/images/projects/09-ai-assistant.webp';
+import supplyChainImage from '../../assets/images/projects/10-supply-chain.webp';
+import trainingImage from '../../assets/images/projects/11-training.webp';
+import fundedInnovationImage from '../../assets/images/projects/12-funded-innovation-ita.webp';
+import dashboardsImage from '../../assets/images/projects/13-dashboards.webp';
+import itInfrastructureImage from '../../assets/images/projects/14-it-infrastructure.webp';
+import welfareConsultingImage from '../../assets/images/projects/15-welfare-consulting.webp';
 
 export const projectsSection = {
   id: 'progetti',
@@ -56,8 +69,8 @@ export const projects = [
     title: 'Invoice Automation: dalla fattura al pagamento senza passaggi manuali',
     category: 'Automazione dei processi',
     summary: 'Automazione del ciclo attivo e passivo tra piattaforma web ed ERP.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: invoiceAutomationImage,
+    imageAlt: 'Fatture viola in disordine entrano in uno scanner nero ed escono ordinate e approvate',
     kpis: [
       { value: '220/giorno', label: 'fatture passive registrate in automatico' },
       { value: '90%', label: 'fatture passive senza intervento manuale' },
@@ -82,8 +95,8 @@ export const projects = [
     title: "Arricchimento automatico di schede prodotto con l'AI",
     category: 'Intelligenza artificiale',
     summary: "L'AI scrive le schede prodotto che, verificate e validate, vengono archiviate nel PIM e pubblicate.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: aiProductContentImage,
+    imageAlt: 'Un braccio robotico dipinge la scheda prodotto di una borsa viola',
     kpis: [
       { value: '18 min → 12 sec', label: 'tempo per scheda' },
       { value: '90×', label: 'schede nello stesso tempo' },
@@ -106,8 +119,8 @@ export const projects = [
     title: 'CRM Custom: tre sistemi in uno',
     category: 'CRM e integrazione di sistemi',
     summary: 'CRM, ERP e centralino telefonico collegati: ogni informazione in un unico posto.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: customCrmImage,
+    imageAlt: 'Un grande cubo CRM collegato a ERP, telefono e altri sistemi',
     kpis: [
       { value: '21', label: 'processi digitalizzati' },
       { value: '46', label: 'persone formate' },
@@ -139,8 +152,8 @@ export const projects = [
     title: 'Process Review Project: acquisizione di azienda',
     category: 'Process Improvement',
     summary: "Un'azienda appena acquisita, portata su processi ed ERP del gruppo in 4 mesi.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: processReviewImage,
+    imageAlt: 'Edificio aziendale in sezione, attraversato da linee luminose che rappresentano i processi',
     kpis: [
       { value: '4 mesi', label: "per sostituire l'ERP" },
       { value: '100%', label: 'del personale formato' },
@@ -170,8 +183,8 @@ export const projects = [
     title: 'Nuova versione della Piattaforma Welfare e integrazione con ERP',
     category: 'Digital Transformation',
     summary: 'Sito web e gestionale finalmente allineati: i dati passano da soli, senza doppi inserimenti.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: welfarePlatformImage,
+    imageAlt: 'Persone che camminano in un tunnel di vetro tra il blocco WELFARE e il blocco ERP',
     kpis: [
       { value: '25.000', label: 'anagrafiche migrate' },
       { value: '1.200.000', label: 'spese migrate' },
@@ -195,8 +208,8 @@ export const projects = [
     title: 'Da piattaforma a marketplace: integrazione con altre piattaforme web',
     category: 'Integrazione di sistemi',
     summary: 'Viaggi e pacchetti sanitari dei partner, acquistabili direttamente con il credito welfare.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: marketplaceImage,
+    imageAlt: 'Distributore automatico con i pulsanti Viaggi, Salute, Sport, Istruzione e Previdenza',
     kpis: [
       { value: '7', label: 'piattaforme partner integrate' },
       { value: '5.000+', label: 'offerte aggiuntive disponibili' },
@@ -219,8 +232,8 @@ export const projects = [
     title: "Hub Web per l'help desk: ticketing clienti, affiliazione fornitori e gestione pratiche welfare",
     category: 'Business Applications',
     summary: 'Ticket, pratiche e fornitori in un unico strumento, costruito sulle esigenze del back office.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: helpDeskHubImage,
+    imageAlt: "Cubo nero con l'insegna HELP DESK e operatori in cuffia al lavoro",
     kpis: [
       { value: '12.000+', label: 'ticket gestiti al mese' },
       { value: '-58%', label: 'tempo medio di gestione ticket' },
@@ -245,8 +258,8 @@ export const projects = [
     title: 'ARXivar: disegno dei processi, definizione classi documentali e permessi',
     category: 'Gestione documentale',
     summary: 'Ogni documento sa da chi passare, cosa serve e dove finire.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: arxivarImage,
+    imageAlt: "Documenti viola che passano da una postazione di lavoro all'altra fino all'archivio",
     kpis: [
       { value: '11', label: 'flussi documentali digitalizzati' },
       { value: '46', label: 'classi documentali definite' },
@@ -277,8 +290,8 @@ export const projects = [
     title: "Assistente AI per l'e-commerce collegato ai dati della piattaforma",
     category: 'Intelligenza artificiale',
     summary: 'I clienti trovano risposta subito, a qualsiasi ora, con dati sempre aggiornati.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: aiAssistantImage,
+    imageAlt: 'Robot sorridente con le cuffie che saluta, accanto a un fumetto di chat',
     kpis: [
       { value: '32%', label: 'delle domande totali risolte senza operatore' },
       { value: '24/7', label: 'assistenza disponibile' },
@@ -301,8 +314,8 @@ export const projects = [
     title: 'Supply Chain E-commerce',
     category: 'Logistica ed ERP',
     summary: "Dall'ordine online alla spedizione, ogni passaggio collegato all'ERP.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: supplyChainImage,
+    imageAlt: 'Magazzino con scaffali, scatole arancioni, muletti viola e robot al lavoro',
     kpis: [
       { value: '4', label: 'sistemi collegati: web, ERP, due corrieri' },
     ],
@@ -331,8 +344,8 @@ export const projects = [
     title: 'Formazione di oltre 100 professionisti: consulenti del lavoro, commercialisti e associazioni di categoria',
     category: 'Formazione',
     summary: 'Il welfare aziendale spiegato a chi lo propone ogni giorno alle aziende.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: trainingImage,
+    imageAlt: "Formatore in un'aula ad anfiteatro piena, davanti a uno schermo con la scritta WELFARE",
     kpis: [
       { value: '100+', label: 'professionisti formati' },
       { value: '52', label: 'sedi di associazioni di categoria formate' },
@@ -356,8 +369,8 @@ export const projects = [
     title: 'Gestione di progetti di innovazione finanziati: oltre 600.000 € ottenuti',
     category: 'Project Management',
     summary: 'Una parte dei costi di innovazione recuperata grazie alle agevolazioni fiscali.',
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: fundedInnovationImage,
+    imageAlt: 'Salvadanaio nero con circuiti e la scritta R&S, in cui cadono monete in euro',
     kpis: [
       { value: '600.000+ €', label: 'agevolazioni fiscali ottenute' },
       { value: '7', label: 'progetti tra R&S, Formazione 4.0, Patent Box' },
@@ -380,8 +393,8 @@ export const projects = [
     title: 'Dashboard e gestione dati per il controllo di gestione',
     category: 'Analisi dei dati',
     summary: "Conti e attività dell'azienda sotto controllo, con dati aggiornati in automatico.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: dashboardsImage,
+    imageAlt: "Dati da ERP, CRM, web ed Excel che confluiscono in un'unica dashboard",
     kpis: [
       { value: '12', label: 'dashboard realizzate' },
       { value: '48', label: 'tabelle e conti contabili collegati' },
@@ -410,8 +423,8 @@ export const projects = [
     title: 'Efficientamento infrastruttura: cloud, rete, parco macchine, centralino, mail e gestione documenti',
     category: 'Infrastruttura IT',
     summary: "Riorganizzazione dell'infrastruttura informatica per eliminare i costi superflui e renderla scalabile nel tempo.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: itInfrastructureImage,
+    imageAlt: 'Groviglio di server, computer, telefoni, stampanti ed email',
     kpis: [
       { value: '79', label: 'dispositivi migrati in Entra ID' },
       { value: '6', label: 'sedi con la stessa configurazione' },
@@ -446,8 +459,8 @@ export const projects = [
     title: 'Consulenza welfare: regolamenti aziendali e affiancamento negli accordi sindacali',
     category: 'Consulenza',
     summary: "Piani welfare su misura: dall'analisi delle esigenze alla formazione dei dipendenti.",
-    image: placeholderImage,
-    imageAlt: placeholderAlt,
+    image: welfareConsultingImage,
+    imageAlt: 'Sarto che prende le misure a una giacca con la scritta WELFARE',
     kpis: [
       { value: '92', label: 'piani welfare attivati' },
       { value: '3.254', label: 'dipendenti coinvolti' },
