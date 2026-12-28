@@ -1,8 +1,14 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.4 — Figura al centro nella Hero**
+**Versione 2.5 — Screenshot del portfolio in AI Lab**
 
 ---
+
+## Registro modifiche v2.5
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | AI Lab: screenshot definitivo del progetto `portfolio`, uno per lingua. Nessun progetto usa più il segnaposto. | 3.6, 4.6, 11 |
 
 ## Registro modifiche v2.4
 
@@ -325,7 +331,7 @@ Evitare un utilizzo eccessivo di immagini stock generiche.
 - Le immagini non devono mostrare nomi o loghi di aziende e clienti (vedi 1.2).
 - Ogni progetto ha **una sola immagine principale**, usata sia nella card sia nell'approfondimento (vedi 4.3).
 - **(v2.2)** Eccezione ai loghi: nell'immagine 13 (`dashboards`) sono ammessi i simboli di Excel e Power BI.
-- **(v2.2)** Le immagini sono uguali nelle due lingue, tranne `marketplace` e `funded-innovation`, che contengono testo: file `-ita` in italiano, `-eng` in inglese.
+- **(v2.2, aggiornato in v2.5)** Le immagini sono uguali nelle due lingue, tranne `marketplace`, `funded-innovation` e `portfolio` (AI Lab), che contengono testo: file `-ita` in italiano, `-eng` in inglese.
 
 ### 3.7 Iconografia
 
@@ -1077,7 +1083,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 5 | ~~Instagram e Facebook: inserirli o no nei contatti~~ | **Chiusa (v2.0)**: no, solo email, LinkedIn e GitHub |
 | 6 | ~~Elenco completo dei progetti professionali e scelta dei 4 in evidenza~~ | **Chiusa (v1.5)**: vedi 4.3. Immagini fornite (v2.2) |
 | 7 | ~~Descrizione anonima di ciascun datore di lavoro~~ | **Chiusa (v1.2)**: nel "Chi sono" aziende nominate con descrizione (vedi 4.2) |
-| 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Restano da fornire gli screenshot |
+| 8 | ~~Progetti AI Lab da inserire~~ | **Chiusa (v1.5)**: vedi 4.6. Screenshot forniti (v2.5) |
 | 9 | ~~Nomi delle 4 macroaree di competenza, competenze, strumenti~~ | **Chiusa (v1.7)**: vedi 4.4 e 4.5 |
 | 10 | ~~Testi del metodo di lavoro~~ | **Chiusa (v1.9)**: vedi 4.7 |
 
@@ -1181,8 +1187,8 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 
 | # | Decisione |
 |---|-----------|
-| 1 | Immagini definitive e testi alternativi IT/EN forniti da Davide per i 15 progetti e per `english-code`. `portfolio` (AI Lab) resta con il segnaposto fino allo screenshot. |
-| 2 | `marketplace` e `funded-innovation` hanno un'immagine per lingua (`-ita`, `-eng`); tutte le altre sono uguali. |
+| 1 | Immagini definitive e testi alternativi IT/EN forniti da Davide per i 15 progetti e per `english-code`. `portfolio` (AI Lab) resta con il segnaposto fino allo screenshot. *Superata dalla v2.5, vedi sotto.* |
+| 2 | `marketplace` e `funded-innovation` hanno un'immagine per lingua (`-ita`, `-eng`); tutte le altre sono uguali. *Dalla v2.5 anche `portfolio`, vedi sotto.* |
 | 3 | Immagine intera (16:9) nel progetto aperto e nel popup di "Il mio metodo", dopo le metriche. Card sempre 16:10. |
 | 4 | Simboli di Excel e Power BI ammessi nell'immagine 13. |
 
@@ -1205,3 +1211,10 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 2 | Su PC colonne uguali, meno spazio interno nel riquadro del testo e titolo professionale con lettere più vicine, così resta su una riga. |
 | 3 | Testo sopra e video sotto fino a 1100px. Fino a 1000px l'aspetto resta quello di prima, tranne la figura centrata. |
 | 4 | Limite noto: su PC il riquadro non deve superare circa 466px di altezza, altrimenti la mano alzata si taglia. Da ricontrollare se cambiano i testi. |
+
+## Appendice — Decisioni del 28/12/2026 (screenshot del portfolio)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Screenshot definitivi e testi alternativi IT/EN di `portfolio` (AI Lab) forniti da Davide: `ailab-02-portfolio-mano-ita` in italiano, `-eng` in inglese. File non modificati né ricompressi. |
+| 2 | Nessun progetto usa più il segnaposto. Il componente resta per progetti futuri. |

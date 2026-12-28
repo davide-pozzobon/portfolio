@@ -10,6 +10,7 @@
 //   imagePlaceholder  testo e icona del riquadro segnaposto
 
 import englishCodeImage from '../../assets/images/projects/ailab-01-english-code.webp';
+import portfolioImage from '../../assets/images/projects/ailab-02-portfolio-mano-ita.webp';
 
 export const aiLabSection = {
   id: 'ai-lab',
@@ -82,9 +83,8 @@ export const aiLabProjects = [
     title: "Questo portfolio: dai requisiti alla pubblicazione, sviluppato con l'AI",
     category: 'Sito web',
     summary: 'Il sito che stai guardando, costruito con Claude Code partendo da un documento di requisiti.',
-    image: null,
-    imagePlaceholder: { label: 'Screenshot reale (da inserire)', icon: 'monitor' },
-    imageAlt: 'Screenshot di questo portfolio',
+    image: portfolioImage,
+    imageAlt: 'Pagina iniziale di questo portfolio, con la presentazione e il ritratto animato di Davide Pozzobon',
     tech: ['Claude Code', 'React', 'Vite', 'GitHub', 'GitHub Pages'],
     story: {
       idea:
