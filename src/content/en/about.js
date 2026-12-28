@@ -91,5 +91,14 @@ export const about = {
     },
   },
 
-  offDuty: 'Off-duty: Latin and urban dancer | AIS Sommelier | Calisthenics | Former chess player and instructor',
+  // Interessi: "icon" è il nome in components/ui/icons.jsx, "tone" il colore ('accent' viola, 'light' bianco)
+  offDuty: {
+    label: 'Off-duty:',
+    items: [
+      { icon: 'dance', tone: 'accent', text: 'Latin and urban dancer' },
+      { icon: 'wine', tone: 'light', text: 'AIS Sommelier' },
+      { icon: 'pullUp', tone: 'accent', text: 'Calisthenics' },
+      { icon: 'chessPawn', tone: 'light', text: 'Former chess player and instructor' },
+    ],
+  },
 };

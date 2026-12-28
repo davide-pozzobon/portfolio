@@ -7,6 +7,7 @@ import { Hero } from './components/sections/Hero.jsx';
 import { About } from './components/sections/About.jsx';
 import { Projects } from './components/sections/Projects.jsx';
 import { Skills } from './components/sections/Skills.jsx';
+import { Tools } from './components/sections/Tools.jsx';
 import { AiLab } from './components/sections/AiLab.jsx';
 import { Method } from './components/sections/Method.jsx';
 import { Contact } from './components/sections/Contact.jsx';
@@ -29,6 +30,7 @@ export default function App() {
               <About />
               <Projects />
               <Skills />
+              <Tools />
               <AiLab />
               <Method />
               <Contact />

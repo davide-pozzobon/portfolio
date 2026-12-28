@@ -23,7 +23,8 @@
 - Su `main` si scrive SOLO tramite pull request. Mai push diretti su `main`.
   Regola temporanea (11/12/2026), finché il sito non è condiviso: a fine lavoro, dopo i test, Claude fa il merge
   della propria PR su `main` (il sito va online per il collaudo dal vivo) e avvisa quando la GitHub Action ha finito.
-- Fase di sviluppo: `noindex` in index.html e fascia "Anteprima di sviluppo" attiva; si tolgono solo al lancio.
+- Fase di sviluppo conclusa (28/12/2026): niente più `noindex` né fascia "Anteprima di sviluppo". Il sito è visibile ai motori di ricerca.
+  Il badge "Provvisorio" (`DraftBadge`) resta nel codice, spento: compare solo con `draft: true` nei dati.
 - Repo PUBBLICO: codice, testi e cronologia sono visibili a tutti. Mai credenziali o dati riservati.
 - Solo librerie/servizi gratuiti; segnalare prima qualsiasi costo. Evitare dipendenze superflue.
 - Immagini: una sola per progetto, definita nei dati, usata in card e approfondimento. No stock con watermark, no loghi altrui
@@ -41,6 +42,15 @@
   Formazione: periodo `start`/`end`, due pill per titolo: anno di fine in alto, testo in mezzo lungo il segmento oro,
   anno di inizio in basso allineato alle pill del lavoro (linea non in scala; il testo può allungare la colonna lavoro
   tra due aziende). Stessa logica su telefono. Nessuna intestazione visibile, colore `--color-edu` (oro tenue).
+  Scorrendo, la pill dell'anno nella fascia centrale dello schermo si illumina e poi si spegne piano (`hooks/useCenterBand.js`,
+  attributo `data-year`); la timeline resta sempre tutta visibile. "Oggi" non si illumina.
+- "Off-duty" (`about.js`): etichetta + 4 interessi con icona (`icon`, `tone`); su telefono uno per riga.
+- Logo "DP.": unico originale `public/favicon.svg` (lettere in tracciati), usato da barra in alto, scheda del browser e preferiti.
+  `public/apple-touch-icon.png` (iPhone) è una copia generata: quando l'SVG cambia, va RIGENERATO da lì, 180×180,
+  fondo pieno #0c0c10 senza trasparenze (iPhone arrotonda da solo). Nessuna libreria nel progetto: basta uno screenshot
+  dell'SVG a 180×180 su fondo #0c0c10 con il browser di prova (Playwright, già presente nell'ambiente di Claude).
+- Titolo della pagina, descrizione e anteprima del link (Open Graph) in `index.html`, solo in italiano. Immagine: `public/anteprima-link.jpg`
+  (1200×630), da non modificare.
 - Barra in alto fissa (sticky), altezza nel token `--header-height`; `scroll-padding-top` in global.css tiene
   link `#id` e sezioni sotto la barra. Ogni nuovo elemento fisso/sticky deve tenerne conto (z-index barra 40, "Torna su" 50).
 - Colori, font, spaziature, raggi, effetti SOLO in `src/theme/theme.css`.
@@ -59,12 +69,14 @@
   movimento ridotto o risparmio dati. Non modificare né ricomprimere i file.
   Inquadratura `center bottom`: figura al centro, mano alzata (secondo 2,5) e testa sempre intere. Su PC testo e video hanno la stessa
   larghezza; fino a 1100px testo sopra e video sotto (16:9; telefono 4:3.4). Su PC il riquadro è alto circa 466px in italiano:
-  se cresce (testi più lunghi, più spazio interno) la mano si taglia. Ricontrollare a 1101px, dove il margine è di soli 8px circa.
+  Due pulsanti affiancati ("Contattami", "Vedi i progetti"): devono restare sulla stessa riga.
+  Se cresce (testi più lunghi, più spazio interno) la mano si taglia. Ricontrollare a 1101px, dove il margine è di soli 8px circa.
 - Segnaposto non più usati ma da NON eliminare: `assets/images/portrait-placeholder.svg` e `assets/images/projects/segnaposto.svg`.
 - Inglese completo: ogni testo nuovo va scritto in `it/` e `en/`, comprese le etichette per lettori di schermo.
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
   EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
 - Skills e Tools: testi definitivi IT/EN (25 competenze, 18 strumenti); titolo e nomi delle aree in inglese in entrambe le lingue.
+  Sono due sezioni separate: il titolo di Tools sta fuori dal riquadro delle bolle, uguale agli altri.
 - Uno strumento nuovo = una voce in `tools.js` (in `it/` e `en/`, stesso `id` e stesso ordine): `name`, `size` e
   `logo` (file in `assets/logos/`, senza .svg) oppure `glyph` + `color` (segno disegnato in `ui/ToolGlyph.jsx`).
   Loghi ufficiali ammessi (decisione 23/12/2026): solo SVG con licenza libera, colori originali, schiariti se troppo scuri;
@@ -85,7 +97,9 @@
   X, Esc, clic fuori e "Indietro" passano dalla cronologia (`hooks/useDialogHistory.js`). IT/EN anche dentro il popup.
   Blocco dello scorrimento su `body`, mai su `html` (sposterebbe la barra fissa).
 - Parti comuni a popup e approfondimento in `project/ProjectContent.jsx`: una modifica lì vale per entrambi.
-- Metriche sulle card: valore sempre su una riga sola.
+- Metriche sulle card: valore sempre su una riga sola, almeno 32px tra le due (`--kpi-gap`).
+- Linea e luce di "Il mio metodo" (`sections/MethodLight.jsx`): disegno calcolato sulla posizione dei quadrati (`data-tile`), senza fine,
+  280px/s e scia 110px (in `theme.css`); ferma fuori schermo, assente con "movimento ridotto". Le icone dei titoli non si animano.
 
 ## Qualità (sempre)
 - Smartphone curato quanto il desktop. Accessibilità: tastiera, focus visibili, alt, etichette.

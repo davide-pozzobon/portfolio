@@ -39,6 +39,9 @@ export function Hero() {
           </p>
           <div className={styles.actions}>
             <Button onClick={() => scrollToSection(hero.cta.target)}>{hero.cta.label}</Button>
+            <Button variant="light" onClick={() => scrollToSection(hero.ctaProjects.target)}>
+              {hero.ctaProjects.label}
+            </Button>
           </div>
         </div>
 

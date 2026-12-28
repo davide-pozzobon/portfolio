@@ -1,6 +1,6 @@
 // Testi generali del sito (italiano): barra in alto, Hero, ritratto, indicatori. Gemello inglese: content/en/site.js.
 // Hero e indicatori: testi definitivi forniti da Davide (24/12/2026), non riformulare.
-// draft: true = segnaposto [PROVVISORIO]: il sito mostra il badge "PROVVISORIO".
+// draft: true = contenuto non definitivo: il sito mostra il badge "PROVVISORIO".
 
 import portraitImage from '../../assets/images/hero/ritratto-hero.webp';
 import portraitVideo from '../../assets/images/hero/ritratto-hero.mp4';
@@ -12,13 +12,10 @@ export const site = {
   // Etichette generiche dell'interfaccia
   ui: {
     draftBadge: 'Provvisorio',
-    draftBanner: 'Anteprima di sviluppo — i contenuti contrassegnati come PROVVISORIO non sono definitivi',
-    showDraftBanner: true,
   },
 
-  // Intestazione minimale: monogramma + collegamenti rapidi (icone)
+  // Intestazione minimale: logo (public/favicon.svg) + collegamenti rapidi (icone)
   header: {
-    monogram: 'DP.',
     monogramLabel: 'Davide Pozzobon — inizio pagina',
     links: [
       // url: null = link non disponibile (icona visibile ma non cliccabile)
@@ -39,6 +36,7 @@ export const site = {
     // Il numero è scritto a mano: aggiornarlo (anche in en/) quando si aggiunge un progetto professionale.
     projectsLine: { before: 'Qui sotto trovi', strong: '15 progetti reali', after: ': problema, soluzione e risultati.' },
     cta: { label: 'Contattami', target: 'contatti' },
+    ctaProjects: { label: 'Vedi i progetti', target: 'progetti' },
   },
 
   // Ritratto della Hero: video muto in loop. "image" è il suo primo fotogramma: copertina e alternativa

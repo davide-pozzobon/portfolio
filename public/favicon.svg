@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- [PROVVISORIO] favicon: monogramma DP -->
+  <!-- Logo "DP.": unico originale, usato da barra in alto, scheda del browser e preferiti.
+       Se cambia, rigenerare apple-touch-icon.png (vedi CLAUDE.md). -->
   <rect width="64" height="64" rx="14" fill="#0c0c10"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="#a78bfa">DP</text>
+  <g fill="#a78bfa">
+    <path d="M4.86 44.6V40.42H8.17V23.58H4.86V19.4H15.22Q20.3 19.4 22.95 21.97Q25.59 24.55 25.59 29.62V34.38Q25.59 39.45 22.95 42.03Q20.3 44.6 15.22 44.6ZM12.92 40.28H15.3Q18.18 40.28 19.51 38.77Q20.84 37.26 20.84 34.52V29.48Q20.84 26.71 19.51 25.21Q18.18 23.72 15.3 23.72H12.92Z"/>
+    <path d="M30.27 44.6V19.4H40.64Q43.02 19.4 44.83 20.35Q46.65 21.31 47.68 23.04Q48.7 24.76 48.7 27.14V27.64Q48.7 29.98 47.64 31.73Q46.58 33.48 44.76 34.43Q42.94 35.38 40.64 35.38H35.02V44.6ZM35.02 31.06H40.17Q41.86 31.06 42.91 30.13Q43.95 29.19 43.95 27.57V27.21Q43.95 25.59 42.91 24.66Q41.86 23.72 40.17 23.72H35.02Z"/>
+    <path d="M55.76 45.1Q54.28 45.1 53.29 44.15Q52.3 43.2 52.3 41.68Q52.3 40.17 53.29 39.22Q54.28 38.26 55.76 38.26Q57.2 38.26 58.17 39.22Q59.14 40.17 59.14 41.68Q59.14 43.2 58.17 44.15Q57.2 45.1 55.76 45.1Z"/>
+  </g>
 </svg>

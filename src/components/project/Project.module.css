@@ -83,11 +83,12 @@
   padding: var(--space-4) var(--space-2) var(--space-1);
 }
 
-/* Il valore sta su una riga sola: se è lungo ("18 min → 12 sec") la sua colonna si allarga */
+/* Il valore sta su una riga sola: se è lungo ("18 min → 12 sec") la sua colonna si allarga.
+   Lo spazio tra le due metriche non scende mai sotto --kpi-gap */
 .cardKpis {
   display: grid;
   grid-template-columns: repeat(2, minmax(min-content, 1fr));
-  gap: var(--space-3);
+  gap: var(--kpi-gap);
   margin: 0 0 var(--space-2);
 }
 

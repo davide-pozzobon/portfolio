@@ -1,8 +1,10 @@
 // Tools & Technologies (inglese): stessa struttura, stessi id e stesso ordine di it/tools.js.
 
 export const toolsSection = {
+  id: 'strumenti',
   draft: false,
   title: 'Tools & Technologies',
+  icon: 'toolbox',
   label: 'Tools and technologies used',
   hint: 'Move your mouse near the bubbles',
   items: [

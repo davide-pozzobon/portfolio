@@ -15,6 +15,9 @@
   --color-text: #f3f3f5;          /* testi principali */
   --color-text-muted: #b9b5c6;    /* testi secondari */
   --color-accent-hover: #8a66e6;  /* accento al passaggio del mouse */
+  --color-card-hover: #2f2547;    /* card Skills al passaggio del mouse */
+  --color-button-light: #ffffff;  /* pulsante bianco della Hero (testo: --color-bg) */
+  --color-button-light-hover: #e4dcff;
   --color-portrait-bg: #221a33;   /* riquadro del ritratto */
   --color-tag-bg: rgba(121, 82, 217, 0.12);  /* sfondo di tag e riquadri KPI */
   --color-border: rgba(167, 139, 250, 0.18);
@@ -25,7 +28,23 @@
   --color-edu-border: rgba(212, 179, 94, 0.55);
   --color-edu-bg: rgba(212, 179, 94, 0.12);
 
-  /* Segnaposto "PROVVISORIO" (solo durante lo sviluppo) */
+  /* Timeline: anno illuminato mentre passa nella fascia centrale dello schermo */
+  --color-timeline-lit: #7952d9;       /* lavoro: fondo della pill accesa (testo chiaro) */
+  --glow-timeline-lit: 0 0 18px rgba(167, 139, 250, 0.7);
+  --color-edu-lit: #d4b35e;            /* formazione: fondo della pill accesa (testo scuro) */
+  --glow-edu-lit: 0 0 18px rgba(212, 179, 94, 0.6);
+  --duration-lit-in: 250ms;
+  --duration-lit-out: 1100ms;
+
+  /* "Il mio metodo": linea tra i quadrati e luce che la percorre.
+     Velocità (px al secondo) e scia (px) sono lette da MethodLight.jsx */
+  --method-light-speed: 280;
+  --method-light-trail: 110;
+  --duration-light-out: 700ms;         /* spegnimento dell'icona */
+  --color-method-line: #4b3a7c;
+  --color-method-light: #b79dff;
+
+  /* Segnaposto "PROVVISORIO" (badge spento: compare solo con draft: true nei dati) */
   --color-draft: #f5c46b;
   --color-draft-bg: rgba(245, 196, 107, 0.08);
 
@@ -76,10 +95,12 @@
   --space-8: 4.5rem;
   --content-max-width: 1120px;
   --page-gutter: clamp(1rem, 4vw, 2rem);
+  --kpi-gap: var(--space-6);       /* spazio minimo tra le due metriche di una card */
   --timeline-pill-width: 3.75rem; /* larghezza delle pill degli anni nella timeline */
 
   /* Barra fissa in alto (logo, IT/EN, icone) */
   --header-height: 4rem;                       /* desktop e tablet; su smartphone vedi sotto */
+  --logo-size: 39px;                           /* logo nella barra: "DP." alto come un testo da 22px */
   --color-header-bg: rgba(12, 12, 16, 0.82);   /* --color-bg semitrasparente */
   --header-blur: 12px;
   --z-header: 40;                              /* sopra il contenuto, sotto "Torna su" (50) */
@@ -112,6 +133,7 @@
 @media (max-width: 640px) {
   :root {
     --header-height: 3.5rem;
+    --logo-size: 32px; /* "DP." come un testo da 18px */
     --dialog-margin: var(--space-2);
     /* Bolle Tools: più piccole, ma con i nomi interi (3 per riga) */
     --bubble-lg: 102px;

@@ -20,4 +20,15 @@ File presi dalle raccolte [Iconify](https://github.com/iconify/icon-sets), solo 
 - mdi: © [Pictogrammers](https://github.com/Templarian/MaterialDesign), [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 - logos: [Gil Barbara](https://github.com/gilbarbara/logos), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
+## Icone degli interessi ("Off-duty" nel Chi sono)
+
+Sono nel codice, in `src/components/ui/icons.jsx`.
+
+| Icona | Raccolta e nome | Licenza | Modifiche |
+|---|---|---|---|
+| ballo | mdi `dance-ballroom` | Apache 2.0 | colore |
+| calisthenics | disegnata per il sito | nessuna, è nostra | – |
+
+Sommelier e scacchi sono icone di [lucide](https://github.com/lucide-icons/lucide) (licenza ISC), come tutte le altre del sito.
+
 Le licenze riguardano i file. I marchi appartengono ai rispettivi proprietari.

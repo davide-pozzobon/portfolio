@@ -5,40 +5,40 @@ import { LanguageSwitch } from '../ui/LanguageSwitch.jsx';
 import { scrollToSection } from '../../lib/scroll.js';
 import styles from './Header.module.css';
 
-// Intestazione minimale: monogramma + pulsante lingua + icone di collegamento rapido. Nessun menu.
-// La barra resta fissa in alto durante lo scorrimento (sticky); la fascia "Anteprima" scorre via.
+const LOGO = `${import.meta.env.BASE_URL}favicon.svg`;
+
+// Intestazione minimale: logo + pulsante lingua + icone di collegamento rapido. Nessun menu.
+// La barra resta fissa in alto durante lo scorrimento (sticky).
+// Il logo è public/favicon.svg, lo stesso file della scheda del browser: sostituendolo cambia ovunque.
 export function Header() {
   const { site } = useContent('site');
   const { header, ui } = site;
 
   return (
-    <>
-      {ui.showDraftBanner && <p className={styles.banner}>{ui.draftBanner}</p>}
-      <header className={styles.header}>
-        <div className={styles.bar}>
-          <button
-            type="button"
-            className={styles.monogram}
-            aria-label={header.monogramLabel}
-            data-page-start
-            onClick={() => window.scrollTo({ top: 0 })}
-          >
-            {header.monogram}
-          </button>
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <button
+          type="button"
+          className={styles.monogram}
+          aria-label={header.monogramLabel}
+          data-page-start
+          onClick={() => window.scrollTo({ top: 0 })}
+        >
+          <img src={LOGO} alt="" className={styles.logo} draggable="false" />
+        </button>
 
-          <div className={styles.actions}>
-            <LanguageSwitch />
-            <ul className={styles.links}>
-              {header.links.map((link) => (
-                <li key={link.type}>
-                  <QuickLink link={link} draftLabel={ui.draftBadge} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className={styles.actions}>
+          <LanguageSwitch />
+          <ul className={styles.links}>
+            {header.links.map((link) => (
+              <li key={link.type}>
+                <QuickLink link={link} draftLabel={ui.draftBadge} />
+              </li>
+            ))}
+          </ul>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }
 
