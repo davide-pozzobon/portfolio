@@ -1,8 +1,21 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.5 — Screenshot del portfolio in AI Lab**
+**Versione 2.6 — Ultime modifiche prima della condivisione**
 
 ---
+
+## Registro modifiche v2.6
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Fine della fase di sviluppo: tolti fascia, `noindex` e scritte provvisorie. Titolo, descrizione e anteprima del link definitivi. | 7.6, 11 |
+| 2 | Logo "DP." in un solo SVG per barra, scheda del browser e preferiti; copia PNG per iPhone. | 4.1, 7.6 |
+| 3 | Hero: secondo pulsante "Vedi i progetti". | 4.1 |
+| 4 | Chi sono: anni della timeline illuminati allo scorrimento; interessi "Off-duty" con icone. | 4.2 |
+| 5 | Progetti: almeno 32px tra le due metriche della card. | 4.3 |
+| 6 | Tools & Technologies: titolo fuori dal riquadro, sezione propria. Skills: sfondo viola al passaggio del mouse. | 4.4, 4.5 |
+| 7 | Il mio metodo: linea continua percorsa da una luce viola. | 4.7 |
+| 8 | Footer: tolto l'anno. | 4.8 |
 
 ## Registro modifiche v2.5
 
@@ -968,6 +981,7 @@ Prevedere un'architettura che consenta eventualmente di introdurre una versione 
 Quando il link al portfolio viene condiviso (LinkedIn, WhatsApp, email), deve comparire un'anteprima curata.
 
 - Predisporre l'anteprima link (Open Graph): titolo, descrizione e immagine di anteprima.
+- **(v2.6)** Definitivi: anteprima "Davide Pozzobon | Business Analyst & Digital Transformation" con `public/anteprima-link.jpg`; titolo pagina "Davide Pozzobon — Portfolio"; logo `public/favicon.svg`. Solo in italiano.
 - Predisporre la favicon (l'iconcina nella scheda del browser) e il titolo della pagina.
 - Nello Step 1 si predispone la struttura con valori provvisori; testi e immagine definitivi si decidono in fase contenuti (vedi 11).
 
@@ -1076,7 +1090,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 
 | # | Decisione | Note |
 |---|-----------|------|
-| 1 | Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina | Vedi 7.6 |
+| 1 | ~~Testo e immagine dell'anteprima link (Open Graph), favicon, titolo pagina~~ | **Chiusa (v2.6)**: vedi 7.6 |
 | 2 | ~~I tre indicatori della Hero~~ | **Chiusa (v2.0)**: vedi 4.1 |
 | 3 | ~~Nome della fase 2 del metodo~~ | **Chiusa (v1.9)**: "Progettazione" (EN "Design") |
 | 4 | ~~Esperienza come istruttore di scacchi: inserirla o no nella timeline~~ | **Chiusa (v1.2): inclusa** |
@@ -1106,7 +1120,7 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 
 - Il sito si pubblica su GitHub Pages solo dal branch `main`, tramite GitHub Action (`.github/workflows/deploy.yml`).
 - Su `main` si scrive solo con pull request approvata da Davide; lo sviluppo continua sul branch di lavoro.
-- Per tutta la fase di sviluppo: `noindex, nofollow` in `index.html` e fascia "Anteprima di sviluppo" visibile. Da togliere al lancio.
+- Per tutta la fase di sviluppo: `noindex, nofollow` in `index.html` e fascia "Anteprima di sviluppo" visibile. Da togliere al lancio. *Tolti il 28/12/2026 (v2.6).*
 - Strumenti (Tools): elenco, compreso ARXivar, da decidere in fase contenuti.
 
 ## Appendice — Decisioni del 10/12/2026 ("Chi sono" e bilingue)
@@ -1218,3 +1232,15 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 |---|-----------|
 | 1 | Screenshot definitivi e testi alternativi IT/EN di `portfolio` (AI Lab) forniti da Davide: `ailab-02-portfolio-mano-ita` in italiano, `-eng` in inglese. File non modificati né ricompressi. |
 | 2 | Nessun progetto usa più il segnaposto. Il componente resta per progetti futuri. |
+
+## Appendice — Decisioni del 28/12/2026 (ultime modifiche prima della condivisione)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Fascia, `noindex` e scritte provvisorie tolte. Il badge "Provvisorio" resta nel codice, spento. |
+| 2 | Logo: l'SVG `public/favicon.svg` è l'unico originale. Il PNG 180×180 per iPhone si rigenera da lì a ogni cambio, fondo pieno senza trasparenze. |
+| 3 | Eliminata `og-image.png`. L'anteprima del link usa `anteprima-link.jpg`, da non modificare. |
+| 4 | Timeline sempre tutta visibile; si illumina solo l'anno nella fascia centrale (20% dello schermo). |
+| 5 | Luce di "Il mio metodo" senza fine: 280px al secondo, scia 110px. Limite noto, come per il video: nessun pulsante per fermarla (WCAG 2.2.2); resta "movimento ridotto". |
+| 6 | Icone dei titoli animate: scartate. |
+| 7 | Icona del ballo: Material Design Icons (Apache 2.0). Icona calisthenics disegnata per il sito. |

@@ -11,12 +11,9 @@ export const site = {
 
   ui: {
     draftBadge: 'Placeholder',
-    draftBanner: 'Development preview — content marked as PLACEHOLDER is not final',
-    showDraftBanner: true,
   },
 
   header: {
-    monogram: 'DP.',
     monogramLabel: 'Davide Pozzobon — top of page',
     links: [
       { type: 'linkedin', label: 'LinkedIn profile', url: 'https://www.linkedin.com/in/davidepozzobon7/' },
@@ -35,6 +32,7 @@ export const site = {
     // The number is typed by hand: update it (also in it/) when a professional project is added.
     projectsLine: { before: "Below you'll find", strong: '15 real projects', after: ': problem, solution and results.' },
     cta: { label: 'Contact me', target: 'contatti' },
+    ctaProjects: { label: 'View projects', target: 'progetti' },
   },
 
   portrait: {

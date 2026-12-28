@@ -10,8 +10,10 @@
 // L'ordine alterna le dimensioni, così le righe di bolle risultano equilibrate.
 
 export const toolsSection = {
+  id: 'strumenti',
   draft: false,
   title: 'Tools & Technologies',
+  icon: 'toolbox',
   label: 'Strumenti e tecnologie utilizzati',
   // Indicazione mostrata solo quando le bolle reagiscono al mouse (non su touch né con movimento ridotto)
   hint: 'Avvicina il mouse alle bolle',

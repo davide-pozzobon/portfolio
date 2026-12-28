@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <p>
-        {footer.name} · {footer.tagline} · {new Date().getFullYear()}
+        {footer.name} · {footer.tagline}
       </p>
       <p className={styles.credits}>
         {credits.before} <CreditLink {...credits.source} />, <CreditLink {...credits.license} />. {credits.after}

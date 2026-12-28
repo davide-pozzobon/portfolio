@@ -31,6 +31,16 @@
   box-shadow: var(--glow-soft);
 }
 
+.light {
+  background: var(--color-button-light);
+  color: var(--color-bg);
+}
+
+.light:hover {
+  background: var(--color-button-light-hover);
+  box-shadow: var(--glow-soft);
+}
+
 .ghost {
   background: transparent;
   color: var(--color-text);

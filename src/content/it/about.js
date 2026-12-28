@@ -97,5 +97,14 @@ export const about = {
     },
   },
 
-  offDuty: 'Off-duty: Ballerino latino e urban | Sommelier AIS | Calisthenics | Ex atleta e istruttore di scacchi',
+  // Interessi: "icon" è il nome in components/ui/icons.jsx, "tone" il colore ('accent' viola, 'light' bianco)
+  offDuty: {
+    label: 'Off-duty:',
+    items: [
+      { icon: 'dance', tone: 'accent', text: 'Ballerino latino e urban' },
+      { icon: 'wine', tone: 'light', text: 'Sommelier AIS' },
+      { icon: 'pullUp', tone: 'accent', text: 'Calisthenics' },
+      { icon: 'chessPawn', tone: 'light', text: 'Ex atleta e istruttore di scacchi' },
+    ],
+  },
 };

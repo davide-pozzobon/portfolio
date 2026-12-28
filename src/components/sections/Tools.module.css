@@ -1,5 +1,4 @@
 .area {
-  margin-top: var(--space-5);
   padding: var(--space-6) var(--space-5) var(--space-7);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -7,20 +6,6 @@
     radial-gradient(ellipse at 50% 55%, rgba(121, 82, 217, 0.22), transparent 65%),
     var(--color-surface);
   overflow: hidden;
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-}
-
-.title {
-  font-size: var(--text-xl);
-  font-weight: 700;
-  text-align: center;
 }
 
 /* Area delle bolle (riferimento per le posizioni calcolate dalla fisica) */
@@ -32,7 +17,7 @@
   align-items: center;
   gap: var(--space-5) var(--space-6);
   max-width: 900px;
-  margin: var(--space-7) auto 0;
+  margin: 0 auto;
   /* margine sopra e sotto per lo sfalsamento e la fluttuazione leggera */
   padding: var(--space-2) 0;
   list-style: none;
@@ -41,7 +26,6 @@
 /* Con la fisica attiva: l'area delle bolle ha margine per muoversi (i confini) */
 .live {
   padding: var(--space-5) var(--space-4);
-  margin-top: var(--space-5);
 }
 
 .live .bubble {
@@ -109,7 +93,6 @@
 
   .field {
     gap: var(--space-5) var(--space-3);
-    margin-top: var(--space-6);
   }
 
   .bubble {
