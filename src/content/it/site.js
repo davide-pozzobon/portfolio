@@ -1,9 +1,9 @@
 // Testi generali del sito (italiano): barra in alto, Hero, ritratto, indicatori. Gemello inglese: content/en/site.js.
 // Hero e indicatori: testi definitivi forniti da Davide (24/12/2026), non riformulare.
 // draft: true = segnaposto [PROVVISORIO]: il sito mostra il badge "PROVVISORIO".
-// Resta solo sul ritratto, finché non arriva l'immagine definitiva.
 
-import portraitPlaceholder from '../../assets/images/portrait-placeholder.svg';
+import portraitImage from '../../assets/images/hero/ritratto-hero.webp';
+import portraitVideo from '../../assets/images/hero/ritratto-hero.mp4';
 
 export const site = {
   lang: 'it',
@@ -41,14 +41,12 @@ export const site = {
     cta: { label: 'Contattami', target: 'contatti' },
   },
 
-  // Ritratto della Hero. Per attivare il video basta indicare il file in "video":
-  // la foto resta come copertina e come alternativa (movimento ridotto, risparmio dati).
+  // Ritratto della Hero: video muto in loop. "image" è il suo primo fotogramma: copertina e alternativa
+  // quando il video non può partire (movimento ridotto, risparmio dati, errore).
   portrait: {
-    draft: true,
-    image: portraitPlaceholder,
-    video: null,
-    alt: 'Ritratto di Davide Pozzobon (immagine segnaposto)',
-    caption: 'Foto segnaposto — qui andrà il ritratto, poi il video in loop',
+    image: portraitImage,
+    video: portraitVideo,
+    alt: 'Ritratto animato in bianco e nero di Davide Pozzobon',
   },
 
   // Tre indicatori del profilo complessivo (requisiti §4.1): un valore o un'icona, più una breve etichetta

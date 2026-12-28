@@ -70,7 +70,7 @@
   margin-top: var(--space-2);
 }
 
-/* Tablet: testo e ritratto restano affiancati, ma più compatti */
+/* Tablet orizzontale: testo e ritratto restano affiancati, ma più compatti */
 @media (max-width: 1024px) {
   .grid {
     grid-template-columns: 1.3fr 1fr;
@@ -86,14 +86,20 @@
   }
 }
 
-/* Smartphone: blocchi uno sotto l'altro */
-@media (max-width: 640px) {
+/* Tablet verticale e smartphone: testo sopra, ritratto sotto. Affiancato sarebbe troppo stretto e taglierebbe la mano */
+@media (max-width: 1000px) {
   .grid {
     grid-template-columns: 1fr;
   }
 
   .intro {
     min-height: 0;
+  }
+}
+
+/* Smartphone */
+@media (max-width: 640px) {
+  .intro {
     padding: var(--space-7) var(--space-5) var(--space-6);
   }
 

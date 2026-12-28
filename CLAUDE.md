@@ -49,9 +49,16 @@
 - Progetti: Card (`summary`), Sfida, Obiettivi, Il mio contributo, Soluzione, Competenze e strumenti; sotto il titolo solo
   la categoria. AI Lab: L'idea, Cosa fa, Come l'ho realizzato, Tecnologie e strumenti; metriche e link facoltativi.
   Un blocco può essere un testo o un elenco `[{ label, text }]`.
-- Hero, indicatori (`site.js`) e Contatti (`contact.js`): testi definitivi IT/EN, non riformulare. Di provvisorio resta solo il ritratto.
+- Hero, indicatori (`site.js`) e Contatti (`contact.js`): testi definitivi IT/EN, non riformulare.
   "15 progetti reali" / "15 real projects" è scritto a mano: aggiornarlo nelle due lingue se cambia il numero dei progetti professionali.
   Contatti: solo email, LinkedIn e GitHub (niente Instagram e Facebook).
+- Ritratto della Hero (`HeroPortrait.jsx`, file in `assets/images/hero/`): video muto di 12 s in loop, parte da solo.
+  SCELTA VOLUTA (28/12/2026): l'utente non può interagire. Nessun controllo o pausa; clic, tocco, tasto destro, picture-in-picture
+  e tastiera non fanno nulla. Non aggiungere un pulsante di pausa (limite noto: WCAG 2.2.2).
+  La foto (primo fotogramma, stessa inquadratura) copre il video finché non parte; resta lei con errore, risparmio energetico,
+  movimento ridotto o risparmio dati. Non modificare né ricomprimere i file.
+  Inquadratura `36% bottom`: mano alzata (secondo 2,5) e testa sempre intere. Fino a 1000px testo sopra e video sotto (16:9; telefono 4:3.4).
+- Segnaposto non più usati ma da NON eliminare: `assets/images/portrait-placeholder.svg` e `assets/images/projects/segnaposto.svg`.
 - Inglese completo: ogni testo nuovo va scritto in `it/` e `en/`, comprese le etichette per lettori di schermo.
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
   EN `1,200,000`, `€600,000+`. Il contatore (`lib/countUp.js`) riconosce entrambi; valori con due numeri restano fissi.
@@ -67,7 +74,7 @@
   AI Lab con prefisso `ailab-`. Non modificarle, rinominarle o ricomprimerle.
   Uguali nelle due lingue, tranne `06-marketplace` e `12-funded-innovation` (contengono testo): `-ita` in `it/`, `-eng` in `en/`.
   Card 16:10 (taglia un po' i lati); approfondimento e popup 16:9, immagine sempre intera (`.detailMedia`).
-  Segnaposto solo per `portfolio` (AI Lab), in attesa dello screenshot. `segnaposto.svg` non è più usato.
+  Segnaposto solo per `portfolio` (AI Lab), in attesa dello screenshot.
 - Ogni progetto ha `id` = link diretto `#id`.
 - "Il mio metodo" (`method.js`): testi definitivi IT/EN. Fasi: Analisi, Progettazione, Realizzazione, Risultati (EN: Analysis,
   Design, Delivery, Results). Ogni fase ha `example: { text, projectId }`: il popup prende i testi da `projects.js`, mai duplicarli.
