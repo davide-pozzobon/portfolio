@@ -2,7 +2,8 @@
 // Same structure as content/it/site.js: see the notes there.
 // Hero and indicators: final texts provided by Davide (24/12/2026), do not rephrase.
 
-import portraitPlaceholder from '../../assets/images/portrait-placeholder.svg';
+import portraitImage from '../../assets/images/hero/ritratto-hero.webp';
+import portraitVideo from '../../assets/images/hero/ritratto-hero.mp4';
 
 export const site = {
   lang: 'en',
@@ -37,11 +38,9 @@ export const site = {
   },
 
   portrait: {
-    draft: true,
-    image: portraitPlaceholder,
-    video: null,
-    alt: 'Portrait of Davide Pozzobon (placeholder image)',
-    caption: 'Placeholder photo — the portrait will go here, followed by the looping video',
+    image: portraitImage,
+    video: portraitVideo,
+    alt: 'Animated black and white portrait of Davide Pozzobon',
   },
 
   indicators: {

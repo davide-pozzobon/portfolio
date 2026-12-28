@@ -1,8 +1,16 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.2 — Immagini definitive dei progetti**
+**Versione 2.3 — Video del ritratto nella Hero**
 
 ---
+
+## Registro modifiche v2.3
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Hero: video definitivo del ritratto in loop, non interattivo, con foto statica di riserva. Tolti sfere viola, badge e didascalia. | 4.1, 10 |
+| 2 | Hero: fino a 1000px testo sopra e video sotto, a tutta larghezza. | 4.1 |
+| 3 | Nuova immagine di English Code. | 4.6 |
 
 ## Registro modifiche v2.2
 
@@ -386,7 +394,9 @@ Non mescolare gli anni di esperienza con KPI appartenenti a specifici case study
 - Ambiti, uguali nelle due lingue: Project Management, Process Improvement, Systems Integration, AI & Automation. Testo viola separato da puntini, senza aspetto da pulsante; ogni ambito resta intero quando si va a capo.
 - Presentazione e, su una riga separata, la frase sui 15 progetti: non è un link, solo "15 progetti reali" / "15 real projects" in grassetto bianco. Il numero va aggiornato a mano se cambia quello dei progetti professionali.
 - Indicatori (sostituiscono il limite di 2-3 parole): "5+ anni da Business Analyst", "Dall'analisi al go-live", "Sviluppo con l'AI" (EN: "5+ years as a Business Analyst", "From analysis to go-live", "AI-assisted development").
-- Il ritratto resta provvisorio, con il suo badge.
+- **(v2.3)** Ritratto definitivo: video in bianco e nero di 12 secondi, muto, in loop, che parte da solo. Nessuna interazione possibile e nessun pulsante di pausa (scelta voluta). Senza sfere, badge e didascalia.
+- **(v2.3)** Foto statica (primo fotogramma, stessa inquadratura) se il video non può partire o con movimento ridotto o risparmio dati, senza icone di riproduzione.
+- **(v2.3)** Mano alzata e testa mai tagliate: fino a 1000px il testo sta sopra e il video sotto, a tutta larghezza (16:9; su telefono 4:3.4).
 
 **Intestazione**
 
@@ -1038,7 +1048,7 @@ Questo documento definisce l'identità del portfolio, i requisiti funzionali, la
 
 **Step finale — Video**
 
-- Realizzazione e inserimento del video in loop del ritratto nella Hero (obbligatorio).
+- Realizzazione e inserimento del video in loop del ritratto nella Hero (obbligatorio). **Fatto (v2.3).**
 
 Dopo la pubblicazione: integrazione del portfolio nelle candidature professionali e su LinkedIn.
 
@@ -1167,3 +1177,14 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 2 | `marketplace` e `funded-innovation` hanno un'immagine per lingua (`-ita`, `-eng`); tutte le altre sono uguali. |
 | 3 | Immagine intera (16:9) nel progetto aperto e nel popup di "Il mio metodo", dopo le metriche. Card sempre 16:10. |
 | 4 | Simboli di Excel e Power BI ammessi nell'immagine 13. |
+
+## Appendice — Decisioni del 28/12/2026 (video della Hero)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Video e foto forniti da Davide, in `src/assets/images/hero/`. File non modificati né ricompressi. |
+| 2 | Video non interattivo per scelta voluta: nessun controllo, clic, tocco, tasto destro, picture-in-picture o tastiera. Limite noto e accettato: le linee guida WCAG (2.2.2) chiedono un modo per fermarlo; resta "movimento ridotto". |
+| 3 | Inquadratura "36% bottom". Fino a 1000px testo sopra e video sotto, perché affiancato taglierebbe la mano. |
+| 4 | Tolte le tre sfere viola, il badge PROVVISORIO e la didascalia del ritratto. La fascia "Anteprima di sviluppo" resta invariata. |
+| 5 | Nuova immagine di `english-code`, stesso nome file. |
+| 6 | `portrait-placeholder.svg` e `projects/segnaposto.svg` restano nel repository anche se non più usati. |

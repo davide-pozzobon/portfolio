@@ -29,10 +29,6 @@
   --color-draft: #f5c46b;
   --color-draft-bg: rgba(245, 196, 107, 0.08);
 
-  /* Sfere decorative */
-  --sphere-gradient: radial-gradient(circle at 32% 28%, #c4a8ff 0%, #8b5cf6 38%, #4c1d95 100%);
-  --sphere-shadow: 0 12px 40px rgba(124, 58, 237, 0.45);
-
   /* Bolle Tools & Technologies (effetto vetro) */
   --bubble-lg: 116px;
   --bubble-md: 100px;
