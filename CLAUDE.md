@@ -57,7 +57,9 @@
   e tastiera non fanno nulla. Non aggiungere un pulsante di pausa (limite noto: WCAG 2.2.2).
   La foto (primo fotogramma, stessa inquadratura) copre il video finché non parte; resta lei con errore, risparmio energetico,
   movimento ridotto o risparmio dati. Non modificare né ricomprimere i file.
-  Inquadratura `36% bottom`: mano alzata (secondo 2,5) e testa sempre intere. Fino a 1000px testo sopra e video sotto (16:9; telefono 4:3.4).
+  Inquadratura `center bottom`: figura al centro, mano alzata (secondo 2,5) e testa sempre intere. Su PC testo e video hanno la stessa
+  larghezza; fino a 1100px testo sopra e video sotto (16:9; telefono 4:3.4). Su PC il riquadro è alto circa 466px in italiano:
+  se cresce (testi più lunghi, più spazio interno) la mano si taglia. Ricontrollare a 1101px, dove il margine è di soli 8px circa.
 - Segnaposto non più usati ma da NON eliminare: `assets/images/portrait-placeholder.svg` e `assets/images/projects/segnaposto.svg`.
 - Inglese completo: ogni testo nuovo va scritto in `it/` e `en/`, comprese le etichette per lettori di schermo.
 - Metriche: da 1 a 4 per progetto, le prime 2 sulla card. Numeri nel formato della lingua: IT `1.200.000`, `600.000+ €`;
