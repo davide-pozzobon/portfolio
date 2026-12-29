@@ -1,8 +1,15 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.6 — Ultime modifiche prima della condivisione**
+**Versione 2.7 — Statistiche delle visite**
 
 ---
+
+## Registro modifiche v2.7
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Statistiche delle visite con GoatCounter. | Appendice |
+| 2 | AI Lab: screenshot aggiornati del progetto `portfolio`, stessi nomi file. | 4.6 |
 
 ## Registro modifiche v2.6
 
@@ -1244,3 +1251,13 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 5 | Luce di "Il mio metodo" senza fine: 280px al secondo, scia 110px. Limite noto, come per il video: nessun pulsante per fermarla (WCAG 2.2.2); resta "movimento ridotto". |
 | 6 | Icone dei titoli animate: scartate. |
 | 7 | Icona del ballo: Material Design Icons (Apache 2.0). Icona calisthenics disegnata per il sito. |
+
+## Appendice — Decisioni del 29/12/2026 (statistiche delle visite)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Servizio: GoatCounter (gratuito), con uno script asincrono in fondo a `index.html`. Nessuna libreria, nessun contatore visibile. Se lo script è bloccato il sito funziona come prima. |
+| 2 | Path fisso `/portfolio/`: le visite con e senza `?lang` si contano insieme. Limite noto: nessun dettaglio per lingua o per progetto. |
+| 3 | Per escludere le proprie visite: aprire in una scheda nuova `https://davide-pozzobon.github.io/portfolio/#toggle-goatcounter`; un avviso in inglese conferma "DISABLED". Una volta per browser e dispositivo; riaprirlo riattiva il conteggio. Non vale in incognito o dopo aver cancellato i dati del browser. |
+| 4 | Il sito ripulisce `#toggle-goatcounter` solo a pagina caricata, dopo che GoatCounter l'ha letto. Gli altri `#` si comportano come prima. |
+| 5 | Screenshot di `portfolio` (AI Lab) aggiornati da Davide, IT e EN. File non modificati né ricompressi. |

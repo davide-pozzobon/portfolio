@@ -3,7 +3,11 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 // Gestisce il link diretto dei progetti: …/portfolio/#id-progetto
 // - aprendo un progetto l'indirizzo diventa #id; chiudendolo torna normale;
 // - il tasto "Indietro" del browser chiude il progetto aperto;
-// - un link a un progetto inesistente apre la homepage normale e ripulisce l'indirizzo.
+// - un link a un progetto inesistente apre la homepage normale e ripulisce l'indirizzo;
+// - #toggle-goatcounter (esclude le proprie visite dalle statistiche) viene ripulito solo a pagina caricata:
+//   prima deve leggerlo lo script di GoatCounter. Se restasse, ricaricare annullerebbe l'esclusione.
+
+const STATS_TOGGLE_HASH = '#toggle-goatcounter';
 
 const ProjectRouteContext = createContext(null);
 
@@ -25,13 +29,21 @@ export function ProjectRouteProvider({ knownIds, children }) {
   const [activeId, setActiveId] = useState(() => readHash(knownIds));
 
   useEffect(() => {
-    if (window.location.hash && !readHash(knownIds)) {
-      window.history.replaceState(window.history.state, '', cleanUrl());
+    const cleanUnknownHash = () => {
+      if (window.location.hash && !readHash(knownIds)) {
+        window.history.replaceState(window.history.state, '', cleanUrl());
+      }
+    };
+    if (window.location.hash === STATS_TOGGLE_HASH && document.readyState !== 'complete') {
+      window.addEventListener('load', cleanUnknownHash, { once: true });
+    } else {
+      cleanUnknownHash();
     }
     const sync = () => setActiveId(readHash(knownIds));
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
     return () => {
+      window.removeEventListener('load', cleanUnknownHash);
       window.removeEventListener('popstate', sync);
       window.removeEventListener('hashchange', sync);
     };
