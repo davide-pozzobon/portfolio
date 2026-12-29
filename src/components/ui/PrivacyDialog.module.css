@@ -1,0 +1,16 @@
+/* Solo il testo: la finestra usa lo stile di project/ProjectDialog.module.css */
+.text {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.text strong {
+  color: var(--color-text);
+}
+
+.text a {
+  color: var(--color-text);
+  text-underline-offset: 0.2em;
+}

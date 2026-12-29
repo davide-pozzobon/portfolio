@@ -12,12 +12,22 @@
   font-size: var(--text-xs);
 }
 
-.credits a {
+/* Pulsante con l'aspetto degli altri link della riga */
+.privacy {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.credits a,
+.privacy {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.credits a:hover {
+.credits a:hover,
+.privacy:hover {
   color: var(--color-text);
 }
