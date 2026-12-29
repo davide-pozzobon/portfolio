@@ -91,6 +91,12 @@
   Card 16:10 (taglia un po' i lati); approfondimento e popup 16:9, immagine sempre intera (`.detailMedia`).
   Nessun progetto usa più il segnaposto; il componente `ui/ImagePlaceholder.jsx` resta per progetti futuri (`imagePlaceholder` nei dati).
 - Ogni progetto ha `id` = link diretto `#id`.
+- Statistiche delle visite: GoatCounter (gratuito), solo uno script `async` in fondo a `index.html`; nessuna libreria, nessun
+  contatore visibile. Pannello: davide-pozzobon.goatcounter.com. `path` fisso `/portfolio/`: le visite con e senza `?lang` si contano
+  insieme (quindi niente dettaglio per lingua o progetto). Se lo script è bloccato il sito funziona come prima.
+  Per escludere le proprie visite: aprire in una scheda nuova `…/portfolio/#toggle-goatcounter`, una volta per browser e dispositivo;
+  riaprirlo riattiva il conteggio. `useProjectRoute.jsx` ripulisce questo `#` solo a pagina caricata: non anticiparlo,
+  altrimenti GoatCounter non lo legge. Nessun progetto può avere `id` uguale a `toggle-goatcounter`.
 - "Il mio metodo" (`method.js`): testi definitivi IT/EN. Fasi: Analisi, Progettazione, Realizzazione, Risultati (EN: Analysis,
   Design, Delivery, Results). Ogni fase ha `example: { text, projectId }`: il popup prende i testi da `projects.js`, mai duplicarli.
 - Popup (`project/ProjectDialog.jsx`, `<dialog>` nativo): non cambia l'indirizzo (il `#id` è solo della sezione Progetti);
