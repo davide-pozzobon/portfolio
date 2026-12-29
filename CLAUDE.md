@@ -21,8 +21,7 @@
   salvata una volta sola in `content/it/contact.js` (l'inglese la riprende da lì).
 - Non pubblicare senza approvazione esplicita. Il sito si pubblica solo da `main` (GitHub Action).
 - Su `main` si scrive SOLO tramite pull request. Mai push diretti su `main`.
-  Regola temporanea (11/12/2026), finché il sito non è condiviso: a fine lavoro, dopo i test, Claude fa il merge
-  della propria PR su `main` (il sito va online per il collaudo dal vivo) e avvisa quando la GitHub Action ha finito.
+  A fine lavoro, dopo i test, Claude apre la PR e si ferma: il merge lo fa Davide (il sito è condiviso).
 - Fase di sviluppo conclusa (28/12/2026): niente più `noindex` né fascia "Anteprima di sviluppo". Il sito è visibile ai motori di ricerca.
   Il badge "Provvisorio" (`DraftBadge`) resta nel codice, spento: compare solo con `draft: true` nei dati.
 - Repo PUBBLICO: codice, testi e cronologia sono visibili a tutti. Mai credenziali o dati riservati.
@@ -97,6 +96,10 @@
   Per escludere le proprie visite: aprire in una scheda nuova `…/portfolio/#toggle-goatcounter`, una volta per browser e dispositivo;
   riaprirlo riattiva il conteggio. `useProjectRoute.jsx` ripulisce questo `#` solo a pagina caricata: non anticiparlo,
   altrimenti GoatCounter non lo legge. Nessun progetto può avere `id` uguale a `toggle-goatcounter`.
+- Privacy (`privacy.js`): testo definitivo IT/EN, non riformulare. Si apre dal pulsante "Privacy" in fondo alla riga dei loghi nel footer.
+  Deve restare vero: se una modifica tocca cookie, statistiche, hosting, moduli o servizi esterni, avvisare Davide prima.
+  Popup `ui/PrivacyDialog.jsx`: usa lo stile di `ProjectDialog.module.css`, ma la logica della finestra è una copia di `ProjectDialog.jsx`
+  (scelta di Davide, 29/12/2026): una correzione in uno va riportata nell'altro. `useDialogHistory` è in comune.
 - "Il mio metodo" (`method.js`): testi definitivi IT/EN. Fasi: Analisi, Progettazione, Realizzazione, Risultati (EN: Analysis,
   Design, Delivery, Results). Ogni fase ha `example: { text, projectId }`: il popup prende i testi da `projects.js`, mai duplicarli.
 - Popup (`project/ProjectDialog.jsx`, `<dialog>` nativo): non cambia l'indirizzo (il `#id` è solo della sezione Progetti);

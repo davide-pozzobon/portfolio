@@ -1,8 +1,15 @@
 # PORTFOLIO PROFESSIONALE — DAVIDE POZZOBON
 **Specifiche funzionali, strutturali, grafiche e UX**
-**Versione 2.7 — Statistiche delle visite**
+**Versione 2.8 — Informativa privacy**
 
 ---
+
+## Registro modifiche v2.8
+
+| # | Modifica | Sezioni toccate |
+|---|----------|-----------------|
+| 1 | Informativa privacy in un popup, aperta dal footer. | 4.8 |
+| 2 | Il merge su `main` lo fa solo Davide: superata la regola temporanea dell'11/12/2026. | Appendice |
 
 ## Registro modifiche v2.7
 
@@ -797,7 +804,7 @@ Prevedere:
 
 Utilizzare icone riconoscibili e pulsanti coerenti con l'identità grafica.
 
-Prevedere un footer minimale contenente il nome del professionista ed eventuali ulteriori informazioni necessarie. **(v1.8)** Contiene l'attribuzione dei loghi richiesta dalla licenza CC BY 4.0, con link alla raccolta e alla licenza.
+Prevedere un footer minimale contenente il nome del professionista ed eventuali ulteriori informazioni necessarie. **(v1.8)** Contiene l'attribuzione dei loghi richiesta dalla licenza CC BY 4.0, con link alla raccolta e alla licenza. **(v2.8)** In fondo alla stessa riga, il pulsante "Privacy" apre l'informativa in un popup.
 
 Evitare elementi superflui e complessità non necessarie.
 
@@ -1261,3 +1268,12 @@ Lista di decisioni aperte, da chiudere insieme durante lo Step 2. Non sono "manc
 | 3 | Per escludere le proprie visite: aprire in una scheda nuova `https://davide-pozzobon.github.io/portfolio/#toggle-goatcounter`; un avviso in inglese conferma "DISABLED". Una volta per browser e dispositivo; riaprirlo riattiva il conteggio. Non vale in incognito o dopo aver cancellato i dati del browser. |
 | 4 | Il sito ripulisce `#toggle-goatcounter` solo a pagina caricata, dopo che GoatCounter l'ha letto. Gli altri `#` si comportano come prima. |
 | 5 | Screenshot di `portfolio` (AI Lab) aggiornati da Davide, IT e EN. File non modificati né ricompressi. |
+
+## Appendice — Decisioni del 29/12/2026 (informativa privacy)
+
+| # | Decisione |
+|---|-----------|
+| 1 | Informativa in un popup, non in una pagina nuova. Testi definitivi IT/EN in `privacy.js`. |
+| 2 | Stesso aspetto e comportamento del popup dei progetti, che resta intatto: stile e cronologia in comune, logica della finestra copiata in `PrivacyDialog.jsx`. Limite noto: una correzione in uno va riportata nell'altro. |
+| 3 | Il testo descrive ciò che il sito raccoglie oggi. In GoatCounter "Individual pageviews", "Language" e "Region" devono essere spente, perché il testo non le prevede. |
+| 4 | Il sito è condiviso: Claude apre la PR e si ferma, il merge lo fa Davide. Supera la regola dell'11/12/2026. |
